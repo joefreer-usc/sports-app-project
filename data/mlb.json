@@ -1,27 +1,387 @@
 {
-  "updated": "2026-10-29T03:39:37Z",
+  "updated": "2026-11-29T08:01:47Z",
   "data": {
     "games": [
       {
-        "id": "401908046",
-        "date": "2026-10-29T00:00Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401917876",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
         "away": {
+          "name": "Cleveland Guardians",
+          "abbr": "CLE",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/cle.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Cincinnati Reds",
+          "abbr": "CIN",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/cin.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917877",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "Colorado Rockies",
+          "abbr": "COL",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/col.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Arizona Diamondbacks",
+          "abbr": "ARI",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/ari.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917878",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "Washington Nationals",
+          "abbr": "WSH",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/wsh.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Houston Astros",
+          "abbr": "HOU",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/hou.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917881",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "Arizona Diamondbacks",
+          "abbr": "ARI",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/ari.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "San Francisco Giants",
+          "abbr": "SF",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/sf.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917883",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "Toronto Blue Jays",
+          "abbr": "TOR",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tor.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Pittsburgh Pirates",
+          "abbr": "PIT",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/pit.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917885",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "Philadelphia Phillies",
+          "abbr": "PHI",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/phi.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Detroit Tigers",
+          "abbr": "DET",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/det.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917889",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "St. Louis Cardinals",
+          "abbr": "STL",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/stl.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Miami Marlins",
+          "abbr": "MIA",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/mia.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917891",
+        "date": "2027-02-19T05:00Z",
+        "state": "pre",
+        "detail": "TBD",
+        "away": {
+          "name": "Los Angeles Angels",
+          "abbr": "LAA",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/laa.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
           "name": "Milwaukee Brewers",
           "abbr": "MIL",
           "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/mil.png",
-          "score": "4",
-          "record": "103-59",
+          "score": "0",
+          "record": "",
           "rank": 0,
-          "winner": true
+          "winner": false
+        }
+      },
+      {
+        "id": "401917886",
+        "date": "2027-02-19T18:05Z",
+        "state": "pre",
+        "detail": "2/19 - 1:05 PM EST",
+        "away": {
+          "name": "Atlanta Braves",
+          "abbr": "ATL",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/atl.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
         },
         "home": {
+          "name": "Baltimore Orioles",
+          "abbr": "BAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/bal.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917890",
+        "date": "2027-02-19T18:07Z",
+        "state": "pre",
+        "detail": "2/19 - 1:07 PM EST",
+        "away": {
+          "name": "New York Yankees",
+          "abbr": "NYY",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/nyy.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Toronto Blue Jays",
+          "abbr": "TOR",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tor.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917888",
+        "date": "2027-02-19T18:10Z",
+        "state": "pre",
+        "detail": "2/19 - 1:10 PM EST",
+        "away": {
+          "name": "Miami Marlins",
+          "abbr": "MIA",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/mia.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "New York Mets",
+          "abbr": "NYM",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/nym.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917882",
+        "date": "2027-02-19T19:35Z",
+        "state": "pre",
+        "detail": "2/19 - 2:35 PM EST",
+        "away": {
+          "name": "Texas Rangers",
+          "abbr": "TEX",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tex.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Kansas City Royals",
+          "abbr": "KC",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/kc.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917879",
+        "date": "2027-02-19T20:05Z",
+        "state": "pre",
+        "detail": "2/19 - 3:05 PM EST",
+        "away": {
+          "name": "Chicago Cubs",
+          "abbr": "CHC",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/chc.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Athletics",
+          "abbr": "ATH",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/ath.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917887",
+        "date": "2027-02-19T20:05Z",
+        "state": "pre",
+        "detail": "2/19 - 3:05 PM EST",
+        "away": {
+          "name": "Chicago White Sox",
+          "abbr": "CHW",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/chw.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Los Angeles Dodgers",
+          "abbr": "LAD",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/lad.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917880",
+        "date": "2027-02-19T20:10Z",
+        "state": "pre",
+        "detail": "2/19 - 3:10 PM EST",
+        "away": {
+          "name": "San Diego Padres",
+          "abbr": "SD",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/sd.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Seattle Mariners",
+          "abbr": "SEA",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/sea.png",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917884",
+        "date": "2027-02-19T23:05Z",
+        "state": "pre",
+        "detail": "2/19 - 6:05 PM EST",
+        "away": {
           "name": "Tampa Bay Rays",
           "abbr": "TB",
           "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/tb.png",
-          "score": "1",
-          "record": "98-64",
+          "score": "0",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "name": "Minnesota Twins",
+          "abbr": "MIN",
+          "logo": "https://a.espncdn.com/i/teamlogos/mlb/500/scoreboard/min.png",
+          "score": "0",
+          "record": "",
           "rank": 0,
           "winner": false
         }
