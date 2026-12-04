@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T21:14:23Z",
+  "updated": "2026-12-04T10:40:47Z",
   "data": {
     "event": {
       "id": "401850982",
@@ -7,7 +7,7 @@
       "start": "2026-12-03T05:00Z",
       "end": "2026-12-06T05:00Z",
       "state": "in",
-      "detail": "Round 1 - In Progress",
+      "detail": "Round 1 - Play Complete",
       "round": 1,
       "season": 2026,
       "cutLine": "",
@@ -20,9 +20,23 @@
         "name": "Matt Fitzpatrick",
         "country": "England",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9037.png",
-        "status": "In Progress",
+        "status": "Scheduled",
+        "toPar": "-7",
+        "thru": "2026-12-04T17:25:00Z",
+        "rounds": [
+          "-7",
+          ""
+        ]
+      },
+      {
+        "id": "10140",
+        "pos": "2",
+        "name": "Xander Schauffele",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10140.png",
+        "status": "Scheduled",
         "toPar": "-6",
-        "thru": "Thru 17",
+        "thru": "2026-12-04T17:25:00Z",
         "rounds": [
           "-6",
           ""
@@ -30,13 +44,13 @@
       },
       {
         "id": "9938",
-        "pos": "T2",
+        "pos": "T3",
         "name": "Sam Burns",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9938.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-5",
-        "thru": "F",
+        "thru": "2026-12-04T17:14:00Z",
         "rounds": [
           "-5",
           ""
@@ -44,27 +58,13 @@
       },
       {
         "id": "9478",
-        "pos": "T2",
+        "pos": "T3",
         "name": "Scottie Scheffler",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9478.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-5",
-        "thru": "F",
-        "rounds": [
-          "-5",
-          ""
-        ]
-      },
-      {
-        "id": "10140",
-        "pos": "T2",
-        "name": "Xander Schauffele",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10140.png",
-        "status": "In Progress",
-        "toPar": "-5",
-        "thru": "Thru 17",
+        "thru": "2026-12-04T17:14:00Z",
         "rounds": [
           "-5",
           ""
@@ -76,9 +76,9 @@
         "name": "Michael Brennan",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4921329.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-4",
-        "thru": "F",
+        "thru": "2026-12-04T17:03:00Z",
         "rounds": [
           "-4",
           ""
@@ -90,9 +90,9 @@
         "name": "Rickie Fowler",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3702.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-4",
-        "thru": "F",
+        "thru": "2026-12-04T17:03:00Z",
         "rounds": [
           "-4",
           ""
@@ -104,9 +104,9 @@
         "name": "Hideki Matsuyama",
         "country": "Japan",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5860.png",
-        "status": "In Progress",
+        "status": "Scheduled",
         "toPar": "-3",
-        "thru": "Thru 16",
+        "thru": "2026-12-04T16:52:00Z",
         "rounds": [
           "-3",
           ""
@@ -118,9 +118,9 @@
         "name": "Si Woo Kim",
         "country": "South Korea",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/7081.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-2",
-        "thru": "F",
+        "thru": "2026-12-04T16:52:00Z",
         "rounds": [
           "-2",
           ""
@@ -132,9 +132,9 @@
         "name": "J.J. Spaun",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10166.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-2",
-        "thru": "F",
+        "thru": "2026-12-04T16:41:00Z",
         "rounds": [
           "-2",
           ""
@@ -146,9 +146,9 @@
         "name": "Cameron Young",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4425906.png",
-        "status": "In Progress",
+        "status": "Scheduled",
         "toPar": "-2",
-        "thru": "Thru 16",
+        "thru": "2026-12-04T16:41:00Z",
         "rounds": [
           "-2",
           ""
@@ -160,9 +160,9 @@
         "name": "Ryan Gerard",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5076021.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-1",
-        "thru": "F",
+        "thru": "2026-12-04T16:30:00Z",
         "rounds": [
           "-1",
           ""
@@ -174,9 +174,9 @@
         "name": "Sepp Straka",
         "country": "Austria",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/8961.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-1",
-        "thru": "F",
+        "thru": "2026-12-04T16:30:00Z",
         "rounds": [
           "-1",
           ""
@@ -188,9 +188,9 @@
         "name": "Robert MacIntyre",
         "country": "Scotland",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11378.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-1",
-        "thru": "F",
+        "thru": "2026-12-04T16:19:00Z",
         "rounds": [
           "-1",
           ""
@@ -202,9 +202,9 @@
         "name": "Keegan Bradley",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4513.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "-1",
-        "thru": "F",
+        "thru": "2026-12-04T16:19:00Z",
         "rounds": [
           "-1",
           ""
@@ -216,9 +216,9 @@
         "name": "Tom Kim",
         "country": "South Korea",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4602673.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "E",
-        "thru": "F",
+        "thru": "2026-12-04T16:08:00Z",
         "rounds": [
           "E",
           ""
@@ -230,9 +230,9 @@
         "name": "Chris Gotterup",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4690755.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "+1",
-        "thru": "F",
+        "thru": "2026-12-04T16:08:00Z",
         "rounds": [
           "+1",
           ""
@@ -244,9 +244,9 @@
         "name": "Akshay Bhatia",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4419142.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "+2",
-        "thru": "F",
+        "thru": "2026-12-04T15:57:00Z",
         "rounds": [
           "+2",
           ""
@@ -258,9 +258,9 @@
         "name": "Jacob Bridgeman",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5054388.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "+2",
-        "thru": "F",
+        "thru": "2026-12-04T15:57:00Z",
         "rounds": [
           "+2",
           ""
@@ -272,9 +272,9 @@
         "name": "Justin Thomas",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4848.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "+3",
-        "thru": "F",
+        "thru": "2026-12-04T15:46:00Z",
         "rounds": [
           "+3",
           ""
@@ -286,9 +286,9 @@
         "name": "Tiger Woods",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/462.png",
-        "status": "F",
+        "status": "Scheduled",
         "toPar": "+5",
-        "thru": "F",
+        "thru": "2026-12-04T15:46:00Z",
         "rounds": [
           "+5",
           ""
