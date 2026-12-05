@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-05T02:00:01Z",
+  "updated": "2026-12-05T10:25:51Z",
   "data": {
     "event": {
       "id": "401850982",
@@ -255,21 +255,6 @@
         ]
       },
       {
-        "id": "4848",
-        "pos": "T17",
-        "name": "Justin Thomas",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4848.png",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-05T16:22:00Z",
-        "rounds": [
-          "+3",
-          "-1",
-          ""
-        ]
-      },
-      {
         "id": "4602673",
         "pos": "T17",
         "name": "Tom Kim",
@@ -301,7 +286,7 @@
       },
       {
         "id": "462",
-        "pos": "20",
+        "pos": "19",
         "name": "Tiger Woods",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/462.png",
@@ -311,6 +296,21 @@
         "rounds": [
           "+5",
           "+3",
+          ""
+        ]
+      },
+      {
+        "id": "4848",
+        "pos": "-",
+        "name": "Justin Thomas",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4848.png",
+        "status": "WD",
+        "toPar": "+2",
+        "thru": "WD",
+        "rounds": [
+          "+3",
+          "-1",
           ""
         ]
       }
