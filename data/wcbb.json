@@ -1,55 +1,7 @@
 {
-  "updated": "2026-12-06T00:40:06Z",
+  "updated": "2026-12-06T08:11:23Z",
   "data": {
     "games": [
-      {
-        "id": "401921850",
-        "date": "2026-12-05T23:00Z",
-        "state": "in",
-        "detail": "2:14 - 4th",
-        "away": {
-          "name": "USC Trojans",
-          "abbr": "USC",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
-          "score": "76",
-          "record": "7-1",
-          "rank": 4,
-          "winner": false
-        },
-        "home": {
-          "name": "Washington Huskies",
-          "abbr": "WASH",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
-          "score": "63",
-          "record": "8-0",
-          "rank": 16,
-          "winner": false
-        }
-      },
-      {
-        "id": "401921848",
-        "date": "2026-12-05T23:00Z",
-        "state": "in",
-        "detail": "9:41 - 4th",
-        "away": {
-          "name": "Nebraska Cornhuskers",
-          "abbr": "NEB",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
-          "score": "36",
-          "record": "8-0",
-          "rank": 22,
-          "winner": false
-        },
-        "home": {
-          "name": "Iowa Hawkeyes",
-          "abbr": "IOWA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
-          "score": "51",
-          "record": "8-1",
-          "rank": 8,
-          "winner": false
-        }
-      },
       {
         "id": "401927072",
         "date": "2026-12-05T19:00Z",
@@ -75,6 +27,30 @@
         }
       },
       {
+        "id": "401921850",
+        "date": "2026-12-05T23:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "name": "USC Trojans",
+          "abbr": "USC",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+          "score": "82",
+          "record": "8-1",
+          "rank": 4,
+          "winner": true
+        },
+        "home": {
+          "name": "Washington Huskies",
+          "abbr": "WASH",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+          "score": "63",
+          "record": "8-1",
+          "rank": 16,
+          "winner": false
+        }
+      },
+      {
         "id": "401911743",
         "date": "2026-12-05T21:30Z",
         "state": "post",
@@ -95,6 +71,30 @@
           "score": "81",
           "record": "7-3",
           "rank": 6,
+          "winner": true
+        }
+      },
+      {
+        "id": "401921848",
+        "date": "2026-12-05T23:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "name": "Nebraska Cornhuskers",
+          "abbr": "NEB",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+          "score": "51",
+          "record": "8-1",
+          "rank": 22,
+          "winner": false
+        },
+        "home": {
+          "name": "Iowa Hawkeyes",
+          "abbr": "IOWA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+          "score": "77",
+          "record": "9-1",
+          "rank": 8,
           "winner": true
         }
       },
@@ -1517,14 +1517,14 @@
       {
         "id": "401914337",
         "date": "2026-12-06T01:00Z",
-        "state": "pre",
-        "detail": "12/5 - 8:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "name": "Northern Arizona Lumberjacks",
           "abbr": "NAU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2464.png",
-          "score": "0",
-          "record": "1-6",
+          "score": "51",
+          "record": "1-7",
           "rank": 0,
           "winner": false
         },
@@ -1532,32 +1532,32 @@
           "name": "Montana State Bobcats",
           "abbr": "MTST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/147.png",
-          "score": "0",
-          "record": "2-3",
+          "score": "85",
+          "record": "3-3",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401913062",
         "date": "2026-12-06T03:30Z",
-        "state": "pre",
-        "detail": "12/5 - 10:30 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "name": "Arizona Wildcats",
           "abbr": "ARIZ",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
-          "score": "0",
-          "record": "6-2",
+          "score": "76",
+          "record": "7-2",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "name": "New Mexico Lobos",
           "abbr": "UNM",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
-          "score": "0",
-          "record": "3-5",
+          "score": "58",
+          "record": "3-6",
           "rank": 0,
           "winner": false
         }
@@ -3924,7 +3924,7 @@
           "abbr": "MTST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/147.png",
           "score": "0",
-          "record": "2-3",
+          "record": "3-3",
           "rank": 0,
           "winner": false
         },
@@ -4485,7 +4485,7 @@
           "abbr": "NEB",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
           "score": "0",
-          "record": "8-0",
+          "record": "8-1",
           "rank": 22,
           "winner": false
         }
@@ -4581,7 +4581,7 @@
           "abbr": "USC",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
           "score": "0",
-          "record": "7-1",
+          "record": "8-1",
           "rank": 4,
           "winner": false
         }
