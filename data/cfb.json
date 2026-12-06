@@ -1,65 +1,17 @@
 {
-  "updated": "2026-12-05T18:52:16Z",
+  "updated": "2026-12-06T00:40:03Z",
   "data": {
     "games": [
       {
-        "id": "401858318",
-        "date": "2026-12-05T17:00Z",
-        "state": "in",
-        "detail": "Halftime",
-        "away": {
-          "name": "Wake Forest Demon Deacons",
-          "abbr": "WAKE",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
-          "score": "17",
-          "record": "11-1",
-          "rank": 7,
-          "winner": false
-        },
-        "home": {
-          "name": "Miami Hurricanes",
-          "abbr": "MIA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
-          "score": "24",
-          "record": "11-1",
-          "rank": 6,
-          "winner": false
-        }
-      },
-      {
-        "id": "401869536",
-        "date": "2026-12-05T17:00Z",
-        "state": "in",
-        "detail": "Halftime",
-        "away": {
-          "name": "Toledo Rockets",
-          "abbr": "TOL",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
-          "score": "7",
-          "record": "10-2",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "name": "Buffalo Bulls",
-          "abbr": "BUFF",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
-          "score": "0",
-          "record": "9-3",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
         "id": "401869545",
         "date": "2026-12-05T21:00Z",
-        "state": "pre",
-        "detail": "12/5 - 4:00 PM EST",
+        "state": "in",
+        "detail": "1:45 - 4th",
         "away": {
           "name": "Texas Longhorns",
           "abbr": "TEX",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
-          "score": "0",
+          "score": "17",
           "record": "10-2",
           "rank": 3,
           "winner": false
@@ -68,9 +20,57 @@
           "name": "Georgia Bulldogs",
           "abbr": "UGA",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
-          "score": "0",
+          "score": "33",
           "record": "11-1",
           "rank": 1,
+          "winner": false
+        }
+      },
+      {
+        "id": "401858318",
+        "date": "2026-12-05T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "name": "Wake Forest Demon Deacons",
+          "abbr": "WAKE",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+          "score": "34",
+          "record": "12-1",
+          "rank": 7,
+          "winner": true
+        },
+        "home": {
+          "name": "Miami Hurricanes",
+          "abbr": "MIA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+          "score": "31",
+          "record": "11-2",
+          "rank": 6,
+          "winner": false
+        }
+      },
+      {
+        "id": "401869536",
+        "date": "2026-12-05T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "name": "Toledo Rockets",
+          "abbr": "TOL",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+          "score": "17",
+          "record": "11-2",
+          "rank": 0,
+          "winner": true
+        },
+        "home": {
+          "name": "Buffalo Bulls",
+          "abbr": "BUFF",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
+          "score": "16",
+          "record": "9-4",
+          "rank": 0,
           "winner": false
         }
       },
