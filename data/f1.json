@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T23:17:59Z",
+  "updated": "2026-12-07T04:21:01Z",
   "data": {
     "season": "2026",
     "drivers": [
@@ -46,7 +46,7 @@
         "dateOfBirth": "1998-02-15",
         "profileUrl": "http://en.wikipedia.org/wiki/George_Russell_(racing_driver)",
         "team": "Mercedes",
-        "points": 292,
+        "points": 294,
         "wins": 3,
         "headshot": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/G/GEORUS01_George_Russell/georus01.png.transform/6col/image.png",
         "teamColor": "00D7B6"
@@ -62,7 +62,7 @@
         "dateOfBirth": "1999-11-13",
         "profileUrl": "http://en.wikipedia.org/wiki/Lando_Norris",
         "team": "McLaren",
-        "points": 286,
+        "points": 284,
         "wins": 3,
         "headshot": "https://media.formula1.com/d_driver_fallback_image.png/content/dam/fom-website/drivers/L/LANNOR01_Lando_Norris/lannor01.png.transform/6col/image.png",
         "teamColor": "F47600"
@@ -408,7 +408,7 @@
       {
         "position": 1,
         "name": "Mercedes",
-        "points": 734,
+        "points": 736,
         "wins": 13
       },
       {
@@ -419,15 +419,15 @@
       },
       {
         "position": 3,
-        "name": "McLaren",
-        "points": 486,
-        "wins": 3
-      },
-      {
-        "position": 4,
         "name": "Red Bull",
         "points": 485,
         "wins": 5
+      },
+      {
+        "position": 4,
+        "name": "McLaren",
+        "points": 484,
+        "wins": 3
       },
       {
         "position": 5,
@@ -1316,23 +1316,23 @@
         },
         {
           "position": 4,
-          "driverId": "norris",
-          "name": "Lando Norris",
-          "nationality": "British",
-          "flagCode": "gb",
-          "team": "McLaren",
-          "points": 12,
-          "result": "+8.790"
-        },
-        {
-          "position": 5,
           "driverId": "russell",
           "name": "George Russell",
           "nationality": "British",
           "flagCode": "gb",
           "team": "Mercedes",
-          "points": 10,
+          "points": 12,
           "result": "+9.533"
+        },
+        {
+          "position": 5,
+          "driverId": "norris",
+          "name": "Lando Norris",
+          "nationality": "British",
+          "flagCode": "gb",
+          "team": "McLaren",
+          "points": 10,
+          "result": "+13.790"
         },
         {
           "position": 6,
@@ -1732,11 +1732,11 @@
           "round": 23,
           "race": "Abu Dhabi Grand Prix",
           "date": "2026-12-06",
-          "position": 5,
+          "position": 4,
           "grid": 3,
           "team": "Mercedes",
           "result": "+9.533",
-          "points": 10
+          "points": 12
         }
       ],
       "antonelli": [
@@ -2660,11 +2660,11 @@
           "round": 23,
           "race": "Abu Dhabi Grand Prix",
           "date": "2026-12-06",
-          "position": 4,
+          "position": 5,
           "grid": 7,
           "team": "McLaren",
-          "result": "+8.790",
-          "points": 12
+          "result": "+13.790",
+          "points": 10
         }
       ],
       "max_verstappen": [
