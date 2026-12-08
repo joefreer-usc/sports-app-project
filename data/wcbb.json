@@ -1,31 +1,7 @@
 {
-  "updated": "2026-12-08T04:41:28Z",
+  "updated": "2026-12-08T17:13:50Z",
   "data": {
     "games": [
-      {
-        "id": "401906070",
-        "date": "2026-12-08T03:30Z",
-        "state": "in",
-        "detail": "4:58 - 3rd",
-        "away": {
-          "name": "California Golden Bears",
-          "abbr": "CAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
-          "score": "52",
-          "record": "10-0",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "name": "Loyola Marymount Lions",
-          "abbr": "LMU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2351.png",
-          "score": "33",
-          "record": "8-1",
-          "rank": 0,
-          "winner": false
-        }
-      },
       {
         "id": "401927073",
         "date": "2026-12-08T00:00Z",
@@ -435,15 +411,39 @@
         }
       },
       {
+        "id": "401906070",
+        "date": "2026-12-08T03:30Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "name": "California Golden Bears",
+          "abbr": "CAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
+          "score": "86",
+          "record": "11-0",
+          "rank": 0,
+          "winner": true
+        },
+        "home": {
+          "name": "Loyola Marymount Lions",
+          "abbr": "LMU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2351.png",
+          "score": "61",
+          "record": "8-2",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
         "id": "401926037",
         "date": "2026-12-08T16:00Z",
-        "state": "pre",
-        "detail": "12/8 - 11:00 AM EST",
+        "state": "in",
+        "detail": "4:49 - 3rd",
         "away": {
           "name": "Stony Brook Seawolves",
           "abbr": "STBK",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png",
-          "score": "0",
+          "score": "36",
           "record": "6-2",
           "rank": 0,
           "winner": false
@@ -452,7 +452,7 @@
           "name": "Florida Atlantic Owls",
           "abbr": "FAU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
-          "score": "0",
+          "score": "38",
           "record": "4-5",
           "rank": 0,
           "winner": false
@@ -461,13 +461,13 @@
       {
         "id": "401919650",
         "date": "2026-12-08T16:00Z",
-        "state": "pre",
-        "detail": "12/8 - 11:00 AM EST",
+        "state": "in",
+        "detail": "2:58 - 3rd",
         "away": {
           "name": "Chowan Hawks",
           "abbr": "CWAN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2804.png",
-          "score": "0",
+          "score": "32",
           "record": "",
           "rank": 0,
           "winner": false
@@ -476,7 +476,7 @@
           "name": "Norfolk State Spartans",
           "abbr": "NORF",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
-          "score": "0",
+          "score": "40",
           "record": "5-5",
           "rank": 0,
           "winner": false
@@ -485,13 +485,13 @@
       {
         "id": "401919537",
         "date": "2026-12-08T16:00Z",
-        "state": "pre",
-        "detail": "12/8 - 11:00 AM EST",
+        "state": "in",
+        "detail": "End of 3rd",
         "away": {
           "name": "Susquehanna River Hawks",
           "abbr": "SUSQ",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/216.png",
-          "score": "0",
+          "score": "24",
           "record": "",
           "rank": 0,
           "winner": false
@@ -500,7 +500,7 @@
           "name": "Bucknell Bison",
           "abbr": "BUCK",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2083.png",
-          "score": "0",
+          "score": "63",
           "record": "3-7",
           "rank": 0,
           "winner": false
@@ -509,13 +509,13 @@
       {
         "id": "401911772",
         "date": "2026-12-08T16:00Z",
-        "state": "pre",
-        "detail": "12/8 - 11:00 AM EST",
+        "state": "in",
+        "detail": "1:24 - 3rd",
         "away": {
           "name": "St. Bonaventure Bonnies",
           "abbr": "SBU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/179.png",
-          "score": "0",
+          "score": "40",
           "record": "6-3",
           "rank": 0,
           "winner": false
@@ -524,7 +524,7 @@
           "name": "Cornell Big Red",
           "abbr": "COR",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
-          "score": "0",
+          "score": "27",
           "record": "6-5",
           "rank": 0,
           "winner": false
@@ -2748,7 +2748,7 @@
           "abbr": "LMU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2351.png",
           "score": "0",
-          "record": "8-1",
+          "record": "8-2",
           "rank": 0,
           "winner": false
         },
