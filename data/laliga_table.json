@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T04:34:56Z",
+  "updated": "2026-12-12T18:35:13Z",
   "data": {
     "season": "2026-27 Spanish LALIGA",
     "groups": [
@@ -128,16 +128,42 @@
                 "lastUpdated": "2019-05-08T16:07Z"
               }
             ],
-            "played": "15",
+            "played": "16",
             "won": "7",
-            "drawn": "4",
+            "drawn": "5",
             "lost": "4",
             "gd": "+5",
-            "pts": "25",
+            "pts": "26",
             "note": "Champions League"
           },
           {
             "rank": 6,
+            "id": "102",
+            "name": "Villarreal",
+            "abbr": "VIL",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2021-08-02T20:09Z"
+              }
+            ],
+            "played": "16",
+            "won": "7",
+            "drawn": "3",
+            "lost": "6",
+            "gd": "+6",
+            "pts": "24",
+            "note": "Europa League"
+          },
+          {
+            "rank": 7,
             "id": "93",
             "name": "Athletic Club",
             "abbr": "ATH",
@@ -160,10 +186,10 @@
             "lost": "4",
             "gd": "+9",
             "pts": "23",
-            "note": "Europa League"
+            "note": "Conference League qualifying"
           },
           {
-            "rank": 7,
+            "rank": 8,
             "id": "89",
             "name": "Real Sociedad",
             "abbr": "RSO",
@@ -186,32 +212,6 @@
             "lost": "8",
             "gd": "-8",
             "pts": "22",
-            "note": "Conference League qualifying"
-          },
-          {
-            "rank": 8,
-            "id": "102",
-            "name": "Villarreal",
-            "abbr": "VIL",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2021-08-02T20:09Z"
-              }
-            ],
-            "played": "15",
-            "won": "6",
-            "drawn": "3",
-            "lost": "6",
-            "gd": "+4",
-            "pts": "21",
             "note": ""
           },
           {
@@ -232,12 +232,12 @@
                 "lastUpdated": "2021-08-02T20:09Z"
               }
             ],
-            "played": "15",
+            "played": "16",
             "won": "5",
-            "drawn": "5",
+            "drawn": "6",
             "lost": "5",
             "gd": "+1",
-            "pts": "20",
+            "pts": "21",
             "note": ""
           },
           {
@@ -336,11 +336,11 @@
                 "lastUpdated": "2019-05-08T16:07Z"
               }
             ],
-            "played": "15",
+            "played": "16",
             "won": "5",
             "drawn": "3",
-            "lost": "7",
-            "gd": "-10",
+            "lost": "8",
+            "gd": "-12",
             "pts": "18",
             "note": ""
           },
@@ -424,6 +424,32 @@
           },
           {
             "rank": 17,
+            "id": "1538",
+            "name": "Levante",
+            "abbr": "LEV",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2019-05-08T16:07Z"
+              }
+            ],
+            "played": "16",
+            "won": "2",
+            "drawn": "7",
+            "lost": "7",
+            "gd": "-8",
+            "pts": "13",
+            "note": ""
+          },
+          {
+            "rank": 18,
             "id": "2922",
             "name": "Getafe",
             "abbr": "GET",
@@ -446,32 +472,6 @@
             "lost": "8",
             "gd": "-16",
             "pts": "13",
-            "note": ""
-          },
-          {
-            "rank": 18,
-            "id": "1538",
-            "name": "Levante",
-            "abbr": "LEV",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2019-05-08T16:07Z"
-              }
-            ],
-            "played": "15",
-            "won": "2",
-            "drawn": "6",
-            "lost": "7",
-            "gd": "-8",
-            "pts": "12",
             "note": "Relegation"
           },
           {
@@ -492,12 +492,12 @@
                 "lastUpdated": "2019-05-08T16:07Z"
               }
             ],
-            "played": "15",
+            "played": "16",
             "won": "2",
-            "drawn": "5",
+            "drawn": "6",
             "lost": "8",
             "gd": "-9",
-            "pts": "11",
+            "pts": "12",
             "note": "Relegation"
           },
           {
