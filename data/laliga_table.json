@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T18:59:08Z",
+  "updated": "2026-12-13T20:41:53Z",
   "data": {
     "season": "2026-27 Spanish LALIGA",
     "groups": [
@@ -138,6 +138,32 @@
           },
           {
             "rank": 6,
+            "id": "89",
+            "name": "Real Sociedad",
+            "abbr": "RSO",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2019-05-08T16:07Z"
+              }
+            ],
+            "played": "17",
+            "won": "8",
+            "drawn": "1",
+            "lost": "8",
+            "gd": "-6",
+            "pts": "25",
+            "note": "Europa League"
+          },
+          {
+            "rank": 7,
             "id": "93",
             "name": "Athletic Club",
             "abbr": "ATH",
@@ -160,10 +186,10 @@
             "lost": "4",
             "gd": "+9",
             "pts": "24",
-            "note": "Europa League"
+            "note": "Conference League qualifying"
           },
           {
-            "rank": 7,
+            "rank": 8,
             "id": "102",
             "name": "Villarreal",
             "abbr": "VIL",
@@ -186,32 +212,6 @@
             "lost": "6",
             "gd": "+6",
             "pts": "24",
-            "note": "Conference League qualifying"
-          },
-          {
-            "rank": 8,
-            "id": "89",
-            "name": "Real Sociedad",
-            "abbr": "RSO",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2019-05-08T16:07Z"
-              }
-            ],
-            "played": "16",
-            "won": "7",
-            "drawn": "1",
-            "lost": "8",
-            "gd": "-8",
-            "pts": "22",
             "note": ""
           },
           {
@@ -466,11 +466,11 @@
                 "lastUpdated": "2026-10-12T17:04Z"
               }
             ],
-            "played": "15",
+            "played": "16",
             "won": "3",
             "drawn": "4",
-            "lost": "8",
-            "gd": "-16",
+            "lost": "9",
+            "gd": "-18",
             "pts": "13",
             "note": "Relegation"
           },
