@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T07:44:56Z",
+  "updated": "2026-12-13T18:59:07Z",
   "data": {
     "games": [
       {
@@ -8,6 +8,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "337",
           "name": "Brentford",
           "abbr": "BRE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
@@ -17,6 +18,7 @@
           "winner": true
         },
         "home": {
+          "id": "370",
           "name": "Fulham",
           "abbr": "FUL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
@@ -32,6 +34,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "361",
           "name": "Newcastle United",
           "abbr": "NEW",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
@@ -41,6 +44,7 @@
           "winner": true
         },
         "home": {
+          "id": "373",
           "name": "Ipswich Town",
           "abbr": "IPS",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
@@ -56,6 +60,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "357",
           "name": "Leeds United",
           "abbr": "LEE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
@@ -65,6 +70,7 @@
           "winner": false
         },
         "home": {
+          "id": "364",
           "name": "Liverpool",
           "abbr": "LIV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
@@ -80,6 +86,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "363",
           "name": "Chelsea",
           "abbr": "CHE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
@@ -89,6 +96,7 @@
           "winner": false
         },
         "home": {
+          "id": "382",
           "name": "Manchester City",
           "abbr": "MNC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
@@ -101,71 +109,77 @@
       {
         "id": "401878746",
         "date": "2026-12-13T14:00Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "post",
+        "detail": "FT",
         "away": {
+          "id": "349",
           "name": "AFC Bournemouth",
           "abbr": "BOU",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-          "score": "0",
-          "record": "6-4-4",
+          "score": "1",
+          "record": "6-4-5",
           "rank": 0,
           "winner": false
         },
         "home": {
+          "id": "359",
           "name": "Arsenal",
           "abbr": "ARS",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
-          "score": "0",
-          "record": "9-4-1",
+          "score": "4",
+          "record": "10-4-1",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401878745",
         "date": "2026-12-13T14:00Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "post",
+        "detail": "FT",
         "away": {
+          "id": "368",
           "name": "Everton",
           "abbr": "EVE",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-          "score": "0",
-          "record": "4-6-4",
+          "score": "1",
+          "record": "4-6-5",
           "rank": 0,
           "winner": false
         },
         "home": {
+          "id": "331",
           "name": "Brighton & Hove Albion",
           "abbr": "BHA",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
-          "score": "0",
-          "record": "7-3-4",
+          "score": "2",
+          "record": "8-3-4",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401878741",
         "date": "2026-12-13T14:00Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "post",
+        "detail": "FT",
         "away": {
+          "id": "393",
           "name": "Nottingham Forest",
           "abbr": "NFO",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
-          "score": "0",
-          "record": "3-5-6",
+          "score": "2",
+          "record": "3-6-6",
           "rank": 0,
           "winner": false
         },
         "home": {
+          "id": "366",
           "name": "Sunderland",
           "abbr": "SUN",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
-          "score": "0",
-          "record": "3-3-8",
+          "score": "2",
+          "record": "3-4-8",
           "rank": 0,
           "winner": false
         }
@@ -173,23 +187,25 @@
       {
         "id": "401879208",
         "date": "2026-12-13T16:30Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "post",
+        "detail": "FT",
         "away": {
+          "id": "362",
           "name": "Aston Villa",
           "abbr": "AVL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-          "score": "0",
-          "record": "4-7-3",
+          "score": "6",
+          "record": "5-7-3",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
+          "id": "388",
           "name": "Coventry City",
           "abbr": "COV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
           "score": "0",
-          "record": "5-0-9",
+          "record": "5-0-10",
           "rank": 0,
           "winner": false
         }
@@ -200,6 +216,7 @@
         "state": "pre",
         "detail": "Scheduled",
         "away": {
+          "id": "360",
           "name": "Manchester United",
           "abbr": "MAN",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
@@ -209,6 +226,7 @@
           "winner": false
         },
         "home": {
+          "id": "384",
           "name": "Crystal Palace",
           "abbr": "CRY",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
@@ -224,6 +242,7 @@
         "state": "pre",
         "detail": "Scheduled",
         "away": {
+          "id": "367",
           "name": "Tottenham Hotspur",
           "abbr": "TOT",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
@@ -233,6 +252,7 @@
           "winner": false
         },
         "home": {
+          "id": "306",
           "name": "Hull City",
           "abbr": "HUL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
