@@ -112,6 +112,7 @@ function favoriteButton(sportId, team, extraClass) {
   return '<button type="button" class="favorite-button' + (active ? ' active' : '') + (extraClass ? ' ' + esc(extraClass) : '') + '"' +
     ' data-favorite-sport="' + esc(sportId) + '" data-favorite-abbr="' + esc(team.abbr) + '"' +
     ' data-favorite-name="' + esc(team.name || team.abbr) + '" data-favorite-logo="' + esc(team.logo || "") + '"' +
+    ' data-favorite-id="' + esc(team.id || "") + '"' +
     ' aria-pressed="' + (active ? "true" : "false") + '" aria-label="' + esc(label) + '" title="' + esc(label) + '">' +
     '<span aria-hidden="true">' + (active ? "★" : "☆") + '</span></button>';
 }
@@ -126,6 +127,7 @@ function toggleFavorite(button) {
   else favorites[key] = {
     sportId: sportId,
     abbr: abbr,
+    id: button.getAttribute("data-favorite-id") || "",
     name: button.getAttribute("data-favorite-name") || abbr,
     logo: button.getAttribute("data-favorite-logo") || ""
   };
@@ -264,7 +266,7 @@ function homeEditionMarkup(loading = false) {
     own.find((item) => item.game.state === "pre" && Date.parse(item.game.date) >= Date.now());
   const quick = today.filter((item) => item !== featured).slice(0, 3);
   const teamChips = entries.map((saved) => '<button type="button" class="edition-chip" ' +
-    (["nfl", "nba"].includes(saved.sportId) ? 'data-team="' + esc(saved.abbr) + '" data-team-sport="' + esc(saved.sportId) + '"' :
+    (canOpenTeamProfile(saved.sportId, saved) ? teamProfileAttrs(saved.sportId, saved) :
       'data-league="' + esc(saved.sportId) + '"') + '>' + crestMark(editionCrests(saved.sportId, saved), saved.abbr) + esc(saved.name || saved.abbr) + '</button>').join("");
   return '<section class="edition-title"><h2>Home</h2><span>Your personal sports hub</span><time>' +
     esc(new Date().toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"})) + '</time></section>' +
@@ -381,10 +383,10 @@ async function renderFavorites() {
 
   const teamCards = Object.values(favoriteMap).map((team) => {
     const sport = SPORTS.find((item) => item.id === team.sportId) || {};
-    const canOpen = ["nfl", "nba"].includes(team.sportId);
+    const canOpen = canOpenTeamProfile(team.sportId, team);
     return '<article class="favorite-team-card">' +
       '<button type="button" class="favorite-team-main" ' + (canOpen
-        ? 'data-team="' + esc(team.abbr) + '" data-team-sport="' + esc(team.sportId) + '"'
+        ? teamProfileAttrs(team.sportId, team)
         : 'data-league="' + esc(team.sportId) + '"') + '>' +
       (team.logo ? '<img src="' + esc(team.logo) + '" alt="" loading="lazy">' : '<span class="favorite-team-fallback">' + esc(team.abbr) + '</span>') +
       '<span><strong>' + esc(team.name) + '</strong><small>' + esc(sport.side || sport.label || team.sportId.toUpperCase()) + '</small></span></button>' +
@@ -1070,8 +1072,8 @@ function teamRow(t, state, isWinner, sportId) {
   const score = state === "pre" ? "" : esc(t.score);
   const mark = crestMark(editionCrests(sportId, t), t.abbr);
   const name = '<span class="team-name">' + esc(t.name || t.abbr) + '</span>';
-  const linkedName = ["nfl", "nba"].includes(sportId) && t.abbr
-    ? '<button type="button" class="team-link" data-team="' + esc(t.abbr) + '" data-team-sport="' + esc(sportId) + '" aria-label="View ' +
+  const linkedName = canOpenTeamProfile(sportId, t)
+    ? '<button type="button" class="team-link" ' + teamProfileAttrs(sportId, t) + ' aria-label="View ' +
       esc(t.name || t.abbr) + '">' + name + '</button>'
     : name;
   return '<div class="team' + (isWinner ? " win" : "") + '">' +
@@ -1290,8 +1292,11 @@ function renderRankings(data, sportId, scoreLogos) {
         ? '<span class="up">&#9650;' + (t.previous - t.rank) + "</span>"
         : '<span class="down">&#9660;' + (t.rank - t.previous) + "</span>";
     }
-    return '<tr><td class="pos">' + esc(t.rank) + '</td><td><span class="table-team">' +
-      crestMark(editionCrests(sportId, t, scoreLogos?.[String(t.abbr || "").toUpperCase()]), t.abbr) + '<span>' + esc(t.name || t.abbr) + '</span></span>' +
+    const mark = '<span class="table-team">' +
+      crestMark(editionCrests(sportId, t, scoreLogos?.[String(t.abbr || "").toUpperCase()]), t.abbr) + '<span>' + esc(t.name || t.abbr) + '</span></span>';
+    const name = isCollegeHoops(sportId) && canOpenTeamProfile(sportId, t) ?
+      '<button type="button" class="team-link" ' + teamProfileAttrs(sportId, t) + '>' + mark + '</button>' : mark;
+    return '<tr><td class="pos">' + esc(t.rank) + '</td><td>' + name +
       (t.record ? '<span class="sub">' + esc(t.record) + "</span>" : "") + "</td>" +
       '<td class="num">' + trend + "</td></tr>";
   });
@@ -1528,6 +1533,8 @@ function renderSoccerTable(data, sportId, scoreLogos) {
 
 function renderLeague(sport, scores, extra, nflTeams) {
   let html = sideSwitch(sport);
+  if (isCollegeHoops(sport.id)) html += '<div class="college-league-bar"><span>Campus Hoops</span>' +
+    '<button type="button" class="edition-text-button" data-college-directory>Browse teams <span aria-hidden="true">→</span></button></div>';
   html += '<div class="league-layout"><div class="league-primary">';
   if (scores) {
     // The games sit in their own box so live updates can swap them without
@@ -1710,7 +1717,8 @@ function playPeriodLabel(play, sportId) {
   const display = raw && typeof raw === "object" ? (raw.displayValue || raw.shortDisplayName || raw.name) : "";
   if (display) return display;
   if (!Number.isFinite(number)) return "";
-  if (["nfl", "nba", "cbb", "wcbb"].includes(sportId)) return number > 4 ? "OT" : "Q" + number;
+  if (sportId === "cbb") return number > 2 ? "OT" : "Half " + number;
+  if (["nfl", "nba", "wcbb"].includes(sportId)) return number > 4 ? "OT" : "Q" + number;
   if (sportId === "mlb") return "Inn " + number;
   return number === 1 ? "1st" : number === 2 ? "2nd" : String(number);
 }
@@ -2243,8 +2251,8 @@ function renderGameCenterHeader(data, game, sport, compact) {
     weekday: "short", month: "short", day: "numeric", hour: "numeric", minute: "2-digit"
   });
   const team = (item, side) => {
-    const linked = ["nfl", "nba"].includes(sport.id) && item.abbr
-      ? '<button type="button" class="game-center-team-link" data-team="' + esc(item.abbr) + '" data-team-sport="' + esc(sport.id) + '">' + esc(item.name) + '</button>'
+    const linked = canOpenTeamProfile(sport.id, item)
+      ? '<button type="button" class="game-center-team-link" ' + teamProfileAttrs(sport.id, item) + '>' + esc(item.name) + '</button>'
       : '<strong>' + esc(item.name) + '</strong>';
     return '<div class="game-center-team ' + side + '">' +
       '<div class="game-center-logo">' + crestMark(editionCrests(sport.id, item), item.abbr) + '</div>' +
@@ -2279,7 +2287,8 @@ function renderGameCenter(data, game, sport, controls = {}) {
 
 function backButton() {
   return '<button type="button" class="back" id="back">&lsaquo; ' +
-    (detail?.programParent ? 'Back to team' : 'Back to scores') + '</button>';
+    (detail?.programParent ? 'Back to team' : detail?.collegeParent?.kind === "college-directory" ? 'Back to teams' :
+      detail?.collegeParent?.game ? 'Back to game' : 'Back to scores') + '</button>';
 }
 
 async function showDetail() {
@@ -2611,6 +2620,199 @@ function openNBAPlayer(playerId, teamAbbr) {
 
 const TEAM_PROGRAM_TABS = {overview: "Overview", schedule: "Schedule", roster: "Roster", stats: "Stats"};
 
+function isCollegeHoops(sport) { return sport === "cbb" || sport === "wcbb"; }
+
+function collegeTeamId(team) {
+  const id = String(team.id || team.teamId || "");
+  if (/^\d+$/.test(id)) return id;
+  return String(team.logo || "").match(/\/teamlogos\/ncaa\/(?:[^/]+\/)*(\d+)(?:_[a-z]+)?\.[a-z]+(?:\?|$)/i)?.[1] || "";
+}
+
+function canOpenTeamProfile(sport, team) {
+  return (isCollegeHoops(sport) && !!collegeTeamId(team)) || (["nfl", "nba", "cbb", "wcbb"].includes(sport) && !!team.abbr);
+}
+
+function teamProfileAttrs(sport, team) {
+  return 'data-team="' + esc(team.abbr || "") + '" data-team-sport="' + esc(sport) + '"' +
+    (isCollegeHoops(sport) ? ' data-college-id="' + esc(collegeTeamId(team)) + '" data-college-name="' +
+      esc(team.name || team.displayName || "") + '" data-college-logo="' + esc(team.logo || "") + '"' : "");
+}
+
+const collegeCatalogRequests = new Map();
+const collegeProfileRequests = new Map();
+
+function collegeCatalog(sport) {
+  const old = collegeCatalogRequests.get(sport);
+  if (old && Date.now() < old.until) return old.promise;
+  const entry = {until: Date.now() + 15 * 60000};
+  entry.promise = getJson("data/" + sport + "_teams.json").then((result) =>
+    Array.isArray(result?.data?.teams) ? result.data.teams : []).catch(() => { entry.until = Date.now() + 60000; return []; });
+  collegeCatalogRequests.set(sport, entry);
+  return entry.promise;
+}
+
+function collegeTeamsFromScores(scores) {
+  return (scores?.data?.games || []).flatMap((game) => [game.away, game.home]).filter(Boolean);
+}
+
+function collegeDirectoryEntries(catalog, scores, rankings) {
+  const teams = new Map();
+  const byAbbr = new Map();
+  const withId = [...catalog, ...collegeTeamsFromScores(scores)];
+  for (const team of withId) {
+    const id = collegeTeamId(team);
+    if (!id) continue;
+    const first = teams.get(id);
+    teams.set(id, first ? {...team, ...first, record: team.record || first.record} : {...team, id});
+    const key = String(team.abbr || "").toUpperCase();
+    if (key) {
+      const ids = byAbbr.get(key) || new Set();
+      ids.add(id);
+      byAbbr.set(key, ids);
+    }
+  }
+  for (const team of rankings?.data?.teams || []) {
+    const ids = byAbbr.get(String(team.abbr || "").toUpperCase());
+    const id = collegeTeamId(team) || (ids?.size === 1 ? [...ids][0] : "");
+    if (id) teams.set(id, {...team, ...teams.get(id), id, rank: team.rank});
+    // Keep the poll link available on the scores page, but don't add an
+    // unresolved school to the directory's navigable results.
+  }
+  return [...teams.values()].filter((team) => team.name).sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function collegeDirectoryList(d) {
+  const query = d.query.trim().toLowerCase();
+  const matching = d.teams.filter((team) => [team.name, team.shortName, team.abbr].some((value) =>
+    String(value || "").toLowerCase().includes(query)));
+  const limit = d.limit || 48;
+  return '<p class="muted" role="status">' + matching.length + (matching.length === 1 ? ' team' : ' teams') +
+    (matching.length > limit ? ' · showing ' + limit : '') + '</p><div class="college-team-list">' +
+    matching.slice(0, limit).map((team) => '<button type="button" ' + teamProfileAttrs(d.sportId, team) + '>' +
+      crestMark(editionCrests(d.sportId, team), team.abbr) + '<span><strong>' + esc(team.name) + '</strong>' +
+      (Number(team.rank) > 0 ? '<small>Ranked #' + esc(team.rank) + '</small>' : '') +
+      '</span><span aria-hidden="true">→</span></button>').join("") + '</div>' +
+    (!matching.length ? '<p class="muted">No teams match that search.</p>' : '') +
+    (matching.length > limit ? '<button type="button" class="edition-text-button" data-more-college-teams>Show more teams</button>' : '');
+}
+
+async function showCollegeDirectory(d) {
+  if (!d.teams) {
+    view.innerHTML = backButton() + '<div class="message">Loading college teams…</div>';
+    const sport = SPORTS.find((s) => s.id === d.sportId);
+    const [catalog, scores, rankings] = await Promise.all([
+      collegeCatalog(d.sportId),
+      loaded[d.sportId]?.scores || getJson(sport.scores).catch(() => null),
+      loaded[d.sportId]?.extra || getJson(sport.extra).catch(() => null)
+    ]);
+    if (detail !== d) return;
+    d.teams = collegeDirectoryEntries(catalog, scores, rankings);
+    d.full = catalog.length > 0;
+  }
+  view.innerHTML = backButton() + '<section class="college-directory program-card"><span class="program-kicker">Campus Hoops</span><h2>' +
+    (d.sportId === "wcbb" ? "Women’s" : "Men’s") + ' College Basketball Teams</h2>' +
+    '<p class="muted">' + (d.full ? 'Find a Division I team.' :
+      'Showing teams from the available scores and rankings. Run the Update sports data workflow to load the full directory.') +
+    '</p><label for="college-team-search">Search by school, nickname, or abbreviation</label>' +
+    '<input id="college-team-search" type="search" value="' + esc(d.query) + '" autocomplete="off">' +
+    '<div id="college-team-results">' + collegeDirectoryList(d) + '</div></section>';
+}
+
+function openCollegeDirectory(sportId) {
+  detail = {kind: "college-directory", sportId, returnTo: current, query: ""};
+  history.pushState({detail: true}, "", location.href);
+  window.scrollTo(0, 0);
+  show();
+}
+
+function openCollegeTeam(sportId, seed) {
+  const parent = detail?.sportId === sportId && (detail.game || detail.kind === "college-directory") ? detail : null;
+  detail = {kind:"college-team", sportId, seed, returnTo:current, collegeParent: parent};
+  current = sportId;
+  history.pushState({detail: true}, "", location.href);
+  window.scrollTo(0, 0);
+  show();
+}
+
+function collegeTeamProfile(sport, id) {
+  const key = sport.id + ":" + id;
+  const old = collegeProfileRequests.get(key);
+  if (old && Date.now() < old.until) return old.promise;
+  const entry = {until: Date.now() + 5 * 60000};
+  const base = "/apis/site/v2/sports/" + sport.espn + "/teams/" + encodeURIComponent(id);
+  entry.promise = Promise.all(["schedule", "roster"].map((endpoint) => espnGet(base + "/" + endpoint,
+    {signal: AbortSignal.timeout(9000)}).catch(() => null))).then(([schedule, roster]) => {
+      if (!schedule || !roster) entry.until = Date.now() + 15000;
+      return {schedule, roster};
+    });
+  collegeProfileRequests.set(key, entry);
+  return entry.promise;
+}
+
+function collegeScoreFallback(scores, identity) {
+  const events = (scores?.data?.games || []).filter((game) => [game.away, game.home].some((side) => {
+    const id = side && collegeTeamId(side);
+    return id ? id === identity.id : !!side?.abbr && side.abbr === identity.abbr;
+  })).map((game) => ({
+    id: game.id, date: game.date,
+    competitions: [{status: {type:{state: game.state, shortDetail: game.detail}},
+      competitors: ["away", "home"].map((homeAway) => {
+        const side = game[homeAway] || {};
+        return {homeAway, winner: side.winner, score: side.score,
+          team: {id: collegeTeamId(side) || (side.abbr === identity.abbr ? identity.id : ""), displayName: side.name,
+            abbreviation: side.abbr, logo: side.logo}};
+      })}]
+  }));
+    return {events, partial: true};
+}
+
+async function showCollegeTeam(d, force = false) {
+  if (d.data && !force) {
+    const {team, schedule, roster} = d.data;
+    paintTeamProgram(d, team.abbreviation, team, schedule, null, {}, roster);
+    return;
+  }
+  const sport = SPORTS.find((s) => s.id === d.sportId);
+  if (force) collegeProfileRequests.delete(sport.id + ":" + (d.data?.team.id || collegeTeamId(d.seed)));
+  updatedEl.textContent = "";
+  view.innerHTML = backButton() + '<div class="message" role="status">Loading campus program…</div>';
+  const seedId = collegeTeamId(d.seed);
+  const pending = seedId ? collegeTeamProfile(sport, seedId) : null;
+  const [catalog, scores, rankings] = await Promise.all([
+    collegeCatalog(sport.id),
+    loaded[sport.id]?.scores || getJson(sport.scores).catch(() => null),
+    loaded[sport.id]?.extra || getJson(sport.extra).catch(() => null)
+  ]);
+  if (detail !== d) return;
+  const teams = collegeDirectoryEntries(catalog, scores, rankings);
+  const matches = teams.filter((team) => team.abbr && team.abbr.toUpperCase() === String(d.seed.abbr || "").toUpperCase() && collegeTeamId(team));
+  const entry = seedId ? teams.find((team) => collegeTeamId(team) === seedId) :
+    matches.find((team) => team.name.toLowerCase() === String(d.seed.name || "").toLowerCase()) ||
+    (matches.length === 1 ? matches[0] : null);
+  const id = seedId || collegeTeamId(entry || {});
+  if (!id) {
+    view.innerHTML = backButton() + '<div class="message">This school could not be matched to the team feed. Try its score card or run the Update sports data workflow for the team directory.</div>';
+    return;
+  }
+  const {schedule, roster} = await (pending || collegeTeamProfile(sport, id));
+  if (detail !== d) return;
+  const meta = schedule?.team || roster?.team || {};
+  const identity = {...d.seed, ...entry, id};
+  const team = {...meta, id,
+    abbreviation: meta.abbreviation || identity.abbr || "",
+    displayName: meta.displayName || identity.name || "College Basketball",
+    color: meta.color || identity.color,
+    alternateColor: meta.alternateColor || identity.alternateColor,
+    logo: teamLogo(meta) || identity.logo || "https://a.espncdn.com/i/teamlogos/ncaa/500/" + id + ".png",
+    standingSummary: meta.standingSummary || "",
+    recordSummary: meta.recordSummary || meta.record?.items?.[0]?.summary || identity.record || "",
+    rank: entry?.rank};
+  d.data = {team, schedule: Array.isArray(schedule?.events) ? schedule : collegeScoreFallback(scores, identity),
+    roster: roster || {}};
+  d.rosterUnavailable = !Object.keys(rosterAthletes(d.data.roster)).length;
+  paintTeamProgram(d, team.abbreviation, team, d.data.schedule, null, {}, d.data.roster);
+}
+
 function teamProgramGames(schedule, teamId) {
   return (schedule.events || []).flatMap((event) => {
     const comp = event.competitions?.[0] || {};
@@ -2661,7 +2863,9 @@ function teamProgramDate(game, includeTime = false) {
 
 function teamProgramDepth(sport, depth, roster) {
   const players = rosterAthletes(roster);
-  const groups = sport === "nba" ? {rotation: {}} : {offense: {}, defense: {}, special: {}};
+  const college = isCollegeHoops(sport);
+  const basketball = sport === "nba" || college;
+  const groups = basketball ? {rotation: {}} : {offense: {}, defense: {}, special: {}};
   const unitFor = (position) => /^(PK|K|P|H|PR|KR|LS)$/.test(position) ? "special" :
     /^(QB|RB|FB|HB|WR|TE|OL|LT|LG|C|RG|RT|OT|OG|T|G)$/.test(position) ? "offense" : "defense";
   const add = (group, position, label, player, id, rank) => {
@@ -2669,14 +2873,15 @@ function teamProgramDepth(sport, depth, roster) {
     if (!name || !position) return;
     const row = groups[group][position] ||= { label, players: [] };
     if (!row.players.some((x) => id ? x.id === id : x.name === name)) {
-      row.players.push({id, name, rank, jersey: player.jersey, image: nflPlayerImage(player)});
+      row.players.push({id, name, rank, jersey: player.jersey, image: nflPlayerImage(player),
+        year: player.experience?.displayValue || player.experience?.abbreviation || ""});
     }
   };
   [depth, ...(depth.items || [])].forEach((chart) => {
     Object.entries(chart.positions || {}).forEach(([key, position]) => {
       const pos = String(position.position?.abbreviation || position.abbreviation || key).toUpperCase();
       if (!/^[A-Z0-9-]{1,8}$/.test(pos)) return;
-      const unit = sport === "nba" ? "rotation" : unitFor(pos);
+      const unit = basketball ? "rotation" : unitFor(pos);
       const label = position.position?.displayName || position.position?.name || pos;
       (position.athletes || position.items || []).forEach((slot, i) => {
         const ref = slot.athlete || slot.player || slot;
@@ -2687,10 +2892,14 @@ function teamProgramDepth(sport, depth, roster) {
   });
   const published = Object.fromEntries(Object.entries(groups).map(([key, rows]) => [key, !!Object.keys(rows).length]));
   Object.entries(players).forEach(([id, player]) => {
-    const pos = nflPlayerPosition(player).toUpperCase();
+    const raw = nflPlayerPosition(player).toUpperCase();
+    const pos = college ? /^(?:[PS]?G|(?:POINT |SHOOTING )?GUARD)$/.test(raw) ? "G" :
+      /^(?:[SP]?F|(?:SMALL |POWER )?FORWARD)$/.test(raw) ? "F" : /^(?:C|CENTER)$/.test(raw) ? "C" :
+      raw.replace(/[^A-Z]/g, "") === "GF" ? "G-F" : raw.replace(/[^A-Z]/g, "") === "FC" ? "F-C" : "OTHER" : raw;
     if (!/^[A-Z0-9-]{1,8}$/.test(pos)) return;
-    const group = sport === "nba" ? "rotation" : unitFor(pos);
-    if (!published[group]) add(group, pos, player.position?.displayName || player.position?.name || pos, player, id, 99);
+    const group = basketball ? "rotation" : unitFor(pos);
+    const labels = {G:"Guards", F:"Forwards", C:"Centers", "G-F":"Guard / Forward", "F-C":"Forward / Center", OTHER:"Other positions"};
+    if (!published[group]) add(group, pos, (college ? labels[pos] : player.position?.displayName || player.position?.name) || pos, player, id, 99);
   });
   return Object.fromEntries(Object.entries(groups).filter(([, positions]) => Object.keys(positions).length)
     .map(([key, positions]) => [key, {published: published[key], positions}]));
@@ -2715,11 +2924,13 @@ const FILM_POSITIONS = {
 
 function renderTeamFilm(program, controls) {
   const {sport, abbr, units} = program;
+  const college = isCollegeHoops(sport);
   const keys = Object.keys(units);
   const key = keys.includes(controls.unit) ? controls.unit : keys[0];
-  if (!key) return '<section class="program-card"><h3>Film Room</h3><p class="muted">Roster data hasn’t been posted yet.</p></section>';
+  if (!key) return '<section class="program-card"><h3>' + (college ? 'Roster Court' : 'Film Room') +
+    '</h3><p class="muted">Roster data isn’t available yet.</p></section>';
   const {positions, published} = units[key];
-  const map = FILM_POSITIONS[key];
+  const map = college ? {G:[50,77], F:[21,44], C:[50,26], "G-F":[79,55], "F-C":[75,25]} : FILM_POSITIONS[key];
   const codes = Object.keys(positions).sort((a, b) => {
     const order = Object.keys(map);
     return (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99);
@@ -2737,22 +2948,27 @@ function renderTeamFilm(program, controls) {
     occupied.add(String(map[code]));
     return true;
   });
-  const lines = sport === "nba"
+  const lines = sport !== "nfl"
     ? '<path d="M10 12H490V348H10Z M174 12V163H326V12 M174 163A76 60 0 0 0 326 163 M43 12V55C43 255 457 255 457 55V12 M219 32H281"/><circle cx="250" cy="49" r="12"/>'
     : '<path d="M12 12H488V348H12Z M12 64H488 M12 122H488 M12 180H488 M12 238H488 M12 296H488 M173 24V335 M327 24V335"/>';
-  return '<section class="program-card program-film"><h3>Film Room</h3><p class="muted">Tap a position to explore the ' +
-    (published ? 'published depth chart. This isn’t a confirmed game-day lineup.' : 'roster. Published depth order is unavailable.') +
+  return '<section class="program-card program-film"><h3>' + (college ? 'Roster Court' : 'Film Room') + '</h3><p class="muted">' +
+    (college ? 'Pick a position group to see the roster. Court spots are for browsing, not a starting lineup.' :
+      'Tap a position to explore the ' + (published ? 'published depth chart. This isn’t a confirmed game-day lineup.' : 'roster. Published depth order is unavailable.')) +
     '</p>' + (keys.length > 1 ? '<div class="program-controls" role="group" aria-label="Unit">' + keys.map((unit) =>
       '<button type="button" data-program-unit="' + unit + '" aria-pressed="' + (unit === key) + '">' + FILM_UNITS[unit] + '</button>').join("") + '</div>' : '') +
-    '<div class="program-film-grid"><div class="program-surface ' + sport + '" role="group" aria-label="Position diagram">' +
+    '<div class="program-film-grid"><div class="program-surface ' + (college ? 'nba' : sport) + '" role="group" aria-label="Position diagram">' +
     '<svg viewBox="0 0 500 360" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>' +
     markers.map((code) => picker(code, map[code])).join("") + '</div>' +
     '<div class="program-scout" aria-live="polite"><span class="program-kicker">' + esc(selected) + ' · ' + esc(position.label) + '</span>' +
+    (college ? '<ul class="program-college-roster">' + players.slice().sort((a,b) => a.name.localeCompare(b.name)).map((player) =>
+      '<li>' + (player.image ? '<img src="' + esc(player.image) + '" alt="" loading="lazy">' : '') +
+      '<span><strong>' + esc(player.name) + '</strong><small>' + esc([player.jersey != null && player.jersey !== "" ? '#' + player.jersey : '', player.year].filter(Boolean).join(' · ')) +
+      '</small></span></li>').join("") + '</ul>' :
     (featured.image ? '<img alt="" loading="lazy" src="' + esc(featured.image) + '">' : '') +
     '<h4>' + esc(featured.name) + '</h4>' + (featured.jersey != null ? '<p>#' + esc(featured.jersey) + '</p>' : '') +
     (featured.id ? teamProgramPlayerLink(featured, sport, abbr, 'View player <span aria-hidden="true">→</span>') : '') +
     '<h5>Position depth</h5><ol>' + players.map((player) => '<li>' + teamProgramPlayerLink(player, sport, abbr, esc(player.name), sport + '-player-link') +
-      (player.jersey != null ? '<small>#' + esc(player.jersey) + '</small>' : '') + '</li>').join("") + '</ol></div></div>' +
+      (player.jersey != null ? '<small>#' + esc(player.jersey) + '</small>' : '') + '</li>').join("") + '</ol>') + '</div></div>' +
     '<div class="program-controls program-position-list" role="group" aria-label="All positions">' +
     codes.map((code) => picker(code)).join("") + '</div></section>';
 }
@@ -2782,8 +2998,9 @@ function renderTeamProgramOverview(program) {
   highlights.forEach((key) => add(positions[key]?.players.slice().sort((a,b) => a.rank - b.rank)[0], key));
   Object.values(positions).forEach((position) => add(position.players[0], position.label));
   const crest = (src) => src ? '<img src="' + esc(src) + '" alt="">' : '';
+  const college = isCollegeHoops(sport);
   return '<div class="program-overview"><section class="program-ticket"><div class="program-kicker">' +
-    (live ? 'In progress' : 'Next game') + '</div>' + (next ? '<div class="program-matchup">' + crest(logo) +
+    (live ? 'In progress' : college ? 'Next tipoff' : 'Next game') + '</div>' + (next ? '<div class="program-matchup">' + crest(logo) +
       '<h3>' + (next.neutral ? 'vs ' : next.awayGame ? 'at ' : 'vs ') + esc(next.opponent.name) + '</h3>' + crest(next.opponent.logo) + '</div>' +
       '<p>' + esc([live ? next.detail : teamProgramDate(next, true), next.venue].filter(Boolean).join(' · ')) + '</p>' +
       (next.id ? '<button class="program-action" type="button" data-program-game="' + esc(next.id) + '">Game Center <span aria-hidden="true">→</span></button>' : '') :
@@ -2795,7 +3012,9 @@ function renderTeamProgramOverview(program) {
       const label = esc((game.outcome === "W" ? "Win" : game.outcome === "L" ? "Loss" : "Tie") + " against " + game.opponent.name + ", " + game.scoreline);
       return game.id ? '<button type="button" data-program-game="' + esc(game.id) + '" aria-label="' + label + '">' + content + '</button>' : '<span>' + content + '</span>';
     }).join("") + '</div></section></div>' +
-    (picks.length ? '<section class="program-card program-players"><h3>Players to know</h3><div>' + picks.map(({player,label}) =>
+    (college ? '<section class="program-card program-campus-note"><div><span class="program-kicker">The student section</span><h3>Meet the roster</h3><p class="muted">Explore the team by position on the Roster Court.</p></div>' +
+      '<button class="program-action" type="button" data-program-tab="roster">Open Roster Court <span aria-hidden="true">→</span></button></section>' :
+    picks.length ? '<section class="program-card program-players"><h3>Players to know</h3><div>' + picks.map(({player,label}) =>
       teamProgramPlayerLink(player, sport, abbr, (player.image ? '<img alt="" loading="lazy" src="' + esc(player.image) + '">' :
         '<span class="program-jersey" aria-hidden="true">' + esc(player.jersey != null ? '#' + player.jersey : label) + '</span>') +
         '<span><strong>' + esc(player.name) + '</strong><small>' + esc(label) + '</small></span><span aria-hidden="true">↗</span>', "program-player-card")).join("") +
@@ -2845,6 +3064,33 @@ function renderTeamProgramSchedule(program) {
   return '<section class="program-card program-schedule"><h3>Season schedule</h3>' + content + '</section>';
 }
 
+function renderCollegeProgramStats(program) {
+  const games = program.games.filter((game) => game.outcome && Number.isFinite(game.time) && (!game.seasonType || game.seasonType !== "1"));
+  if (program.schedule.partial || !games.length) return '<section class="program-card"><h3>Season snapshot</h3><p class="muted">Full-season totals need a completed game and a published season schedule.</p></section>';
+  const stats = (items) => items.reduce((out, game) => {
+    if (game.outcome === "W") out.w++;
+    else if (game.outcome === "L") out.l++;
+    else out.t++;
+    const mine = game[game.awayGame ? "away" : "home"];
+    out.points += Number(mine.score);
+    out.allowed += Number(game.opponent.score);
+    return out;
+  }, {w:0, l:0, t:0, points:0, allowed:0});
+  const all = stats(games);
+  const split = (items) => {
+    const {w,l,t} = stats(items);
+    return items.length ? w + "–" + l + (t ? "–" + t : "") : "—";
+  };
+  const tiles = [["Points per game", (all.points / games.length).toFixed(1)],
+    ["Points allowed per game", (all.allowed / games.length).toFixed(1)],
+    ["Home record", split(games.filter((g) => !g.awayGame && !g.neutral))],
+    ["Away record", split(games.filter((g) => g.awayGame && !g.neutral))],
+    ["Neutral-site record", split(games.filter((g) => g.neutral))]];
+  return '<section class="program-card"><h3>Season snapshot</h3><p class="muted">From ' + games.length +
+    ' completed games in the published schedule.</p><dl class="college-stat-grid">' +
+    tiles.map(([label,value]) => '<div><dt>' + esc(label) + '</dt><dd>' + esc(value) + '</dd></div>').join("") + '</dl></section>';
+}
+
 function paintTeamProgramPanel(d) {
   const panel = view.querySelector("#team-program-panel");
   if (!panel || !d.program) return;
@@ -2852,13 +3098,15 @@ function paintTeamProgramPanel(d) {
   const tab = d.programControls.tab;
   panel.innerHTML = tab === "roster" ? renderTeamFilm(program, d.programControls) :
     tab === "schedule" ? renderTeamProgramSchedule(program) :
-    tab === "stats" ? (program.sport === "nfl" ? renderNFLStats : renderNBAStats)(program.team, program.stats, program.schedule) :
+    tab === "stats" ? (isCollegeHoops(program.sport) ? renderCollegeProgramStats(program) :
+      (program.sport === "nfl" ? renderNFLStats : renderNBAStats)(program.team, program.stats, program.schedule)) :
     renderTeamProgramOverview(program);
 }
 
 function paintTeamProgram(d, abbr, team, schedule, stats, depth, roster, leaders) {
   if (detail !== d) return;
   const sport = d.sportId, logo = teamLogo(team), name = team.displayName || abbr;
+  const college = isCollegeHoops(sport);
   const color = (raw, fallback) => /^[0-9a-f]{6}$/i.test(String(raw || "")) ? '#' + raw : fallback;
   const record = team.recordSummary || team.record?.items?.[0]?.summary;
   const games = teamProgramGames(schedule || {}, team.id);
@@ -2866,15 +3114,19 @@ function paintTeamProgram(d, abbr, team, schedule, stats, depth, roster, leaders
   d.program = {sport, abbr, team, logo, games, schedule: schedule || {}, stats, leaders: leaders || {},
     units: teamProgramDepth(sport, depth || {}, roster || {})};
   const controls = d.programControls ||= {tab: "overview"};
-  view.innerHTML = backButton() + '<article class="team-program" style="--club:' + color(team.color, '#69263d') +
+  view.innerHTML = backButton() + '<article class="team-program' + (college ? ' college-program' : '') + '" style="--club:' + color(team.color, '#69263d') +
     ';--club-trim:' + color(team.alternateColor, '#e9ba82') + '"><header class="program-cover ' + sport + '">' +
     (logo ? '<img class="program-watermark" src="' + esc(logo) + '" alt="">' : '') +
-    '<div class="program-cover-copy"><span class="program-kicker">' + esc(sport.toUpperCase()) + ' · THE TEAM PROGRAM</span>' +
-    '<h2>' + esc(name) + '</h2><p>' + esc([record, team.standingSummary, homeVenue].filter(Boolean).join(' · ')) + '</p>' +
-    favoriteButton(sport, {abbr, name, logo}, "program-follow") + '</div></header>' +
+    '<div class="program-cover-copy"><span class="program-kicker">' + (college ? (sport === 'wcbb' ? 'WOMEN’S' : 'MEN’S') + ' COLLEGE BASKETBALL · CAMPUS HOOPS' :
+      esc(sport.toUpperCase()) + ' · THE TEAM PROGRAM') + '</span>' +
+    '<h2>' + esc(name) + '</h2><p>' + esc([Number(team.rank) > 0 ? '#' + team.rank + ' ranked' : '', record, team.standingSummary, homeVenue].filter(Boolean).join(' · ')) + '</p>' +
+    favoriteButton(sport, {abbr, name, logo, id:team.id}, "program-follow") + '</div></header>' +
     '<div class="program-nav" role="group" aria-label="Team profile sections">' + Object.entries(TEAM_PROGRAM_TABS).map(([key, label]) =>
       '<button type="button" data-program-tab="' + key + '" aria-controls="team-program-panel" aria-pressed="' +
       (key === controls.tab) + '">' + label + '</button>').join("") + '</div>' +
+    (college && (schedule?.partial || d.rosterUnavailable) ? '<div class="program-college-note"><span>' +
+      esc([schedule?.partial ? 'Only recent scoreboard games are available.' : '', d.rosterUnavailable ? 'Roster couldn’t be loaded.' : ''].filter(Boolean).join(' ')) +
+      '</span><button class="edition-text-button" type="button" data-college-retry>Try again</button></div>' : '') +
     '<div id="team-program-panel"></div></article>';
   paintTeamProgramPanel(d);
 }
@@ -2918,7 +3170,7 @@ function rosterAthletes(team) {
   const found = {};
   (function walk(node) {
     if (!node || typeof node !== "object") return;
-    if (node.id && node.displayName && node.position) found[String(node.id)] = node;
+    if (node.id && (node.displayName || node.fullName) && node.position) found[String(node.id)] = node;
     Object.keys(node).forEach((k) => { if (node[k] && typeof node[k] === "object") walk(node[k]); });
   })(team);
   return found;
@@ -3097,6 +3349,12 @@ function openProgramGame(id) {
 
 function leaveDetail() {
   const returnTo = detail && detail.returnTo;
+  if (detail?.collegeParent) {
+    detail = detail.collegeParent;
+    view.removeAttribute("data-detail");
+    show();
+    return;
+  }
   if (detail?.programParent) {
     detail = detail.programParent;
     view.removeAttribute("data-detail");
@@ -3142,6 +3400,15 @@ function goBack() {
 window.addEventListener("popstate", () => { if (detail) leaveDetail(); });
 
 view.addEventListener("click", (event) => {
+  if (event.target.closest("[data-college-directory]") && isCollegeHoops(current)) { openCollegeDirectory(current); return; }
+  if (event.target.closest("[data-more-college-teams]") && detail?.kind === "college-directory") {
+    detail.limit = (detail.limit || 48) + 48;
+    const results = view.querySelector("#college-team-results");
+    results.innerHTML = collegeDirectoryList(detail);
+    results.querySelectorAll(".college-team-list button")[(detail.limit - 48)]?.focus();
+    return;
+  }
+  if (event.target.closest("[data-college-retry]") && detail?.kind === "college-team") { showCollegeTeam(detail, true); return; }
   const programControl = event.target.closest("button[data-program-tab], button[data-program-unit], button[data-program-position], button[data-program-game]");
   if (programControl && detail?.program) {
     const {programTab, programUnit, programPosition, programGame} = programControl.dataset;
@@ -3149,8 +3416,8 @@ view.addEventListener("click", (event) => {
     if (programGame) { openProgramGame(programGame); return; }
     if (programTab) {
       controls.tab = programTab;
-      view.querySelectorAll("[data-program-tab]").forEach((button) =>
-        button.setAttribute("aria-pressed", String(button === programControl)));
+      view.querySelectorAll(".program-nav [data-program-tab]").forEach((button) =>
+        button.setAttribute("aria-pressed", String(button.dataset.programTab === programTab)));
     } else if (programUnit) {
       controls.unit = programUnit;
       controls.position = "";
@@ -3167,7 +3434,11 @@ view.addEventListener("click", (event) => {
         fromList ? next.querySelector(".program-position-list") : next;
       [...(container || next).querySelectorAll("[data-program-unit], [data-program-position]")].find((el) =>
         programUnit ? el.dataset.programUnit === programUnit : el.dataset.programPosition === programPosition)?.focus({preventScroll: true});
-    } else paintTeamProgramPanel(detail);
+    } else {
+      const fromNav = !!programControl.closest(".program-nav");
+      paintTeamProgramPanel(detail);
+      if (!fromNav) view.querySelector('.program-nav [aria-pressed="true"]')?.focus({preventScroll:true});
+    }
     return;
   }
   const f1Jump = event.target.closest("[data-f1-jump]");
@@ -3268,12 +3539,24 @@ view.addEventListener("click", (event) => {
   const teamEl = event.target.closest("button[data-team]");
   if (teamEl) {
     event.stopPropagation();
-    const opener = teamEl.getAttribute("data-team-sport") === "nba" ? openNBATeam : openNFLTeam;
+    const sport = teamEl.getAttribute("data-team-sport");
+    if (isCollegeHoops(sport)) {
+      openCollegeTeam(sport, {abbr:teamEl.dataset.team, id:teamEl.dataset.collegeId, name:teamEl.dataset.collegeName, logo:teamEl.dataset.collegeLogo});
+      return;
+    }
+    const opener = sport === "nba" ? openNBATeam : openNFLTeam;
     opener(teamEl.getAttribute("data-team"));
     return;
   }
   const el = event.target.closest(".game[data-id]");
   if (el) openGame(el.getAttribute("data-id"), el.getAttribute("data-sport"));
+});
+
+view.addEventListener("input", (event) => {
+  if (event.target.id !== "college-team-search" || detail?.kind !== "college-directory") return;
+  detail.query = event.target.value;
+  detail.limit = 48;
+  view.querySelector("#college-team-results").innerHTML = collegeDirectoryList(detail);
 });
 
 // Picking a different driver in the lap-by-lap table.
@@ -3369,6 +3652,8 @@ async function show() {
     else if (detail.kind === "nba-player") await showNBAPlayer();
     else if (detail.kind === "team") await showNFLTeam();
     else if (detail.kind === "nba-team") await showNBATeam();
+    else if (detail.kind === "college-directory") await showCollegeDirectory(detail);
+    else if (detail.kind === "college-team") await showCollegeTeam(detail);
     else await showDetail();
     return;
   }
@@ -3390,7 +3675,7 @@ async function show() {
     const requests = [getJson(sport.scores), getJson(sport.extra)];
     if (sport.id === "nfl") requests.push(getJson("data/nfl_teams.json"));
     const results = await Promise.allSettled(requests);
-    if (current !== sport.id) return;
+    if (current !== sport.id || detail) return;
     const scores = results[0].status === "fulfilled" ? results[0].value : null;
     const extra = results[1].status === "fulfilled" ? results[1].value : null;
     const nflTeams = results[2] && results[2].status === "fulfilled" ? results[2].value : null;
@@ -3401,7 +3686,7 @@ async function show() {
     updatedEl.textContent = scores && scores.updated ? "Scores changed " + timeAgo(scores.updated) : "";
     refreshLive(); // if a game is on, grab fresher scores right away
   } catch (err) {
-    if (current !== sport.id) return;
+    if (current !== sport.id || detail) return;
     updatedEl.textContent = "";
     view.innerHTML = NO_DATA;
   }

@@ -1345,6 +1345,47 @@ body[data-edition-theme="sunday"] {
 .program-schedule-row b { text-align:right; font-variant-numeric:tabular-nums; }
 .program-schedule-row small { display:block; }
 .program-bye { background:#efebe5; color:#625554; }
+
+/* Campus Hoops: the college program takes its cues from pennants and a printed ticket. */
+.college-league-bar { display:flex; align-items:center; justify-content:space-between; gap:10px; margin:8px 0 12px; padding:6px 12px; border-block:1px solid var(--line); }
+.college-league-bar > span { font:700 1.3rem Georgia,serif; }
+.college-program .program-cover :is(h2,p) { position:relative; }
+.college-program .program-cover { --scene:url("assets/team-program/nba-arena.webp"); min-height:clamp(250px,36vw,400px); border-radius:3px; background-image:linear-gradient(105deg,#191315 1%,color-mix(in srgb,var(--club) 37%,#201718) 49%,#21191c68 100%),var(--scene); background-position:center,center 65%; }
+.college-program .program-cover::before { background:repeating-linear-gradient(133deg,transparent 0 11px,#fff1 12px,transparent 13px 22px),linear-gradient(90deg,#150c16c9,transparent 72%); opacity:.48; }
+.college-program .program-cover h2 { text-wrap:balance; }
+.college-program .program-cover .program-kicker { display:inline-block; background:#f1e4cf; color:#321e2b; padding:7px 18px 7px 9px; clip-path:polygon(0 0,100% 0,94% 50%,100% 100%,0 100%); letter-spacing:.12em; }
+.college-program .program-watermark { opacity:.86; padding:clamp(9px,1.7vw,22px); width:clamp(105px,23vw,260px); background:#fff5eae8; border:3px solid var(--club-trim); border-radius:50%; box-shadow:0 0 0 7px #2a182489; }
+.college-program .program-nav button[aria-pressed="true"] { border-bottom-color:color-mix(in srgb,var(--club) 80%,#4a2136); }
+.college-program .program-ticket { border-radius:3px; border:2px dashed #a9856c; color:#2f211e; background:linear-gradient(135deg,#f6ecdc,#e9dbca); }
+.college-program .program-ticket :is(.program-kicker,p) { color:#604232; }
+.college-program .program-ticket::after { content:""; position:absolute; top:0; bottom:0; right:5px; width:4px; border-inline:1px solid #c3a18b; pointer-events:none; }
+.program-campus-note,.program-college-note { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-top:12px; }
+.program-campus-note { border-left:4px solid var(--club); }
+.program-campus-note .program-kicker { color:var(--prog-wine); font-style:italic; }
+.program-campus-note h3 { margin-top:6px; }
+.program-campus-note p { margin-bottom:0; }
+.program-college-note { margin:0; border:1px dashed #a9856c; padding:5px 12px; background:#f7efe1; font-size:.84rem; }
+.college-program .program-surface.nba { background:repeating-linear-gradient(90deg,#ae754d 0px,#c59567 5px,#c99a67 10px,#a56d47 12px); }
+.program-college-roster { padding:0; margin:7px 0 0; list-style:none; }
+.program-college-roster li { display:flex; align-items:center; gap:9px; min-height:42px; }
+.program-college-roster li img { flex:0 0 40px; width:40px;height:38px; margin:0; }
+.program-college-roster li small { display:block; margin:3px 0 0; color:#625554; }
+.college-stat-grid,.college-team-list { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr)); gap:8px; }
+.college-stat-grid > div { padding:12px; border:1px solid #d6ccc2; background:#f2ebe2; }
+.college-stat-grid dt { font-size:.84rem; }
+.college-stat-grid dd { margin:4px 0 0; font:700 1.75rem Georgia,serif; }
+.college-directory h2 { font:700 clamp(1.7rem,5vw,3rem) Georgia,serif; margin:6px 0; }
+.college-directory label { display:block; font-size:.85rem; font-weight:700; margin-bottom:5px; }
+.college-directory input { padding:10px; min-height:44px; border:1px solid #95867b; width:min(100%,420px); color:#292124; background:#fffaf2; font:inherit; }
+.college-team-list button { display:grid; grid-template-columns:31px minmax(0,1fr) 1em; gap:8px; align-items:center; min-height:56px; padding:7px; border:1px solid #d6ccc2; background:#f2ebe2; color:#2a2023; text-align:left; cursor:pointer; font:inherit; border-radius:3px; }
+.college-team-list button:hover { background:#eadfd6; }
+.college-team-list button :is(img,svg) { width:31px; height:31px; object-fit:contain; }
+.college-team-list button small { display:block; }
+.college-directory [data-more-college-teams] { margin-top:8px; }
+@media (max-width:680px) {
+  .college-program .program-watermark { opacity:.26; right:15px; }
+  .college-program .program-cover .program-kicker { font-size:.62rem; max-width:100%; }
+}
 .team-program :is(.program-nav button,.program-results button,.program-player-card,button.program-schedule-row):hover { background:#eadfd6; }
 .team-program .program-action:hover { background:#4c1930; }
 @media (max-width:680px) {

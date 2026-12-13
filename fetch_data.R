@@ -563,6 +563,24 @@ tryCatch(fetch_race_files(), error = function(e) message("f1 race files: FAILED 
 espn_site <- "https://site.api.espn.com/apis/site/v2/sports/"
 espn_v2   <- "https://site.api.espn.com/apis/v2/sports/"
 
+# A numeric ESPN team ID survives across the directory, schedules and score
+# cards. Older rankings sometimes omit it but include a UID or numeric crest.
+espn_team_id <- function(team, fallback = "", logo = "") {
+  for (candidate in c(team$id %||% "", fallback)) {
+    id <- as.character(candidate)
+    if (grepl("^[0-9]+$", id)) return(id)
+  }
+  uid <- team$uid %||% ""
+  if (grepl("(?:^|~)t:[0-9]+(?:~|$)", uid, perl = TRUE)) {
+    return(sub("^.*(?:^|~)t:([0-9]+)(?:~.*)?$", "\\1", uid, perl = TRUE))
+  }
+  crest <- "/i/teamlogos/ncaa/[^?#]+/([0-9]+)(?:_[a-z]+)?\\.png(?:[?#].*)?$"
+  if (grepl(crest, logo, perl = TRUE, ignore.case = TRUE)) {
+    return(sub(paste0("^.*", crest), "\\1", logo, perl = TRUE, ignore.case = TRUE))
+  }
+  ""
+}
+
 # One game -> a small, flat record the website can display.
 parse_event <- function(e) {
   comp <- e$competitions[[1]]
@@ -580,7 +598,7 @@ parse_event <- function(e) {
     logo <- x$team$logo %||% ""
     if (!nzchar(logo) && length(logos) > 0) logo <- logos[[1]]$href %||% ""
     list(
-      id     = as.character(x$team$id %||% ""),
+      id     = espn_team_id(x$team, fallback = x$id %||% "", logo = logo),
       name   = x$team$displayName %||% x$team$name %||% "",
       abbr   = x$team$abbreviation %||% "",
       logo   = logo,
@@ -728,16 +746,61 @@ fetch_rankings <- function(sport_path) {
   p <- polls[[1]]
   list(
     name = p$name %||% "Top 25",
-    teams = lapply(p$ranks, function(r) list(
-      rank     = as.integer(r$current %||% 0),
-      previous = as.integer(r$previous %||% 0),
-      name     = r$team$location %||% r$team$nickname %||% "",
-      abbr     = r$team$abbreviation %||% "",
-      id       = as.character(r$team$id %||% ""),
-      logo     = r$team$logo %||% tryCatch(r$team$logos[[1]]$href, error = function(e) NULL) %||% "",
-      record   = r$recordSummary %||% ""
-    ))
+    teams = lapply(p$ranks, function(r) {
+      logo <- r$team$logo %||% tryCatch(r$team$logos[[1]]$href, error = function(e) NULL) %||% ""
+      list(
+        rank     = as.integer(r$current %||% 0),
+        previous = as.integer(r$previous %||% 0),
+        name     = r$team$location %||% r$team$nickname %||% "",
+        abbr     = r$team$abbreviation %||% "",
+        id       = espn_team_id(r$team, logo = logo),
+        logo     = logo,
+        record   = r$recordSummary %||% ""
+      )
+    })
   )
+}
+
+# College has hundreds of programs. Keep a compact discoverable directory,
+# then fetch only the schedule and roster of a team that someone opens.
+refresh_college_team_catalog <- function(file_name, sport_path, hours = 24) {
+  path <- file.path("data", paste0(file_name, ".json"))
+  previous <- if (file.exists(path)) {
+    tryCatch(fromJSON(path, simplifyVector = FALSE), error = function(e) NULL)
+  } else NULL
+  stamp <- as.POSIXct(previous$updated %||% NA_character_, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
+  age <- as.numeric(difftime(Sys.time(), stamp, units = "hours"))
+  # A separate refresh timestamp avoids re-requesting an unchanged directory
+  # on every scoreboard run; each successful refresh occurs at most daily.
+  if (length(previous$data$teams %||% list()) >= 200L && is.finite(age) && age >= 0 && age < hours) {
+    return(invisible(FALSE))
+  }
+
+  index <- get_json(paste0(espn_site, sport_path, "/teams?groups=50&limit=1000"))
+  wrappers <- tryCatch(index$sports[[1]]$leagues[[1]]$teams, error = function(e) NULL) %||% list()
+  teams <- lapply(wrappers, function(wrapper) {
+    team <- wrapper$team %||% wrapper
+    list(
+      id = as.character(team$id %||% ""),
+      abbr = team$abbreviation %||% "",
+      name = team$displayName %||% team$name %||% "",
+      shortName = team$shortDisplayName %||% team$location %||% "",
+      logo = team$logo %||% tryCatch(team$logos[[1]]$href, error = function(e) NULL) %||% "",
+      color = team$color %||% "",
+      alternateColor = team$alternateColor %||% ""
+    )
+  })
+  teams <- Filter(function(team) grepl("^[0-9]+$", team$id) && nzchar(team$name), teams)
+  ids <- vapply(teams, function(team) team$id, character(1))
+  teams <- teams[!duplicated(ids)]
+  if (length(teams) < max(200L, ceiling(length(previous$data$teams %||% list()) * 0.85))) {
+    stop("ESPN returned an incomplete college basketball team directory")
+  }
+  teams <- teams[order(vapply(teams, function(team) tolower(team$name), character(1)), method = "radix")]
+  out <- list(updated = format(Sys.time(), tz = "UTC", "%Y-%m-%dT%H:%M:%SZ"), data = list(teams = teams))
+  write_json(out, path, auto_unbox = TRUE, null = "null")
+  message(file_name, ": saved ", length(teams), " teams")
+  invisible(TRUE)
 }
 
 # NBA and MLB play almost every day, so ask for yesterday through two days ahead.
@@ -765,6 +828,12 @@ run_section("cbb_rankings",  function() fetch_rankings("basketball/mens-college-
 
 run_section("wcbb",          function() fetch_scores("basketball/womens-college-basketball", offsets = day_offsets, extra = cbb_extra))
 run_section("wcbb_rankings", function() fetch_rankings("basketball/womens-college-basketball"))
+
+for (league in c(cbb = "mens-college-basketball", wcbb = "womens-college-basketball")) {
+  file_name <- if (league == "mens-college-basketball") "cbb_teams" else "wcbb_teams"
+  tryCatch(refresh_college_team_catalog(file_name, paste0("basketball/", league)),
+           error = function(e) message(file_name, ": FAILED - ", conditionMessage(e)))
+}
 
 # ---- Soccer: Premier League and Champions League (ESPN, no key) -------------
 # Matches are spread out (weekends plus a few midweek nights), so look at the
