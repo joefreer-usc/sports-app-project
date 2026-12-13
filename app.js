@@ -1639,99 +1639,147 @@ function playPeriodLabel(play, sportId) {
   return number === 1 ? "1st" : number === 2 ? "2nd" : String(number);
 }
 
-function renderPlayByPlay(data, sportId) {
-  const plays = playList(data).slice(-50).reverse();
+function renderPlayByPlay(data, sportId, controls) {
+  const all = playList(data);
+  const isScore = (play) => play.scoringPlay || (play.shootingPlay && Number(play.scoreValue) > 0);
+  const periods = [...new Set(all.map((play) => playPeriodLabel(play, sportId)).filter(Boolean))];
+  const period = periods.includes(controls?.period) ? controls.period : "";
+  const plays = (controls ? all.filter((play) => (!period || playPeriodLabel(play, sportId) === period) &&
+    (!controls.scoring || isScore(play))) : all.slice(-50)).slice().reverse();
+  if (controls && all.length) return '<section class="live-stage live-playbook"><div class="live-stage-heading"><h2>Play-by-play</h2>' +
+    '<div class="live-controls"><label>Period <select data-live-control="period"><option value="">All periods</option>' +
+    periods.map((name) => '<option' + (name === period ? ' selected' : '') + '>' + esc(name) + '</option>').join("") +
+    '</select></label><label><input type="checkbox" data-live-control="scoring"' + (controls.scoring ? ' checked' : '') +
+    '> Scoring only</label></div></div>' + (plays.length ? '<div class="play-feed">' + plays.map(renderPlayRow).join("") +
+    '</div>' : '<p class="muted pulse-empty">No plays match these filters.</p>') + '</section>';
   if (!plays.length) return '<section class="card play-card"><h2>Play-by-play</h2><div class="muted">Play-by-play is not available yet.</div></section>';
-  const rows = plays.map((play) => {
+  function renderPlayRow(play) {
     const team = playTeam(play, data);
     const clock = play.clock && play.clock.displayValue ? play.clock.displayValue : "";
     const periodText = playPeriodLabel(play, sportId);
     const score = play.awayScore != null && play.homeScore != null ? play.awayScore + "–" + play.homeScore : "";
-    const scoring = play.scoringPlay || (play.shootingPlay && Number(play.scoreValue) > 0);
+    const scoring = isScore(play);
     return '<div class="play-row' + (scoring ? ' scoring' : '') + '"><div class="play-time"><strong>' +
       esc([periodText, clock].filter(Boolean).join(" ")) + '</strong><span>' + esc(score) + '</span></div>' +
       '<div class="play-mark">' + playLogo(team) + '</div><div class="play-copy"><strong>' +
       esc(play.text || play.shortText || "Play") + '</strong>' +
       (scoring ? '<span class="score-tag">Scoring play</span>' : '') + '</div></div>';
-  }).join("");
+  }
+  const rows = plays.map(renderPlayRow).join("");
   return '<section class="card play-card"><details open><summary>Play-by-play <small>Latest first</small></summary>' +
     '<div class="play-feed">' + rows + '</div></details></section>';
 }
 
-function nflLiveTeams(data, game) {
-  const comp = data.header && data.header.competitions && data.header.competitions[0];
-  const competitors = (comp && comp.competitors) || [];
-  const side = (homeAway) => {
-    const raw = competitors.find((item) => item.homeAway === homeAway) || {};
-    const team = raw.team || {};
-    const fallback = game[homeAway] || {};
-    return {
-      id: String(team.id || raw.id || ""), name: team.displayName || team.shortDisplayName || fallback.name || "",
-      abbr: team.abbreviation || fallback.abbr || "",
-      logo: team.logo || (team.logos && team.logos[0] && team.logos[0].href) || fallback.logo || "",
-      score: raw.score != null ? String(raw.score) : String(fallback.score || "0"),
-      timeouts: raw.timeouts != null ? Number(raw.timeouts) : null
-    };
-  };
-  return { away: side("away"), home: side("home") };
+function liveNumber(value) {
+  return typeof value === "number" || (typeof value === "string" && value.trim()) ? Number(value) : NaN;
 }
 
-function nflLatestPlay(data) {
-  const plays = playList(data);
-  return plays.length ? plays[plays.length - 1] : {};
+function fieldsidePosition(spot, teams, offense) {
+  if (!spot) return null;
+  const axis = (team, yard) => team === teams.away ? yard : 100 - yard;
+  const text = String(spot.yardLineText || spot.text || "").trim();
+  const match = text.match(/^([a-z0-9]+)\s+(\d{1,2})$/i);
+  const side = match && [teams.away, teams.home].find((team) => team.abbr && team.abbr.toUpperCase() === match[1].toUpperCase());
+  const distance = liveNumber(spot.yardsToEndzone);
+  if (text === "50") return 50;
+  if (side && Number(match[2]) <= 50) return axis(side, Number(match[2]));
+  if (offense && Number.isFinite(distance) && distance >= 0 && distance <= 100) return axis(offense, 100 - distance);
+  return null;
 }
 
-function nflFieldState(data, teams) {
-  const situation = data.situation || {};
-  const play = situation.lastPlay || nflLatestPlay(data) || {};
-  const drives = data.drives || {};
-  const drive = drives.current || {};
-  const spot = play.end || drive.end || play.start || drive.start || {};
-  const possessionId = String(situation.possession || (drive.team && drive.team.id) ||
-    (play.team && play.team.id) || (spot.team && spot.team.id) || "");
-  const spotTeamId = String((spot.team && spot.team.id) || possessionId);
-  const yardLine = spot.yardLine == null || spot.yardLine === "" ? NaN : Number(spot.yardLine);
-  let fieldX = 50;
-  if (Number.isFinite(yardLine)) {
-    fieldX = spotTeamId === teams.home.id ? 100 - yardLine : yardLine;
-    fieldX = Math.max(2, Math.min(98, fieldX));
+function liveMoment(text, clock, label) {
+  return '<div class="live-moment"><div><span class="eyebrow">' + esc(label) + '</span><small>' +
+    esc(clock) + '</small></div><p>' + esc(text) + '</p></div>';
+}
+
+function renderFieldside(data, game) {
+  const teams = gameCenterTeams(data, game);
+  const situation = data.situation || data.header?.competitions?.[0]?.situation || {};
+  const drive = data.drives?.current;
+  const plays = drive?.plays || [];
+  const latest = situation.lastPlay || playList(data).at(-1) || {};
+  const possession = String(situation.possession?.id || situation.possession || drive?.team?.id || "");
+  const offense = [teams.away, teams.home].find((team) => team.id && team.id === possession);
+  const driveTeam = String(drive?.team?.id || "");
+  const sameDrive = !!drive && (!driveTeam || !possession || driveTeam === possession);
+  const spot = fieldsidePosition(situation, teams, offense) ??
+    (sameDrive ? fieldsidePosition(plays.at(-1)?.end, teams, offense) ?? fieldsidePosition(drive.end, teams, offense) : null);
+  const first = liveNumber(situation.distance);
+  const target = spot !== null && offense && first > 0 && Number.isFinite(first)
+    ? spot + (offense === teams.away ? first : -first) : null;
+  const down = situation.shortDownDistanceText || situation.downDistanceText || "";
+  // 100 yards of playing surface, plus two 10-yard end zones.
+  const x = (yard) => ((yard + 10) / 1.2).toFixed(2);
+  const points = sameDrive && offense ? [fieldsidePosition(drive.start, teams, offense),
+    ...plays.filter((play) => !play.team?.id || String(play.team.id) === possession).map((play) => fieldsidePosition(play.end, teams, offense))]
+    .filter((point) => point !== null) : [];
+  if (spot !== null) points.push(spot);
+  const trace = points.length >= 2 ? '<svg viewBox="0 0 100 32" preserveAspectRatio="none" aria-hidden="true">' +
+    '<polyline vector-effect="non-scaling-stroke" points="' + points.map((point, i) => x(point) + "," + (21 - 9 * i / (points.length - 1))).join(" ") + '"/></svg>' : "";
+  const ticks = Array.from({length: 11}, (_, i) => '<span style="--yard:' + x(i * 10) + '%">' +
+    (i === 0 || i === 10 ? "" : Math.min(i, 10 - i) * 10) + '</span>').join("");
+  return '<section class="live-stage fieldside"><div class="live-stage-heading"><div><span class="eyebrow">FIELDSIDE</span><h2>On the field</h2></div>' +
+    '<strong>' + esc(down) + '</strong></div><div class="fieldside-turf" role="img" aria-label="' +
+    esc(spot === null ? "Ball position not available" : [offense?.abbr, down || situation.yardLineText || "Reported ball position"].filter(Boolean).join(" · ")) +
+    '"><div class="fieldside-ticks">' + ticks + '</div><b class="fieldside-end away">' + esc(teams.away.abbr) +
+    '</b><b class="fieldside-end home">' + esc(teams.home.abbr) + '</b>' + trace +
+    (target !== null && target >= 0 && target <= 100 ? '<i class="fieldside-first" style="--yard:' + x(target) + '%"></i>' : "") +
+    (spot !== null ? '<i class="fieldside-ball" style="--yard:' + x(spot) + '%"></i>' :
+      '<span class="fieldside-wait">Ball position not available</span>') + '</div>' +
+    '<div class="fieldside-key"><span>' + (spot !== null ? '● Ball spot' : '') + '</span>' +
+    (target !== null && target >= 0 && target <= 100 ? '<span>│ First-down line</span>' : '') + '</div>' +
+    '<div class="live-bottom"><div class="live-moment drive"><span class="eyebrow">CURRENT DRIVE</span><p>' +
+    esc([offense?.abbr, sameDrive && (drive.description || drive.displayResult)].filter(Boolean).join(" · ") || "Drive details not available") +
+    '</p></div>' + liveMoment(latest.text || latest.shortText || "Waiting for play-by-play.", latest.clock?.displayValue || "", "LATEST PLAY") + '</div></section>';
+}
+
+function pulseSnapshots(data) {
+  return playList(data).map((play, order) => {
+    const p = liveNumber(play.period?.number ?? play.period);
+    const clock = String(play.clock?.displayValue || "").match(/^(?:(\d+):)?(\d{1,2}(?:\.\d+)?)$/);
+    const away = liveNumber(play.awayScore), home = liveNumber(play.homeScore);
+    const length = p > 4 ? 300 : 720;
+    const remaining = liveNumber(play.clock?.value);
+    const seconds = clock ? Number(clock[1] || 0) * 60 + Number(clock[2]) : remaining;
+    if (!Number.isInteger(p) || p < 1 || !Number.isFinite(seconds) || seconds < 0 || seconds > length ||
+        ![away, home].every((score) => Number.isInteger(score) && score >= 0)) return null;
+    return {play, away, home, order, elapsed: p > 4 ? 2880 + (p - 5) * 300 + length - seconds : (p - 1) * 720 + length - seconds};
+  }).filter(Boolean).sort((a, b) => a.elapsed - b.elapsed || a.order - b.order);
+}
+
+function renderGamePulse(data, game) {
+  const teams = gameCenterTeams(data, game);
+  const names = [teams.away.abbr || "Away", teams.home.abbr || "Home"];
+  const points = pulseSnapshots(data);
+  const latest = points.at(-1);
+  const headerScore = [liveNumber(teams.away.score), liveNumber(teams.home.score)];
+  const score = headerScore.every(Number.isFinite) || !latest ? headerScore : [latest.away, latest.home];
+  const margin = score[0] - score[1];
+  const status = !Number.isFinite(margin) ? "Score progression" : margin === 0 ? "Tie game" : names[margin > 0 ? 0 : 1] + " leads by " + Math.abs(margin);
+  const latestScore = points.filter(({play}, i) => play.scoringPlay === true || (play.shootingPlay === true && Number(play.scoreValue) > 0) ||
+    (i > 0 && (points[i].away > points[i - 1].away || points[i].home > points[i - 1].home))).at(-1)?.play;
+  let graph = '<p class="muted pulse-empty">Score progression will appear as timed plays arrive.</p>';
+  if (points.length >= 2 && latest.elapsed > points[0].elapsed) {
+    const end = Math.max(2880, 2880 + Math.ceil((latest.elapsed - 2880) / 300) * 300);
+    const top = Math.max(10, Math.ceil(points.reduce((m, p) => Math.max(m, p.away, p.home), 0) / 10) * 10);
+    const x = (elapsed) => (elapsed / end * 100).toFixed(3);
+    const y = (score) => (35 - score / top * 34).toFixed(3);
+    const path = (side) => points.map((point, i) => (i ? "H" + x(point.elapsed) + "V" + y(point[side]) : "M" + x(point.elapsed) + " " + y(point[side]))).join("");
+    graph = '<div class="pulse-graph"><div class="pulse-axis"><span>' + top + '</span><span>0</span></div><div>' +
+      '<svg viewBox="0 0 100 36" preserveAspectRatio="none" role="img" aria-label="' +
+      esc(names[0] + " " + latest.away + ", " + names[1] + " " + latest.home + ". Cumulative points by game time.") + '">' +
+      [0, 720, 1440, 2160, 2880].filter((t) => t <= end).map((t) => '<line class="pulse-gridline" x1="' + x(t) + '" x2="' + x(t) + '" y1="0" y2="36"/>').join("") +
+      '<path class="pulse-away" d="' + path("away") + '"/><path class="pulse-home" d="' + path("home") + '"/>' +
+      '<line class="pulse-now" x1="' + x(latest.elapsed) + '" x2="' + x(latest.elapsed) + '" y1="0" y2="36"/></svg>' +
+      '<div class="pulse-periods">' +
+      Array.from({length: 4 + Math.ceil((end - 2880) / 300)}, (_, i) => '<span style="flex:' + (i < 4 ? 720 : 300) + '">' +
+        (i < 4 ? "Q" + (i + 1) : "OT" + (i === 4 ? "" : i - 3)) + '</span>').join("") + '</div></div></div>';
   }
-  const offense = possessionId === teams.home.id ? teams.home : teams.away;
-  return {
-    play: play, offense: offense, fieldX: fieldX, hasSpot: Number.isFinite(yardLine),
-    down: situation.shortDownDistanceText || situation.downDistanceText || play.shortText || "Drive in progress",
-    driveText: drive.description || drive.displayResult || drive.result || "Current possession"
-  };
-}
-
-function nflTimeoutDots(team) {
-  if (!Number.isFinite(team.timeouts)) return "";
-  return '<span class="nfl-timeouts" aria-label="' + esc(team.timeouts) + ' timeouts remaining">' +
-    Array.from({ length: 3 }, (_, i) => '<i class="' + (i < team.timeouts ? "on" : "") + '"></i>').join("") + '</span>';
-}
-
-function renderNFLLiveCenter(data, game) {
-  const teams = nflLiveTeams(data, game);
-  const field = nflFieldState(data, teams);
-  const status = ((data.header && data.header.competitions && data.header.competitions[0] &&
-    data.header.competitions[0].status && data.header.competitions[0].status.type) || {});
-  const liveText = status.shortDetail || status.detail || game.detail || "Live";
-  const lastText = field.play.text || field.play.shortText || "Live drive information will update automatically.";
-  const possessionName = field.offense.abbr || field.offense.name || "Offense";
-  const teamBlock = (team, side) => '<div class="nfl-live-team ' + side + '">' +
-    (team.logo ? '<img src="' + esc(team.logo) + '" alt="' + esc(team.name) + ' logo">' : '') +
-    '<div><span>' + esc(team.abbr || team.name) + '</span><strong>' + esc(team.score) + '</strong>' + nflTimeoutDots(team) + '</div></div>';
-  return '<section class="nfl-live-center"><div class="nfl-live-scorebar">' + teamBlock(teams.away, "away") +
-    '<div class="nfl-live-status"><span><i></i> LIVE</span><strong>' + esc(liveText) + '</strong><small>' +
-    esc(field.down) + '</small></div>' + teamBlock(teams.home, "home") + '</div>' +
-    '<div class="nfl-field-shell"><div class="nfl-field" style="--ball-x:' + field.fieldX + '%">' +
-    '<div class="nfl-endzone nfl-away-endzone"><span>' + esc(teams.away.abbr) + '</span></div>' +
-    '<div class="nfl-field-numbers"><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>40</span><span>30</span><span>20</span><span>10</span></div>' +
-    '<div class="nfl-scrimmage"></div>' + (field.hasSpot ? '<div class="nfl-ball-marker"><b></b><span>' + esc(possessionName) + '</span></div>' : '') +
-    '<div class="nfl-endzone nfl-home-endzone"><span>' + esc(teams.home.abbr) + '</span></div></div></div>' +
-    '<div class="nfl-drive-strip"><div><span>POSSESSION</span><strong>' + esc(possessionName) + '</strong></div>' +
-    '<div><span>CURRENT DRIVE</span><strong>' + esc(field.driveText) + '</strong></div></div>' +
-    '<div class="nfl-last-play"><span>LATEST PLAY</span><p>' + esc(lastText) + '</p></div></section>';
+  return '<section class="live-stage game-pulse"><div class="live-stage-heading"><div><span class="eyebrow">GAME PULSE</span><h2>' +
+    esc(status) + '</h2></div><div class="pulse-key">' + names.map((name, i) => '<span class="' + (i ? "home" : "away") +
+      '">' + esc(name) + (Number.isFinite(score[i]) ? ' <b>' + score[i] + '</b>' : '') + '</span>').join("") + '</div></div>' +
+    graph + liveMoment(latestScore?.text || latestScore?.shortText || "Waiting for a scoring play.", latestScore ?
+      [playPeriodLabel(latestScore, "nba"), latestScore.clock?.displayValue].filter(Boolean).join(" · ") : "", "LATEST SCORE") + '</section>';
 }
 
 function renderBoxscore(data, sportId) {
@@ -1751,6 +1799,28 @@ function renderBoxscore(data, sportId) {
 
   if (!html) html = '<div class="message">No box score is available for this game yet.</div>';
   return html;
+}
+
+function renderLiveBoxscore(data, sportId, controls) {
+  const groups = ((data.boxscore && data.boxscore.players) || []).flatMap((entry, index) => {
+    const team = entry.team || {};
+    const stats = (entry.statistics || []).map((group, i) => ({
+      id: String(group.name || group.type || group.text || i),
+      title: group.displayName || group.text || cap(group.name || group.type || "Players"),
+      html: playerTable(group, sportId, team.abbreviation)
+    })).filter((group) => group.html);
+    return stats.length ? [{key: String(team.id || team.abbreviation || index),
+      name: team.abbreviation || team.displayName || "Team " + (index + 1), stats}] : [];
+  });
+  const team = groups.find((entry) => entry.key === controls.team) || groups[0];
+  const group = team?.stats.find((entry) => entry.id === controls.stat) || team?.stats[0];
+  const choice = (value, label, selected) => '<option value="' + esc(value) + '"' + (value === selected ? ' selected' : '') + '>' + esc(label) + '</option>';
+  return '<div class="live-box">' + renderLinescore(data) +
+    (team && group ? '<section class="live-stage"><div class="live-stage-heading"><h2>Player stats</h2><div class="live-controls">' +
+      '<label>Team <select data-live-control="team">' + groups.map((entry) => choice(entry.key, entry.name, team.key)).join("") + '</select></label>' +
+      '<label>Stats <select data-live-control="stat">' + team.stats.map((entry) => choice(entry.id, entry.title, group.id)).join("") +
+      '</select></label></div></div>' + group.html + '</section>' : '<p class="muted pulse-empty">Player stats will appear as they’re reported.</p>') +
+    renderTeamStats(data) + '</div>';
 }
 
 // ---- NFL pregame matchup ---------------------------------------------------
@@ -2086,7 +2156,7 @@ function gameCenterTeams(data, game) {
   return { away: get("away"), home: get("home") };
 }
 
-function renderGameCenterHeader(data, game, sport) {
+function renderGameCenterHeader(data, game, sport, compact) {
   const teams = gameCenterTeams(data, game);
   const comp = data.header && data.header.competitions && data.header.competitions[0];
   const status = (comp && comp.status && comp.status.type) || {};
@@ -2106,28 +2176,29 @@ function renderGameCenterHeader(data, game, sport) {
       favoriteButton(sport.id, item, "game-center-favorite") +
       (game.state === "pre" ? '' : '<b class="game-center-score">' + esc(item.score) + '</b>') + '</div>';
   };
-  return '<section class="game-center-hero"><div class="game-center-kicker"><span>' + esc(sport.side || sport.label) + '</span>' +
+  return '<section class="game-center-hero' + (compact ? ' live-scoreboard' : '') + '"><div class="game-center-kicker"><span>' + esc(sport.side || sport.label) + '</span>' +
     (live ? '<b><i></i> LIVE</b>' : '') + '</div><div class="game-center-matchup">' + team(teams.away, "away") +
-    '<div class="game-center-status"><strong>' + esc(statusText) + '</strong><span>' + esc(date) + '</span></div>' +
+    '<div class="game-center-status"><strong>' + esc(statusText) + '</strong>' + (compact ? '' : '<span>' + esc(date) + '</span>') + '</div>' +
     team(teams.home, "home") + '</div></section>';
 }
 
-function renderGameCenter(data, game, sport) {
+function renderGameCenter(data, game, sport, controls = {}) {
   const isPregame = game.state === "pre";
-  const defaultTab = isPregame ? "overview" : "boxscore";
-  let overview = isPregame ? renderMatchupIntelligence(data, game, sport.id) : renderInteractiveCharts(data, game);
-  if (sport.id === "nfl" && game.state === "in") overview = renderNFLLiveCenter(data, game) + overview;
+  const redesigned = game.state === "in" && ["nfl", "nba"].includes(sport.id);
+  const defaultTab = controls.tab || (isPregame || redesigned ? "overview" : "boxscore");
+  let overview = redesigned ? (sport.id === "nfl" ? renderFieldside(data, game) : renderGamePulse(data, game)) :
+    isPregame ? renderMatchupIntelligence(data, game, sport.id) : renderInteractiveCharts(data, game);
   overview += renderSoccerLineups(data, sport.id);
-  const boxscore = renderBoxscore(data, sport.id);
-  const plays = renderPlayByPlay(data, sport.id);
-  return renderGameCenterHeader(data, game, sport) +
+  const boxscore = redesigned ? renderLiveBoxscore(data, sport.id, controls) : renderBoxscore(data, sport.id);
+  const plays = renderPlayByPlay(data, sport.id, redesigned ? controls : null);
+  const tab = (id, name) => '<button type="button" data-game-tab="' + id + '" aria-pressed="' + (id === defaultTab) +
+    '" class="' + (id === defaultTab ? 'active' : '') + '">' + name + '</button>';
+  return renderGameCenterHeader(data, game, sport, redesigned) +
     '<nav class="game-center-tabs" aria-label="Game center sections">' +
-    '<button type="button" data-game-tab="overview" class="' + (defaultTab === "overview" ? "active" : "") + '">Overview</button>' +
-    '<button type="button" data-game-tab="boxscore" class="' + (defaultTab === "boxscore" ? "active" : "") + '">Box Score</button>' +
-    '<button type="button" data-game-tab="plays">Plays</button></nav>' +
+    tab("overview", "Overview") + tab("boxscore", "Box Score") + tab("plays", "Plays") + '</nav>' +
     '<div class="game-center-panel' + (defaultTab === "overview" ? " active" : "") + '" data-game-panel="overview">' + overview + '</div>' +
     '<div class="game-center-panel' + (defaultTab === "boxscore" ? " active" : "") + '" data-game-panel="boxscore">' + boxscore + '</div>' +
-    '<div class="game-center-panel" data-game-panel="plays">' + plays + '</div>';
+    '<div class="game-center-panel' + (defaultTab === "plays" ? " active" : "") + '" data-game-panel="plays">' + plays + '</div>';
 }
 
 function backButton() {
@@ -2136,6 +2207,8 @@ function backButton() {
 
 async function showDetail() {
   const d = detail; // keep a reference so we can tell if you moved on while loading
+  if (d.loading) return;
+  d.loading = true;
   const sport = SPORTS.find((s) => s.id === d.sportId);
   const key = d.sportId + ":" + d.id;
   updatedEl.textContent = "";
@@ -2148,25 +2221,49 @@ async function showDetail() {
   }
 
   const results = await Promise.allSettled([getJson(sport.scores), getSummary(sport.espn, d.id)]);
+  d.loading = false;
   if (detail !== d) return;
 
   // Use the freshest score and status we have for the header.
   if (results[0].status === "fulfilled") {
     const games = (results[0].value.data && results[0].value.data.games) || [];
     const fresh = games.find((x) => x.id === d.id);
-    if (fresh && (d.returnTo !== "today" && d.returnTo !== "home")) d.game = fresh;
+    if (fresh && !d.summary && d.game.state !== "in" && (d.returnTo !== "today" && d.returnTo !== "home")) d.game = fresh;
   }
   const standardHeader = '<section class="card">' + gameCard(d.game, false) + "</section>";
 
   if (results[1].status === "fulfilled") {
     const summary = results[1].value;
-    view.innerHTML = backButton() + renderGameCenter(summary, d.game, sport);
+    const status = summary.header?.competitions?.[0]?.status?.type;
+    if (["pre", "in", "post"].includes(status?.state)) {
+      d.game = { ...d.game, state: status.state, detail: status.shortDetail || status.detail || d.game.detail };
+    }
+    d.summary = summary;
+    paintGameDetail(d, sport);
+  } else if (d.summary) {
+    updatedEl.textContent = "Showing last available game update";
+    paintGameDetail(d, sport);
   } else {
     view.innerHTML = backButton() + standardHeader +
       '<div class="message">Couldn\'t load the box score. It may not be available yet, or ESPN may be ' +
       "blocking requests from the browser. Try again in a minute.</div>";
   }
   view.setAttribute("data-detail", key);
+}
+
+function paintGameDetail(gameDetail, sport) {
+  const focused = document.activeElement;
+  const key = focused?.closest?.("[data-game-tab], [data-live-control]");
+  const attr = key?.hasAttribute("data-game-tab") ? "data-game-tab" : "data-live-control";
+  const value = key?.getAttribute(attr);
+  const scroll = view.querySelector(".game-center-panel.active .live-box .scroll:last-child");
+  const left = scroll?.scrollLeft;
+  view.innerHTML = backButton() + renderGameCenter(gameDetail.summary, gameDetail.game, sport, gameDetail.controls);
+  if (left) {
+    const next = view.querySelector(".game-center-panel.active .live-box .scroll:last-child");
+    if (next) next.scrollLeft = left;
+  }
+  if (value) [...view.querySelectorAll("[" + attr + "]")].find((el) => el.getAttribute(attr) === value)?.focus({preventScroll: true});
 }
 
 // ---- NFL team page ---------------------------------------------------------
@@ -2916,7 +3013,11 @@ view.addEventListener("click", (event) => {
   const gameTab = event.target.closest("button[data-game-tab]");
   if (gameTab) {
     const target = gameTab.getAttribute("data-game-tab");
-    view.querySelectorAll("[data-game-tab]").forEach((button) => button.classList.toggle("active", button === gameTab));
+    if (detail && !detail.kind) (detail.controls ??= {}).tab = target;
+    view.querySelectorAll("[data-game-tab]").forEach((button) => {
+      button.classList.toggle("active", button === gameTab);
+      button.setAttribute("aria-pressed", String(button === gameTab));
+    });
     view.querySelectorAll("[data-game-panel]").forEach((panel) => panel.classList.toggle("active", panel.getAttribute("data-game-panel") === target));
     return;
   }
@@ -2980,6 +3081,14 @@ view.addEventListener("click", (event) => {
 
 // Picking a different driver in the lap-by-lap table.
 view.addEventListener("change", (event) => {
+  const control = event.target.dataset?.liveControl;
+  if (control && detail?.summary && !detail.kind) {
+    const controls = detail.controls ??= {};
+    controls[control] = control === "scoring" ? event.target.checked : event.target.value;
+    if (control === "team") delete controls.stat;
+    paintGameDetail(detail, SPORTS.find((sport) => sport.id === detail.sportId));
+    return;
+  }
   if (event.target && event.target.id === "lapDriver" && raceData) {
     document.getElementById("lapTable").innerHTML = renderLapTable(raceData, event.target.value);
   }

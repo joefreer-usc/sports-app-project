@@ -1155,3 +1155,61 @@ body[data-edition-theme="sunday"] {
   outline: 2px solid var(--ember);
   outline-offset: -2px;
 }
+
+/* Live NFL and NBA only: a compact shared scoreboard and sport-specific stage. */
+.live-scoreboard .game-center-matchup { min-height: 102px; padding-block: 11px; }
+.live-scoreboard .game-center-team { column-gap: 8px; }
+.live-scoreboard .game-center-logo { width: 58px; height: 58px; justify-self: center; }
+.live-scoreboard .game-center-logo img { width: 100%; height: 100%; }
+.live-stage { background: var(--card); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; margin: 12px 0; }
+.live-stage-heading { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 9px 16px; padding: 13px 17px; border-bottom: 1px solid var(--line); }
+.live-stage-heading h2 { font: 700 clamp(1.25rem,2.25vw,1.85rem)/1.1 Georgia, serif; color: var(--accent); margin: 2px 0 0; }
+.live-stage-heading > strong { color: var(--live); font-size: .9rem; }
+.fieldside-turf { position: relative; isolation: isolate; overflow: hidden; height: clamp(125px, 23vw, 258px); margin: 13px 16px 0; border: 1px solid #25392c; border-radius: 5px; background: radial-gradient(ellipse at 50% 3%,#6a805c66,transparent 70%),repeating-linear-gradient(90deg,#31543f 0 8.333%,#365c45 8.333% 16.666%); box-shadow: inset 0 13px 36px #0b211774; }
+.fieldside-end { display: grid; place-content: center; position: absolute; top: 0; bottom: 0; width: 8.333%; background: #402232; color: #fff7eb; font-size: clamp(.55rem,1.5vw,1.15rem); font-style: italic; letter-spacing: .09em; writing-mode: vertical-rl; }
+.fieldside-end.away { left: 0; transform: rotate(180deg); }
+.fieldside-end.home { right: 0; }
+.fieldside-ticks > span { position: absolute; top: 0; bottom: 0; left: var(--yard); border-left: 1px solid #fff4db52; color: #fff7eb; padding: 6px 2px; font-size: clamp(.54rem,1.5vw,.85rem); font-weight: 700; }
+.fieldside-turf svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fieldside-turf polyline { fill: none; stroke: #ffbd8e; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.fieldside-first { position: absolute; inset: 0 auto 0 var(--yard); width: 2px; background: #f7e5a9; }
+.fieldside-ball { position: absolute; top: 37.5%; left: var(--yard); width: 15px; height: 15px; transform: translate(-50%,-50%); border: 2px solid #fff7eb; border-radius: 50%; background: var(--live); box-shadow: 0 0 0 4px #30201466; }
+.fieldside-wait { position: absolute; inset: 0; display: grid; place-content: center; color: #fff7eb; background: #0c241c40; font-weight: 700; }
+.fieldside-key { display: flex; justify-content: flex-end; gap: 12px; padding: 5px 17px 8px; color: var(--muted); font-size: .72rem; }
+.live-bottom { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); gap: 1px; background: var(--line); border-top: 1px solid var(--line); }
+.live-moment { background: var(--card); padding: 13px 17px; border-inline-start: 3px solid var(--live); }
+.live-moment.drive { border: 0; }
+.live-moment > div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 4px 14px; }
+.live-moment small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.live-moment p { margin: 4px 0 0; overflow-wrap: anywhere; }
+.pulse-key { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: .82rem; }
+.pulse-key span::before { content: ""; display: inline-block; width: 13px; margin-right: 5px; vertical-align: middle; border-top: 3px solid var(--accent); }
+.pulse-key .home::before { border-top: 3px dashed var(--chart-secondary); }
+.pulse-graph { display: grid; grid-template-columns: auto minmax(0,1fr); gap: 8px; padding: 16px 17px; }
+.pulse-graph svg { display: block; width: 100%; height: clamp(138px,20vw,224px); background: linear-gradient(var(--card),var(--accent-soft)); border-block-end: 1px solid var(--line); overflow: visible; }
+.pulse-graph svg :is(path,line) { vector-effect: non-scaling-stroke; fill: none; }
+.pulse-gridline { stroke: var(--line); }
+.pulse-away { stroke: var(--accent); stroke-width: 2.5; }
+.pulse-home { stroke: var(--chart-secondary); stroke-width: 2.5; stroke-dasharray: 5 3; }
+.pulse-now { stroke: var(--muted); stroke-dasharray: 2 3; }
+.pulse-periods { display: flex; text-align: center; }
+.pulse-periods span { min-width: 0; }
+.pulse-periods, .pulse-axis { font-size: .7rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pulse-axis { display: flex; flex-direction: column; justify-content: space-between; padding-bottom: 16px; text-align: end; }
+.pulse-empty { margin: 0; padding: 16px; }
+.live-controls { display: flex; align-items: center; gap: 8px 15px; flex-wrap: wrap; }
+.live-controls label { display: inline-flex; gap: 6px; align-items: center; font-size: .78rem; font-weight: 700; }
+.live-controls select { font: inherit; font-size: 1rem; min-height: 38px; max-width: min(48vw,250px); padding: 4px; background: var(--paper); color: var(--text); border: 1px solid var(--line); border-radius: 4px; }
+.live-controls input { accent-color: var(--accent); }
+.live-box .scroll { padding-inline: 10px; }
+.live-box table.box :is(td,th):first-child { box-shadow: 2px 0 var(--line); z-index: 1; }
+.live-playbook .play-feed { margin: 0; padding: 0 15px; }
+.live-playbook .play-row:first-child { border-top: 0; }
+@media (max-width: 560px) {
+  .live-scoreboard .game-center-matchup { padding-block: 9px; }
+  .live-scoreboard .game-center-logo { width: 42px; height: 42px; }
+  .live-stage-heading, .live-moment { padding: 9px 11px; }
+  .fieldside-turf { margin: 9px 8px 0; }
+  .live-bottom { grid-template-columns: 1fr; }
+  .live-moment .eyebrow, .live-stage-heading .eyebrow { display: inline; }
+}
