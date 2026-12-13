@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T07:44:57Z",
+  "updated": "2026-12-13T18:59:08Z",
   "data": {
     "games": [
       {
@@ -8,6 +8,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "243",
           "name": "Sevilla",
           "abbr": "SEV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/243.png",
@@ -17,6 +18,7 @@
           "winner": false
         },
         "home": {
+          "id": "3751",
           "name": "Elche",
           "abbr": "ELC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/3751.png",
@@ -32,6 +34,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "96",
           "name": "Alavés",
           "abbr": "ALA",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/96.png",
@@ -41,6 +44,7 @@
           "winner": false
         },
         "home": {
+          "id": "1538",
           "name": "Levante",
           "abbr": "LEV",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1538.png",
@@ -56,6 +60,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "101",
           "name": "Rayo Vallecano",
           "abbr": "RAY",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/101.png",
@@ -65,6 +70,7 @@
           "winner": false
         },
         "home": {
+          "id": "102",
           "name": "Villarreal",
           "abbr": "VIL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/102.png",
@@ -80,6 +86,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "83",
           "name": "Barcelona",
           "abbr": "BAR",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/83.png",
@@ -89,6 +96,7 @@
           "winner": true
         },
         "home": {
+          "id": "99",
           "name": "Málaga",
           "abbr": "MCF",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/99.png",
@@ -104,6 +112,7 @@
         "state": "post",
         "detail": "FT",
         "away": {
+          "id": "87",
           "name": "Racing Santander",
           "abbr": "RAC",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/87.png",
@@ -113,6 +122,7 @@
           "winner": false
         },
         "home": {
+          "id": "244",
           "name": "Real Betis",
           "abbr": "BET",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/244.png",
@@ -125,23 +135,25 @@
       {
         "id": "401882776",
         "date": "2026-12-13T13:00Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "post",
+        "detail": "FT",
         "away": {
+          "id": "94",
           "name": "Valencia",
           "abbr": "VAL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/94.png",
-          "score": "0",
-          "record": "4-4-7",
+          "score": "2",
+          "record": "4-5-7",
           "rank": 0,
           "winner": false
         },
         "home": {
+          "id": "1068",
           "name": "Atlético Madrid",
           "abbr": "ATM",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1068.png",
-          "score": "0",
-          "record": "11-1-4",
+          "score": "2",
+          "record": "11-2-4",
           "rank": 0,
           "winner": false
         }
@@ -149,23 +161,25 @@
       {
         "id": "401882774",
         "date": "2026-12-13T15:15Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "post",
+        "detail": "FT",
         "away": {
+          "id": "93",
           "name": "Athletic Club",
           "abbr": "ATH",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/93.png",
-          "score": "0",
-          "record": "6-5-4",
+          "score": "1",
+          "record": "6-6-4",
           "rank": 0,
           "winner": false
         },
         "home": {
+          "id": "90",
           "name": "Deportivo",
           "abbr": "DEP",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/90.png",
-          "score": "0",
-          "record": "4-6-5",
+          "score": "1",
+          "record": "4-7-5",
           "rank": 0,
           "winner": false
         }
@@ -173,9 +187,10 @@
       {
         "id": "401882768",
         "date": "2026-12-13T17:30Z",
-        "state": "pre",
-        "detail": "Scheduled",
+        "state": "in",
+        "detail": "64'",
         "away": {
+          "id": "2922",
           "name": "Getafe",
           "abbr": "GET",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/2922.png",
@@ -185,10 +200,11 @@
           "winner": false
         },
         "home": {
+          "id": "89",
           "name": "Real Sociedad",
           "abbr": "RSO",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/89.png",
-          "score": "0",
+          "score": "2",
           "record": "7-1-8",
           "rank": 0,
           "winner": false
@@ -200,6 +216,7 @@
         "state": "pre",
         "detail": "Scheduled",
         "away": {
+          "id": "97",
           "name": "Osasuna",
           "abbr": "OSA",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/97.png",
@@ -209,6 +226,7 @@
           "winner": false
         },
         "home": {
+          "id": "86",
           "name": "Real Madrid",
           "abbr": "RMA",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/86.png",
@@ -224,6 +242,7 @@
         "state": "pre",
         "detail": "Scheduled",
         "away": {
+          "id": "85",
           "name": "Celta Vigo",
           "abbr": "CEL",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/85.png",
@@ -233,6 +252,7 @@
           "winner": false
         },
         "home": {
+          "id": "88",
           "name": "Espanyol",
           "abbr": "ESP",
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/88.png",

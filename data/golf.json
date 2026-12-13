@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13T07:44:58Z",
+  "updated": "2026-12-13T18:59:09Z",
   "data": {
     "event": {
       "id": "401909147",
@@ -7,59 +7,59 @@
       "start": "2026-12-10T05:00Z",
       "end": "2026-12-13T05:00Z",
       "state": "in",
-      "detail": "Round 3 - Play Complete",
-      "round": 3,
+      "detail": "Round 4 - In Progress",
+      "round": 4,
       "season": 2026,
-      "cutLine": "-1",
+      "cutLine": "-2",
       "cutOfficial": false
     },
     "players": [
       {
-        "id": "11385",
+        "id": "5076011",
         "pos": "1",
+        "name": "Adrien Dumont de Chassart",
+        "country": "Belgium",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5076011.png",
+        "status": "In Progress",
+        "toPar": "-14",
+        "thru": "Thru 16",
+        "rounds": [
+          "-6",
+          "E",
+          "-3",
+          "-5"
+        ]
+      },
+      {
+        "id": "11385",
+        "pos": "2",
         "name": "Rico Hoey",
         "country": "Philippines",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11385.png",
-        "status": "Scheduled",
+        "status": "In Progress",
         "toPar": "-13",
-        "thru": "2026-12-13T14:32:00Z",
+        "thru": "Thru 15",
         "rounds": [
           "-2",
           "-5",
           "-6",
-          ""
+          "E"
         ]
       },
       {
-        "id": "10047",
-        "pos": "2",
-        "name": "Cole Hammer",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10047.png",
-        "status": "Scheduled",
-        "toPar": "-10",
-        "thru": "2026-12-13T14:32:00Z",
-        "rounds": [
-          "-3",
-          "+1",
-          "-8",
-          ""
-        ]
-      },
-      {
-        "id": "11333",
+        "id": "5234018",
         "pos": "T3",
-        "name": "Greyson Sigg",
+        "name": "Thomas Ponder",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11333.png",
-        "status": "Scheduled",
-        "toPar": "-9",
-        "thru": "2026-12-13T14:32:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5234018.png",
+        "status": "In Progress",
+        "toPar": "-12",
+        "thru": "Thru 16",
         "rounds": [
-          "+1",
+          "-2",
           "-4",
-          "-6",
-          ""
+          "-2",
+          "-4"
         ]
       },
       {
@@ -68,94 +68,126 @@
         "name": "Adam Svensson",
         "country": "Canada",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9127.png",
-        "status": "Scheduled",
-        "toPar": "-9",
-        "thru": "2026-12-13T14:21:00Z",
+        "status": "In Progress",
+        "toPar": "-12",
+        "thru": "Thru 16",
         "rounds": [
           "-3",
           "-1",
           "-5",
-          ""
+          "-3"
+        ]
+      },
+      {
+        "id": "5268628",
+        "pos": "T5",
+        "name": "Matthew Watkins",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5268628.png",
+        "status": "F",
+        "toPar": "-11",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "-4",
+          "-1",
+          "-5"
         ]
       },
       {
         "id": "4691933",
-        "pos": "T3",
+        "pos": "T5",
         "name": "John Pak",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4691933.png",
-        "status": "Scheduled",
-        "toPar": "-9",
-        "thru": "2026-12-13T14:21:00Z",
+        "status": "In Progress",
+        "toPar": "-11",
+        "thru": "Thru 16",
         "rounds": [
           "-6",
           "E",
           "-3",
-          ""
+          "-2"
         ]
       },
       {
-        "id": "5076011",
-        "pos": "T3",
-        "name": "Adrien Dumont de Chassart",
-        "country": "Belgium",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5076011.png",
-        "status": "Scheduled",
-        "toPar": "-9",
-        "thru": "2026-12-13T14:21:00Z",
-        "rounds": [
-          "-6",
-          "E",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "4683965",
-        "pos": "T3",
-        "name": "Travis Trace",
+        "id": "5362051",
+        "pos": "T7",
+        "name": "Luke Potter",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4683965.png",
-        "status": "Scheduled",
-        "toPar": "-9",
-        "thru": "2026-12-13T14:10:00Z",
+        "headshot": "",
+        "status": "In Progress",
+        "toPar": "-10",
+        "thru": "Thru 17",
         "rounds": [
-          "-6",
-          "-2",
+          "-5",
           "-1",
-          ""
+          "-1",
+          "-3"
         ]
       },
       {
-        "id": "5234018",
-        "pos": "8",
-        "name": "Thomas Ponder",
+        "id": "11333",
+        "pos": "T7",
+        "name": "Greyson Sigg",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5234018.png",
-        "status": "Scheduled",
-        "toPar": "-8",
-        "thru": "2026-12-13T14:10:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11333.png",
+        "status": "In Progress",
+        "toPar": "-10",
+        "thru": "Thru 15",
         "rounds": [
-          "-2",
+          "+1",
           "-4",
-          "-2",
-          ""
+          "-6",
+          "-1"
         ]
       },
       {
-        "id": "4408315",
+        "id": "5293234",
         "pos": "T9",
-        "name": "Vince Whaley",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4408315.png",
-        "status": "Scheduled",
-        "toPar": "-7",
-        "thru": "2026-12-13T14:32:00Z",
+        "name": "Filip Jakubcik",
+        "country": "Czechia",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5293234.png",
+        "status": "F",
+        "toPar": "-9",
+        "thru": "F",
         "rounds": [
-          "-1",
           "+2",
-          "-8",
-          ""
+          "-1",
+          "-5",
+          "-5"
+        ]
+      },
+      {
+        "id": "5075652",
+        "pos": "T9",
+        "name": "A.J. Ewart",
+        "country": "Canada",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5075652.png",
+        "status": "F",
+        "toPar": "-9",
+        "thru": "F",
+        "rounds": [
+          "+3",
+          "-5",
+          "-2",
+          "-5"
+        ]
+      },
+      {
+        "id": "4408319",
+        "pos": "T9",
+        "name": "Danny Walker",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4408319.png",
+        "status": "F",
+        "toPar": "-9",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "-3",
+          "-1",
+          "-5"
         ]
       },
       {
@@ -164,62 +196,94 @@
         "name": "Brandon Hoelzer",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4904292.png",
-        "status": "Scheduled",
-        "toPar": "-7",
-        "thru": "2026-12-13T14:10:00Z",
+        "status": "In Progress",
+        "toPar": "-9",
+        "thru": "Thru 16",
         "rounds": [
           "-1",
           "-2",
           "-4",
-          ""
+          "-2"
         ]
       },
       {
-        "id": "4339409",
-        "pos": "T9",
-        "name": "Noah Goodwin",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4339409.png",
-        "status": "Scheduled",
-        "toPar": "-7",
-        "thru": "2026-12-13T13:59:00Z",
-        "rounds": [
-          "-5",
-          "E",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "5362051",
-        "pos": "T9",
-        "name": "Luke Potter",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-7",
-        "thru": "2026-12-13T13:59:00Z",
-        "rounds": [
-          "-5",
-          "-1",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5364557",
+        "id": "4618114",
         "pos": "T13",
-        "name": "Ryan Voois",
+        "name": "Chandler Blanchet",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5364557.png",
-        "status": "Scheduled",
-        "toPar": "-6",
-        "thru": "2026-12-13T13:59:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4618114.png",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
         "rounds": [
-          "-2",
+          "+1",
           "-1",
           "-3",
-          ""
+          "-5"
+        ]
+      },
+      {
+        "id": "10990",
+        "pos": "T13",
+        "name": "Jimmy Stanger",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10990.png",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "+1",
+          "-4",
+          "-4"
+        ]
+      },
+      {
+        "id": "4565482",
+        "pos": "T13",
+        "name": "Will Gordon",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4565482.png",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "E",
+          "-2",
+          "-4"
+        ]
+      },
+      {
+        "id": "4638",
+        "pos": "T13",
+        "name": "Ben Martin",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4638.png",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "-1",
+          "E",
+          "-4"
+        ]
+      },
+      {
+        "id": "10793",
+        "pos": "T13",
+        "name": "Thomas Rosenmueller",
+        "country": "Germany",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10793.png",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "+1",
+          "-3",
+          "-3"
         ]
       },
       {
@@ -228,718 +292,718 @@
         "name": "Bronson Burgoon",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/1626.png",
-        "status": "Scheduled",
-        "toPar": "-6",
-        "thru": "2026-12-13T13:48:00Z",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
         "rounds": [
           "-1",
           "-4",
           "-1",
-          ""
+          "-2"
         ]
       },
       {
-        "id": "5268628",
+        "id": "4408315",
         "pos": "T13",
-        "name": "Matthew Watkins",
+        "name": "Vince Whaley",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5268628.png",
-        "status": "Scheduled",
-        "toPar": "-6",
-        "thru": "2026-12-13T13:48:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4408315.png",
+        "status": "F",
+        "toPar": "-8",
+        "thru": "F",
         "rounds": [
           "-1",
-          "-4",
-          "-1",
-          ""
+          "+2",
+          "-8",
+          "-1"
         ]
       },
       {
-        "id": "10058",
+        "id": "4339409",
         "pos": "T13",
-        "name": "Davis Riley",
+        "name": "Noah Goodwin",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10058.png",
-        "status": "Scheduled",
-        "toPar": "-6",
-        "thru": "2026-12-13T13:48:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4339409.png",
+        "status": "In Progress",
+        "toPar": "-8",
+        "thru": "Thru 17",
         "rounds": [
-          "-3",
           "-5",
-          "+2",
-          ""
+          "E",
+          "-2",
+          "-1"
         ]
       },
       {
-        "id": "4364735",
-        "pos": "T17",
-        "name": "Joey Savoie",
+        "id": "5548",
+        "pos": "T21",
+        "name": "Adam Hadwin",
         "country": "Canada",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4364735.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T14:32:00Z",
-        "rounds": [
-          "-2",
-          "+3",
-          "-6",
-          ""
-        ]
-      },
-      {
-        "id": "4410612",
-        "pos": "T17",
-        "name": "Takumi Kanaya",
-        "country": "Japan",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4410612.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "E",
-          "E",
-          "-5",
-          ""
-        ]
-      },
-      {
-        "id": "9951",
-        "pos": "T17",
-        "name": "Carl Yuan",
-        "country": "China",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9951.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "-2",
-          "+1",
-          "-4",
-          ""
-        ]
-      },
-      {
-        "id": "10793",
-        "pos": "T17",
-        "name": "Thomas Rosenmueller",
-        "country": "Germany",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10793.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "-3",
-          "+1",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "4375973",
-        "pos": "T17",
-        "name": "Tim Widing",
-        "country": "Sweden",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4375973.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "-2",
-          "-1",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "5291810",
-        "pos": "T17",
-        "name": "Drew Goodman",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "-2",
-          "-2",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5203535",
-        "pos": "T17",
-        "name": "Jackson Van Paris",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5203535.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "-3",
-          "-1",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "4423323",
-        "pos": "T17",
-        "name": "Dylan Wu",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4423323.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "-4",
-          "E",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "4372851",
-        "pos": "T17",
-        "name": "Taylor Montgomery",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4372851.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "-3",
-          "-2",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5218150",
-        "pos": "T17",
-        "name": "John Marshall Butler",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5218150.png",
-        "status": "Scheduled",
-        "toPar": "-5",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "-1",
-          "-5",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "5293234",
-        "pos": "T27",
-        "name": "Filip Jakubcik",
-        "country": "Czechia",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5293234.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T14:32:00Z",
-        "rounds": [
-          "+2",
-          "-1",
-          "-5",
-          ""
-        ]
-      },
-      {
-        "id": "10990",
-        "pos": "T27",
-        "name": "Jimmy Stanger",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10990.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "-1",
-          "+1",
-          "-4",
-          ""
-        ]
-      },
-      {
-        "id": "5075652",
-        "pos": "T27",
-        "name": "A.J. Ewart",
-        "country": "Canada",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5075652.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "+3",
-          "-5",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4570136",
-        "pos": "T27",
-        "name": "Nicolo Galletti",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4570136.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:53:00Z",
-        "rounds": [
-          "+2",
-          "-4",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "5878",
-        "pos": "T27",
-        "name": "Tommy Cocha",
-        "country": "Argentina",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5878.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:53:00Z",
-        "rounds": [
-          "-1",
-          "-1",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4565482",
-        "pos": "T27",
-        "name": "Will Gordon",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4565482.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "-2",
-          "E",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4408319",
-        "pos": "T27",
-        "name": "Danny Walker",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4408319.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "E",
-          "-3",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5075306",
-        "pos": "T27",
-        "name": "Trent Phillips",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5075306.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "-2",
-          "-1",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5113382",
-        "pos": "T27",
-        "name": "Brendon Jelley",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5113382.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:53:00Z",
-        "rounds": [
-          "-3",
-          "E",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5294238",
-        "pos": "T27",
-        "name": "Anthony Delisanti",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "-1",
-          "-3",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "4361934",
-        "pos": "T27",
-        "name": "John VanDerLaan",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4361934.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "-2",
-          "-2",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "4638",
-        "pos": "T27",
-        "name": "Ben Martin",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4638.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "-3",
-          "-1",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5289813",
-        "pos": "T27",
-        "name": "Bryan Lee",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5289813.png",
-        "status": "Scheduled",
-        "toPar": "-4",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "-3",
-          "-3",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "4935264",
-        "pos": "T40",
-        "name": "Mitchell Meissner",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4935264.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T14:21:00Z",
-        "rounds": [
-          "E",
-          "+1",
-          "-4",
-          ""
-        ]
-      },
-      {
-        "id": "4594413",
-        "pos": "T40",
-        "name": "Jinichiro Kozuma",
-        "country": "Japan",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:31:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5548.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
         "rounds": [
           "+1",
           "-1",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "4618114",
-        "pos": "T40",
-        "name": "Chandler Blanchet",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4618114.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "+1",
-          "-1",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "5296630",
-        "pos": "T40",
-        "name": "Carson Bacha",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5296630.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "-3",
-          "+3",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "5482075",
-        "pos": "T40",
-        "name": "Jackson Chandler",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "-1",
           "E",
-          "-2",
-          ""
+          "-7"
         ]
       },
       {
-        "id": "5154188",
-        "pos": "T40",
-        "name": "Caleb VanArragon",
+        "id": "5215039",
+        "pos": "T21",
+        "name": "Luke Clanton",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5154188.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:20:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5215039.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
         "rounds": [
-          "-2",
-          "+1",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "11387",
-        "pos": "T40",
-        "name": "Hank Lebioda",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11387.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "+2",
-          "-4",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5327842",
-        "pos": "T40",
-        "name": "Quentin Debove",
-        "country": "France",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5327842.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "E",
-          "-3",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5310546",
-        "pos": "T40",
-        "name": "Brett Roberts",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5310546.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "-2",
-          "-1",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5724",
-        "pos": "T40",
-        "name": "Chan Kim",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5724.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "-4",
           "E",
           "+1",
-          ""
-        ]
-      },
-      {
-        "id": "5369407",
-        "pos": "T40",
-        "name": "Justin Biwer",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5369407.png",
-        "status": "Scheduled",
-        "toPar": "-3",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "-3",
           "-2",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "5144000",
-        "pos": "T51",
-        "name": "Ryan Cole",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5144000.png",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T14:10:00Z",
-        "rounds": [
-          "-1",
-          "+2",
-          "-3",
-          ""
+          "-6"
         ]
       },
       {
         "id": "5136186",
-        "pos": "T51",
+        "pos": "T21",
         "name": "Nick Gabrelcik",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5136186.png",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T14:21:00Z",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
         "rounds": [
           "-2",
           "+3",
           "-3",
-          ""
+          "-5"
         ]
       },
       {
-        "id": "5482071",
-        "pos": "T51",
-        "name": "William Love",
+        "id": "4570136",
+        "pos": "T21",
+        "name": "Nicolo Galletti",
         "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T14:21:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4570136.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
         "rounds": [
-          "-1",
-          "+1",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "5270693",
-        "pos": "T51",
-        "name": "Patrick Sheehan",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T12:53:00Z",
-        "rounds": [
-          "-2",
           "+2",
+          "-4",
           "-2",
-          ""
+          "-3"
         ]
       },
       {
-        "id": "6090",
-        "pos": "T51",
-        "name": "Roger Sloan",
-        "country": "Canada",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/6090.png",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T12:53:00Z",
+        "id": "4361934",
+        "pos": "T21",
+        "name": "John VanDerLaan",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4361934.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "-2",
+          "E",
+          "-3"
+        ]
+      },
+      {
+        "id": "4410612",
+        "pos": "T21",
+        "name": "Takumi Kanaya",
+        "country": "Japan",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4410612.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
         "rounds": [
           "E",
+          "E",
+          "-5",
+          "-2"
+        ]
+      },
+      {
+        "id": "5203535",
+        "pos": "T21",
+        "name": "Jackson Van Paris",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5203535.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
+        "rounds": [
+          "-3",
           "-1",
           "-1",
-          ""
+          "-2"
+        ]
+      },
+      {
+        "id": "10058",
+        "pos": "T21",
+        "name": "Davis Riley",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10058.png",
+        "status": "F",
+        "toPar": "-7",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "-5",
+          "+2",
+          "-1"
+        ]
+      },
+      {
+        "id": "10047",
+        "pos": "T21",
+        "name": "Cole Hammer",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10047.png",
+        "status": "In Progress",
+        "toPar": "-7",
+        "thru": "Thru 15",
+        "rounds": [
+          "-3",
+          "+1",
+          "-8",
+          "+3"
         ]
       },
       {
         "id": "11383",
-        "pos": "T51",
+        "pos": "T30",
         "name": "Max McGreevy",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11383.png",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T12:42:00Z",
+        "status": "F",
+        "toPar": "-6",
+        "thru": "F",
         "rounds": [
           "-3",
           "+1",
           "E",
-          ""
+          "-4"
+        ]
+      },
+      {
+        "id": "5075306",
+        "pos": "T30",
+        "name": "Trent Phillips",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5075306.png",
+        "status": "F",
+        "toPar": "-6",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "-1",
+          "-1",
+          "-2"
+        ]
+      },
+      {
+        "id": "4375973",
+        "pos": "T30",
+        "name": "Tim Widing",
+        "country": "Sweden",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4375973.png",
+        "status": "F",
+        "toPar": "-6",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "-1",
+          "-2",
+          "-1"
+        ]
+      },
+      {
+        "id": "5291810",
+        "pos": "T30",
+        "name": "Drew Goodman",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-6",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "-2",
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "id": "4372851",
+        "pos": "T30",
+        "name": "Taylor Montgomery",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4372851.png",
+        "status": "F",
+        "toPar": "-6",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "-2",
+          "E",
+          "-1"
+        ]
+      },
+      {
+        "id": "5218150",
+        "pos": "T30",
+        "name": "John Marshall Butler",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5218150.png",
+        "status": "F",
+        "toPar": "-6",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "-5",
+          "+1",
+          "-1"
         ]
       },
       {
         "id": "9144",
-        "pos": "T51",
+        "pos": "T36",
         "name": "Justin Lower",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9144.png",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T12:42:00Z",
+        "status": "F",
+        "toPar": "-5",
+        "thru": "F",
         "rounds": [
           "-3",
           "E",
           "+1",
-          ""
+          "-3"
         ]
       },
       {
-        "id": "5692",
-        "pos": "T51",
-        "name": "Peter Malnati",
+        "id": "5154188",
+        "pos": "T36",
+        "name": "Caleb VanArragon",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5692.png",
-        "status": "Scheduled",
-        "toPar": "-2",
-        "thru": "2026-12-13T12:53:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5154188.png",
+        "status": "F",
+        "toPar": "-5",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "+1",
+          "-2",
+          "-2"
+        ]
+      },
+      {
+        "id": "5294238",
+        "pos": "T36",
+        "name": "Anthony Delisanti",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-5",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "-3",
+          "E",
+          "-1"
+        ]
+      },
+      {
+        "id": "5289813",
+        "pos": "T36",
+        "name": "Bryan Lee",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5289813.png",
+        "status": "F",
+        "toPar": "-5",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "-3",
+          "+2",
+          "-1"
+        ]
+      },
+      {
+        "id": "4364735",
+        "pos": "T36",
+        "name": "Joey Savoie",
+        "country": "Canada",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4364735.png",
+        "status": "F",
+        "toPar": "-5",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "+3",
+          "-6",
+          "E"
+        ]
+      },
+      {
+        "id": "9951",
+        "pos": "T36",
+        "name": "Carl Yuan",
+        "country": "China",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9951.png",
+        "status": "F",
+        "toPar": "-5",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "+1",
+          "-4",
+          "E"
+        ]
+      },
+      {
+        "id": "5364557",
+        "pos": "T36",
+        "name": "Ryan Voois",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5364557.png",
+        "status": "In Progress",
+        "toPar": "-5",
+        "thru": "Thru 17",
+        "rounds": [
+          "-2",
+          "-1",
+          "-3",
+          "+1"
+        ]
+      },
+      {
+        "id": "5289828",
+        "pos": "T43",
+        "name": "Frankie Harris",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5289828.png",
+        "status": "F",
+        "toPar": "-4",
+        "thru": "F",
+        "rounds": [
+          "+6",
+          "-3",
+          "E",
+          "-7"
+        ]
+      },
+      {
+        "id": "4844",
+        "pos": "T43",
+        "name": "Harry Higgs",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4844.png",
+        "status": "F",
+        "toPar": "-4",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "+4",
+          "-3",
+          "-5"
+        ]
+      },
+      {
+        "id": "4047",
+        "pos": "T43",
+        "name": "Ryo Ishikawa",
+        "country": "Japan",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4047.png",
+        "status": "F",
+        "toPar": "-4",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "-1",
+          "-1",
+          "-3"
+        ]
+      },
+      {
+        "id": "10588",
+        "pos": "T43",
+        "name": "Jeremy Paul",
+        "country": "Germany",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10588.png",
+        "status": "F",
+        "toPar": "-4",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "-2",
+          "+2",
+          "-3"
+        ]
+      },
+      {
+        "id": "6090",
+        "pos": "T43",
+        "name": "Roger Sloan",
+        "country": "Canada",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/6090.png",
+        "status": "F",
+        "toPar": "-4",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "-1",
+          "-1",
+          "-2"
+        ]
+      },
+      {
+        "id": "4683965",
+        "pos": "T43",
+        "name": "Travis Trace",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4683965.png",
+        "status": "In Progress",
+        "toPar": "-4",
+        "thru": "Thru 16",
+        "rounds": [
+          "-6",
+          "-2",
+          "-1",
+          "+5"
+        ]
+      },
+      {
+        "id": "5404309",
+        "pos": "T49",
+        "name": "Daniel Svärd",
+        "country": "Sweden",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "+2",
+          "-1",
+          "-3"
+        ]
+      },
+      {
+        "id": "10562",
+        "pos": "T49",
+        "name": "Hayden Springer",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10562.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "E",
+          "E",
+          "-3"
+        ]
+      },
+      {
+        "id": "11105",
+        "pos": "T49",
+        "name": "Kyle Westmoreland",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11105.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "-2",
+          "+1",
+          "-3"
+        ]
+      },
+      {
+        "id": "5007905",
+        "pos": "T49",
+        "name": "Logan McAllister",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5007905.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "-4",
+          "+2",
+          "+2",
+          "-3"
+        ]
+      },
+      {
+        "id": "11342",
+        "pos": "T49",
+        "name": "Harrison Endycott",
+        "country": "Australia",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11342.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "E",
+          "-1",
+          "-2"
+        ]
+      },
+      {
+        "id": "4594413",
+        "pos": "T49",
+        "name": "Jinichiro Kozuma",
+        "country": "Japan",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "-1",
+          "-3",
+          "E"
+        ]
+      },
+      {
+        "id": "5482075",
+        "pos": "T49",
+        "name": "Jackson Chandler",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "E",
+          "-2",
+          "E"
+        ]
+      },
+      {
+        "id": "11387",
+        "pos": "T49",
+        "name": "Hank Lebioda",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11387.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "-4",
+          "-1",
+          "E"
+        ]
+      },
+      {
+        "id": "5310546",
+        "pos": "T49",
+        "name": "Brett Roberts",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5310546.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "-1",
+          "E",
+          "E"
+        ]
+      },
+      {
+        "id": "4423323",
+        "pos": "T49",
+        "name": "Dylan Wu",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4423323.png",
+        "status": "F",
+        "toPar": "-3",
+        "thru": "F",
         "rounds": [
           "-4",
           "E",
+          "-1",
+          "+2"
+        ]
+      },
+      {
+        "id": "4426186",
+        "pos": "T59",
+        "name": "Patrick Flavin",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "+3",
+          "-2",
+          "-4"
+        ]
+      },
+      {
+        "id": "4832045",
+        "pos": "T59",
+        "name": "Cameron Tankersley",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4832045.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "+1",
+          "+1",
+          "-4"
+        ]
+      },
+      {
+        "id": "5482073",
+        "pos": "T59",
+        "name": "Ian Simon",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "+1",
           "+2",
-          ""
+          "-2"
+        ]
+      },
+      {
+        "id": "4375977",
+        "pos": "T59",
+        "name": "Pontus Nyholm",
+        "country": "Sweden",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4375977.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
+        "rounds": [
+          "-4",
+          "-1",
+          "+5",
+          "-2"
         ]
       },
       {
@@ -948,78 +1012,14 @@
         "name": "Yusaku Hosono",
         "country": "Japan",
         "headshot": "",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T14:10:00Z",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
         "rounds": [
           "+2",
           "+1",
           "-4",
-          ""
-        ]
-      },
-      {
-        "id": "5215039",
-        "pos": "T59",
-        "name": "Luke Clanton",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5215039.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T14:10:00Z",
-        "rounds": [
-          "E",
-          "+1",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4047",
-        "pos": "T59",
-        "name": "Ryo Ishikawa",
-        "country": "Japan",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4047.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "+1",
-          "-1",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "11342",
-        "pos": "T59",
-        "name": "Harrison Endycott",
-        "country": "Australia",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11342.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "E",
-          "E",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "7156",
-        "pos": "T59",
-        "name": "Jorge Fernández Valdés",
-        "country": "Argentina",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/7156.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "-1",
-          "+1",
-          "-1",
-          ""
+          "-1"
         ]
       },
       {
@@ -1028,142 +1028,158 @@
         "name": "Trevor Cone",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10933.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:15:00Z",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
         "rounds": [
           "+1",
           "-2",
           "E",
-          ""
+          "-1"
         ]
       },
       {
-        "id": "5293151",
+        "id": "5144000",
         "pos": "T59",
-        "name": "Sangha Park",
+        "name": "Ryan Cole",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5293151.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "E",
-          "-1",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5007595",
-        "pos": "T59",
-        "name": "Kevin Velo",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5007595.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:15:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5144000.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
         "rounds": [
           "-1",
-          "E",
-          "E",
-          ""
+          "+2",
+          "-3",
+          "E"
         ]
       },
       {
-        "id": "5075548",
+        "id": "4935264",
         "pos": "T59",
-        "name": "Kensei Hirata",
-        "country": "Japan",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5075548.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:04:00Z",
+        "name": "Mitchell Meissner",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4935264.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "+1",
+          "-4",
+          "+1"
+        ]
+      },
+      {
+        "id": "5327842",
+        "pos": "T59",
+        "name": "Quentin Debove",
+        "country": "France",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5327842.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "-3",
+          "E",
+          "+1"
+        ]
+      },
+      {
+        "id": "5724",
+        "pos": "T59",
+        "name": "Chan Kim",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5724.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
         "rounds": [
           "-4",
-          "+3",
           "E",
-          ""
+          "+1",
+          "+1"
         ]
       },
       {
-        "id": "5351630",
+        "id": "5369407",
         "pos": "T59",
-        "name": "William Sides",
+        "name": "Justin Biwer",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5351630.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:04:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5369407.png",
+        "status": "F",
+        "toPar": "-2",
+        "thru": "F",
         "rounds": [
           "-3",
-          "+1",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "10588",
-        "pos": "T59",
-        "name": "Jeremy Paul",
-        "country": "Germany",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10588.png",
-        "status": "Scheduled",
-        "toPar": "-1",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "-1",
           "-2",
           "+2",
-          ""
+          "+1"
         ]
       },
       {
-        "id": "3683",
+        "id": "4358083",
         "pos": "T70",
-        "name": "Rafael Campos",
-        "country": "Puerto Rico",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3683.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:59:00Z",
-        "rounds": [
-          "E",
-          "+3",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "10138",
-        "pos": "T70",
-        "name": "Corey Pereira",
+        "name": "Patrick Fishburn",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10138.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:59:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4358083.png",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
         "rounds": [
-          "+3",
-          "-1",
-          "-2",
-          ""
+          "+1",
+          "E",
+          "+4",
+          "-6"
         ]
       },
       {
-        "id": "5044433",
+        "id": "4643749",
         "pos": "T70",
-        "name": "Santiago de la Fuente",
-        "country": "Mexico",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5044433.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:48:00Z",
+        "name": "Daniel Wetterich",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
         "rounds": [
+          "+3",
           "+2",
-          "E",
+          "-3",
+          "-3"
+        ]
+      },
+      {
+        "id": "10195",
+        "pos": "T70",
+        "name": "Julian Suri",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10195.png",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
+        "rounds": [
           "-2",
-          ""
+          "+4",
+          "E",
+          "-3"
+        ]
+      },
+      {
+        "id": "4700155",
+        "pos": "T70",
+        "name": "Sanghun Shin",
+        "country": "South Korea",
+        "headshot": "",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "+4",
+          "+1",
+          "-3"
         ]
       },
       {
@@ -1172,46 +1188,14 @@
         "name": "Sebastian Moss",
         "country": "USA",
         "headshot": "",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:59:00Z",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
         "rounds": [
           "E",
           "+2",
           "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4633",
-        "pos": "T70",
-        "name": "Tyson Alexander",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4633.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "+1",
-          "E",
-          "-1",
-          ""
-        ]
-      },
-      {
-        "id": "5404309",
-        "pos": "T70",
-        "name": "Daniel Svärd",
-        "country": "Sweden",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "-1",
-          "+2",
-          "-1",
-          ""
+          "-1"
         ]
       },
       {
@@ -1220,190 +1204,238 @@
         "name": "Paul Peterson",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9600.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:59:00Z",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
         "rounds": [
           "+1",
           "-1",
           "E",
-          ""
+          "-1"
         ]
       },
       {
-        "id": "5548",
+        "id": "5296630",
         "pos": "T70",
-        "name": "Adam Hadwin",
-        "country": "Canada",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5548.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "+1",
-          "-1",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "10562",
-        "pos": "T70",
-        "name": "Hayden Springer",
+        "name": "Carson Bacha",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10562.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:59:00Z",
-        "rounds": [
-          "E",
-          "E",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5902",
-        "pos": "T70",
-        "name": "Joseph Bramlett",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5902.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:59:00Z",
-        "rounds": [
-          "E",
-          "E",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "11105",
-        "pos": "T70",
-        "name": "Kyle Westmoreland",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11105.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "+1",
-          "-2",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "5362052",
-        "pos": "T70",
-        "name": "Jase Summy",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5362052.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "E",
-          "-1",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "5482073",
-        "pos": "T70",
-        "name": "Ian Simon",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:37:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5296630.png",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
         "rounds": [
           "-3",
-          "+1",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "10596",
-        "pos": "T70",
-        "name": "Matthieu Pavon",
-        "country": "France",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10596.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "-3",
-          "+1",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "5007905",
-        "pos": "T70",
-        "name": "Logan McAllister",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5007905.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "-4",
-          "+2",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "4375977",
-        "pos": "T70",
-        "name": "Pontus Nyholm",
-        "country": "Sweden",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4375977.png",
-        "status": "Scheduled",
-        "toPar": "E",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "-4",
-          "-1",
-          "+5",
-          ""
-        ]
-      },
-      {
-        "id": "4844",
-        "pos": "T86",
-        "name": "Harry Higgs",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4844.png",
-        "status": "Scheduled",
-        "toPar": "+1",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "E",
-          "+4",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "5482074",
-        "pos": "T86",
-        "name": "Alejandro Alonso",
-        "country": "Mexico",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+1",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "E",
           "+3",
+          "-3",
+          "+2"
+        ]
+      },
+      {
+        "id": "5113382",
+        "pos": "T70",
+        "name": "Brendon Jelley",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5113382.png",
+        "status": "F",
+        "toPar": "-1",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "E",
+          "-1",
+          "+3"
+        ]
+      },
+      {
+        "id": "5076005",
+        "pos": "T78",
+        "name": "Andrew Beckler",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5076005.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "+2",
+          "+1",
+          "-5"
+        ]
+      },
+      {
+        "id": "4426180",
+        "pos": "T78",
+        "name": "Michael Feagles",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "+3",
+          "+2",
           "-2",
-          ""
+          "-3"
+        ]
+      },
+      {
+        "id": "5258822",
+        "pos": "T78",
+        "name": "Owen Stamper",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5258822.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "E",
+          "E",
+          "-2"
+        ]
+      },
+      {
+        "id": "10996",
+        "pos": "T78",
+        "name": "Will Cannon",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10996.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "+2",
+          "E",
+          "-1"
+        ]
+      },
+      {
+        "id": "5075548",
+        "pos": "T78",
+        "name": "Kensei Hirata",
+        "country": "Japan",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5075548.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "-4",
+          "+3",
+          "E",
+          "+1"
+        ]
+      },
+      {
+        "id": "5351630",
+        "pos": "T78",
+        "name": "William Sides",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5351630.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "+1",
+          "+1",
+          "+1"
+        ]
+      },
+      {
+        "id": "5692",
+        "pos": "T78",
+        "name": "Peter Malnati",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5692.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "-4",
+          "E",
+          "+2",
+          "+2"
+        ]
+      },
+      {
+        "id": "5878",
+        "pos": "T78",
+        "name": "Tommy Cocha",
+        "country": "Argentina",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5878.png",
+        "status": "F",
+        "toPar": "E",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "-1",
+          "-2",
+          "+4"
+        ]
+      },
+      {
+        "id": "9569",
+        "pos": "T86",
+        "name": "Tyler Duncan",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9569.png",
+        "status": "F",
+        "toPar": "+1",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "+1",
+          "+3",
+          "-4"
+        ]
+      },
+      {
+        "id": "5573",
+        "pos": "T86",
+        "name": "Henrik Norlander",
+        "country": "Sweden",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5573.png",
+        "status": "F",
+        "toPar": "+1",
+        "thru": "F",
+        "rounds": [
+          "+4",
+          "+3",
+          "-3",
+          "-3"
+        ]
+      },
+      {
+        "id": "4904295",
+        "pos": "T86",
+        "name": "Jay Card III",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4904295.png",
+        "status": "F",
+        "toPar": "+1",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "+4",
+          "-2",
+          "-2"
+        ]
+      },
+      {
+        "id": "4918119",
+        "pos": "T86",
+        "name": "Étienne Papineau",
+        "country": "Canada",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4918119.png",
+        "status": "F",
+        "toPar": "+1",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "-1",
+          "+2",
+          "-1"
         ]
       },
       {
@@ -1412,718 +1444,702 @@
         "name": "K.H. Lee",
         "country": "South Korea",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/7083.png",
-        "status": "Scheduled",
+        "status": "F",
         "toPar": "+1",
-        "thru": "2026-12-13T13:26:00Z",
+        "thru": "F",
         "rounds": [
           "+1",
           "+1",
           "-1",
-          ""
+          "E"
         ]
       },
       {
-        "id": "5147936",
+        "id": "3683",
         "pos": "T86",
-        "name": "Chad Sewell",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5147936.png",
-        "status": "Scheduled",
+        "name": "Rafael Campos",
+        "country": "Puerto Rico",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3683.png",
+        "status": "F",
         "toPar": "+1",
-        "thru": "2026-12-13T13:26:00Z",
+        "thru": "F",
         "rounds": [
-          "+2",
-          "-1",
           "E",
-          ""
+          "+3",
+          "-3",
+          "+1"
         ]
       },
       {
-        "id": "10996",
+        "id": "4633",
         "pos": "T86",
-        "name": "Will Cannon",
+        "name": "Tyson Alexander",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10996.png",
-        "status": "Scheduled",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4633.png",
+        "status": "F",
         "toPar": "+1",
-        "thru": "2026-12-13T13:15:00Z",
+        "thru": "F",
         "rounds": [
-          "-1",
-          "+2",
+          "+1",
           "E",
-          ""
+          "-1",
+          "+1"
         ]
       },
       {
-        "id": "3980",
+        "id": "5902",
         "pos": "T86",
-        "name": "Patton Kizzire",
+        "name": "Joseph Bramlett",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3980.png",
-        "status": "Scheduled",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5902.png",
+        "status": "F",
         "toPar": "+1",
-        "thru": "2026-12-13T13:26:00Z",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "E",
+          "E",
+          "+1"
+        ]
+      },
+      {
+        "id": "5362052",
+        "pos": "T86",
+        "name": "Jase Summy",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5362052.png",
+        "status": "F",
+        "toPar": "+1",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "-1",
+          "+1",
+          "+1"
+        ]
+      },
+      {
+        "id": "10596",
+        "pos": "T86",
+        "name": "Matthieu Pavon",
+        "country": "France",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10596.png",
+        "status": "F",
+        "toPar": "+1",
+        "thru": "F",
         "rounds": [
           "-3",
-          "+4",
-          "E",
-          ""
+          "+1",
+          "+2",
+          "+1"
         ]
       },
       {
-        "id": "3793",
+        "id": "5007595",
         "pos": "T86",
-        "name": "Kevin Tway",
+        "name": "Kevin Velo",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3793.png",
-        "status": "Scheduled",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5007595.png",
+        "status": "F",
         "toPar": "+1",
-        "thru": "2026-12-13T14:10:00Z",
+        "thru": "F",
         "rounds": [
-          "+1",
           "-1",
-          "+1",
-          ""
+          "E",
+          "E",
+          "+2"
         ]
       },
       {
-        "id": "2283",
+        "id": "5293151",
         "pos": "T86",
-        "name": "Brice Garnett",
+        "name": "Sangha Park",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/2283.png",
-        "status": "Scheduled",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5293151.png",
+        "status": "F",
         "toPar": "+1",
-        "thru": "2026-12-13T14:10:00Z",
-        "rounds": [
-          "-1",
-          "-1",
-          "+3",
-          ""
-        ]
-      },
-      {
-        "id": "5482077",
-        "pos": "T86",
-        "name": "Paul Chang",
-        "country": "China",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+1",
-        "thru": "2026-12-13T14:10:00Z",
-        "rounds": [
-          "+1",
-          "-4",
-          "+4",
-          ""
-        ]
-      },
-      {
-        "id": "4643749",
-        "pos": "T95",
-        "name": "Daniel Wetterich",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "+3",
-          "+2",
-          "-3",
-          ""
-        ]
-      },
-      {
-        "id": "4426186",
-        "pos": "T95",
-        "name": "Patrick Flavin",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "+1",
-          "+3",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "5258822",
-        "pos": "T95",
-        "name": "Owen Stamper",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5258822.png",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "+2",
-          "E",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "10195",
-        "pos": "T95",
-        "name": "Julian Suri",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10195.png",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "-2",
-          "+4",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "4832045",
-        "pos": "T95",
-        "name": "Cameron Tankersley",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4832045.png",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T12:53:00Z",
+        "thru": "F",
         "rounds": [
           "E",
-          "+1",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "4700155",
-        "pos": "T95",
-        "name": "Sanghun Shin",
-        "country": "South Korea",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T13:04:00Z",
-        "rounds": [
-          "-3",
-          "+4",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "4918119",
-        "pos": "T95",
-        "name": "Étienne Papineau",
-        "country": "Canada",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4918119.png",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T12:53:00Z",
-        "rounds": [
-          "+1",
           "-1",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "5454888",
-        "pos": "T95",
-        "name": "Seonghyeon An",
-        "country": "South Korea",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+2",
-        "thru": "2026-12-13T14:21:00Z",
-        "rounds": [
-          "-1",
-          "+1",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "4426180",
-        "pos": "T103",
-        "name": "Michael Feagles",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "+3",
-          "+2",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4904295",
-        "pos": "T103",
-        "name": "Jay Card III",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4904295.png",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "+1",
-          "+4",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "5289828",
-        "pos": "T103",
-        "name": "Frankie Harris",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5289828.png",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T12:53:00Z",
-        "rounds": [
-          "+6",
-          "-3",
           "E",
-          ""
-        ]
-      },
-      {
-        "id": "4708134",
-        "pos": "T103",
-        "name": "Quade Cummins",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4708134.png",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "-1",
-          "+3",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "10863",
-        "pos": "T103",
-        "name": "Cam Davis",
-        "country": "Australia",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10863.png",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T14:21:00Z",
-        "rounds": [
-          "+4",
-          "-4",
-          "+3",
-          ""
-        ]
-      },
-      {
-        "id": "11214",
-        "pos": "T103",
-        "name": "Drew Nesbitt",
-        "country": "Canada",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11214.png",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "+2",
-          "-2",
-          "+3",
-          ""
+          "+2"
         ]
       },
       {
         "id": "5291812",
-        "pos": "T103",
+        "pos": "T86",
         "name": "Charlie Nikitas",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5291812.png",
-        "status": "Scheduled",
-        "toPar": "+3",
-        "thru": "2026-12-13T14:21:00Z",
+        "status": "In Progress",
+        "toPar": "+1",
+        "thru": "Thru 17",
         "rounds": [
           "E",
           "-2",
           "+5",
-          ""
+          "-2"
         ]
       },
       {
-        "id": "5573",
-        "pos": "T110",
-        "name": "Henrik Norlander",
-        "country": "Sweden",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5573.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T12:20:00Z",
+        "id": "5317179",
+        "pos": "T86",
+        "name": "Charlie Crockett",
+        "country": "England",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5317179.png",
+        "status": "In Progress",
+        "toPar": "+1",
+        "thru": "Thru 16",
         "rounds": [
-          "+4",
+          "-5",
           "+3",
-          "-3",
-          ""
+          "+9",
+          "-6"
         ]
       },
       {
         "id": "6066",
-        "pos": "T110",
+        "pos": "T100",
         "name": "Luke Guthrie",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/6066.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T12:31:00Z",
+        "status": "F",
+        "toPar": "+2",
+        "thru": "F",
         "rounds": [
           "+5",
           "-1",
           "E",
-          ""
-        ]
-      },
-      {
-        "id": "6015",
-        "pos": "T110",
-        "name": "Adam Long",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/6015.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "+2",
-          "+2",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "5125010",
-        "pos": "T110",
-        "name": "Joey Vrzich",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5125010.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "-2",
-          "+6",
-          "E",
-          ""
-        ]
-      },
-      {
-        "id": "4699329",
-        "pos": "T110",
-        "name": "Jesper Svensson",
-        "country": "Sweden",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4699329.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "E",
-          "+2",
-          "+2",
-          ""
+          "-2"
         ]
       },
       {
         "id": "5326067",
-        "pos": "T110",
+        "pos": "T100",
         "name": "Jake Peacock",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5326067.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T12:20:00Z",
+        "status": "F",
+        "toPar": "+2",
+        "thru": "F",
         "rounds": [
           "-2",
           "+4",
           "+2",
-          ""
+          "-2"
         ]
       },
       {
-        "id": "9531",
-        "pos": "T110",
-        "name": "Robby Shelton",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9531.png",
-        "status": "Scheduled",
-        "toPar": "+4",
-        "thru": "2026-12-13T14:32:00Z",
+        "id": "4699329",
+        "pos": "T100",
+        "name": "Jesper Svensson",
+        "country": "Sweden",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4699329.png",
+        "status": "F",
+        "toPar": "+2",
+        "thru": "F",
         "rounds": [
           "E",
-          "E",
-          "+4",
-          ""
+          "+2",
+          "+2",
+          "-2"
         ]
       },
       {
-        "id": "5277550",
-        "pos": "T117",
-        "name": "Robbie Higgins",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5277550.png",
-        "status": "Scheduled",
-        "toPar": "+5",
-        "thru": "2026-12-13T12:31:00Z",
+        "id": "5044433",
+        "pos": "T100",
+        "name": "Santiago de la Fuente",
+        "country": "Mexico",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5044433.png",
+        "status": "F",
+        "toPar": "+2",
+        "thru": "F",
         "rounds": [
-          "+3",
-          "+4",
+          "+2",
+          "E",
           "-2",
-          ""
+          "+2"
         ]
       },
       {
-        "id": "5076005",
-        "pos": "T117",
-        "name": "Andrew Beckler",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5076005.png",
-        "status": "Scheduled",
-        "toPar": "+5",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "+2",
-          "+2",
-          "+1",
-          ""
-        ]
-      },
-      {
-        "id": "5221288",
-        "pos": "T117",
-        "name": "Barend Botha",
-        "country": "South Africa",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5221288.png",
-        "status": "Scheduled",
-        "toPar": "+5",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "+2",
-          "+1",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "9569",
-        "pos": "T117",
-        "name": "Tyler Duncan",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9569.png",
-        "status": "Scheduled",
-        "toPar": "+5",
-        "thru": "2026-12-13T12:20:00Z",
-        "rounds": [
-          "+1",
-          "+1",
-          "+3",
-          ""
-        ]
-      },
-      {
-        "id": "5215038",
-        "pos": "T117",
-        "name": "Jackson Buchanan",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5215038.png",
-        "status": "Scheduled",
-        "toPar": "+5",
-        "thru": "2026-12-13T12:31:00Z",
-        "rounds": [
-          "-1",
-          "+3",
-          "+3",
-          ""
-        ]
-      },
-      {
-        "id": "4358083",
-        "pos": "T117",
-        "name": "Patrick Fishburn",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4358083.png",
-        "status": "Scheduled",
-        "toPar": "+5",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "+1",
-          "E",
-          "+4",
-          ""
-        ]
-      },
-      {
-        "id": "10411",
-        "pos": "T123",
-        "name": "Esteban Jaramillo",
-        "country": "Colombia",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10411.png",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T13:15:00Z",
-        "rounds": [
-          "+4",
-          "+4",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4358081",
-        "pos": "T123",
-        "name": "Alejandro Tosti",
+        "id": "7156",
+        "pos": "T100",
+        "name": "Jorge Fernández Valdés",
         "country": "Argentina",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4358081.png",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T13:04:00Z",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/7156.png",
+        "status": "F",
+        "toPar": "+2",
+        "thru": "F",
         "rounds": [
-          "+1",
-          "+6",
           "-1",
-          ""
+          "+1",
+          "-1",
+          "+3"
+        ]
+      },
+      {
+        "id": "5454888",
+        "pos": "T100",
+        "name": "Seonghyeon An",
+        "country": "South Korea",
+        "headshot": "",
+        "status": "In Progress",
+        "toPar": "+2",
+        "thru": "Thru 17",
+        "rounds": [
+          "-1",
+          "+1",
+          "+2",
+          "E"
+        ]
+      },
+      {
+        "id": "5196947",
+        "pos": "T106",
+        "name": "Brandon Berry",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5196947.png",
+        "status": "F",
+        "toPar": "+3",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "+8",
+          "-2",
+          "-5"
         ]
       },
       {
         "id": "5113338",
-        "pos": "T123",
+        "pos": "T106",
         "name": "Davis Chatfield",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5113338.png",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T13:04:00Z",
+        "status": "F",
+        "toPar": "+3",
+        "thru": "F",
         "rounds": [
           "+3",
           "+3",
           "E",
-          ""
+          "-3"
         ]
       },
       {
-        "id": "16",
-        "pos": "T123",
-        "name": "Aaron Baddeley",
-        "country": "Australia",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/16.png",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T13:04:00Z",
+        "id": "5147936",
+        "pos": "T106",
+        "name": "Chad Sewell",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5147936.png",
+        "status": "F",
+        "toPar": "+3",
+        "thru": "F",
         "rounds": [
           "+2",
-          "+3",
+          "-1",
+          "E",
+          "+2"
+        ]
+      },
+      {
+        "id": "5270693",
+        "pos": "T106",
+        "name": "Patrick Sheehan",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+3",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "+2",
+          "-2",
+          "+5"
+        ]
+      },
+      {
+        "id": "5482071",
+        "pos": "T106",
+        "name": "William Love",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+3",
+        "thru": "F",
+        "rounds": [
+          "-1",
           "+1",
-          ""
+          "-2",
+          "+5"
+        ]
+      },
+      {
+        "id": "9531",
+        "pos": "T106",
+        "name": "Robby Shelton",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/9531.png",
+        "status": "In Progress",
+        "toPar": "+3",
+        "thru": "Thru 16",
+        "rounds": [
+          "E",
+          "E",
+          "+4",
+          "-1"
         ]
       },
       {
         "id": "5070143",
-        "pos": "T123",
+        "pos": "T112",
         "name": "Christiaan Maas",
         "country": "South Africa",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5070143.png",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T12:53:00Z",
+        "status": "F",
+        "toPar": "+4",
+        "thru": "F",
         "rounds": [
           "-1",
           "+6",
           "+1",
-          ""
+          "-2"
+        ]
+      },
+      {
+        "id": "3793",
+        "pos": "T112",
+        "name": "Kevin Tway",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3793.png",
+        "status": "In Progress",
+        "toPar": "+4",
+        "thru": "Thru 17",
+        "rounds": [
+          "+1",
+          "-1",
+          "+1",
+          "+3"
+        ]
+      },
+      {
+        "id": "4358081",
+        "pos": "T114",
+        "name": "Alejandro Tosti",
+        "country": "Argentina",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4358081.png",
+        "status": "F",
+        "toPar": "+5",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "+6",
+          "-1",
+          "-1"
+        ]
+      },
+      {
+        "id": "5221288",
+        "pos": "T114",
+        "name": "Barend Botha",
+        "country": "South Africa",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5221288.png",
+        "status": "F",
+        "toPar": "+5",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "+1",
+          "+2",
+          "E"
+        ]
+      },
+      {
+        "id": "5125010",
+        "pos": "T114",
+        "name": "Joey Vrzich",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5125010.png",
+        "status": "F",
+        "toPar": "+5",
+        "thru": "F",
+        "rounds": [
+          "-2",
+          "+6",
+          "E",
+          "+1"
+        ]
+      },
+      {
+        "id": "2283",
+        "pos": "T114",
+        "name": "Brice Garnett",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/2283.png",
+        "status": "In Progress",
+        "toPar": "+5",
+        "thru": "Thru 17",
+        "rounds": [
+          "-1",
+          "-1",
+          "+3",
+          "+4"
+        ]
+      },
+      {
+        "id": "5482077",
+        "pos": "T114",
+        "name": "Paul Chang",
+        "country": "China",
+        "headshot": "",
+        "status": "In Progress",
+        "toPar": "+5",
+        "thru": "Thru 17",
+        "rounds": [
+          "+1",
+          "-4",
+          "+4",
+          "+4"
+        ]
+      },
+      {
+        "id": "5132256",
+        "pos": "T114",
+        "name": "Ben Carr",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5132256.png",
+        "status": "In Progress",
+        "toPar": "+5",
+        "thru": "Thru 16",
+        "rounds": [
+          "E",
+          "-1",
+          "+8",
+          "-2"
+        ]
+      },
+      {
+        "id": "10411",
+        "pos": "T120",
+        "name": "Esteban Jaramillo",
+        "country": "Colombia",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10411.png",
+        "status": "F",
+        "toPar": "+6",
+        "thru": "F",
+        "rounds": [
+          "+4",
+          "+4",
+          "-2",
+          "E"
         ]
       },
       {
         "id": "5223194",
-        "pos": "T123",
+        "pos": "T120",
         "name": "Jack Lundin",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5223194.png",
-        "status": "Scheduled",
+        "status": "F",
         "toPar": "+6",
-        "thru": "2026-12-13T12:53:00Z",
+        "thru": "F",
         "rounds": [
           "-2",
           "+7",
           "+1",
-          ""
+          "E"
         ]
       },
       {
         "id": "5154191",
-        "pos": "T123",
+        "pos": "T120",
         "name": "Derek Hitchner",
         "country": "USA",
         "headshot": "",
-        "status": "Scheduled",
+        "status": "F",
         "toPar": "+6",
-        "thru": "2026-12-13T12:53:00Z",
+        "thru": "F",
         "rounds": [
           "+3",
           "+1",
           "+2",
-          ""
-        ]
-      },
-      {
-        "id": "5482072",
-        "pos": "T123",
-        "name": "Mesa Falleur",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T12:42:00Z",
-        "rounds": [
-          "+1",
-          "+3",
-          "+2",
-          ""
+          "E"
         ]
       },
       {
         "id": "5482076",
-        "pos": "T123",
+        "pos": "T120",
         "name": "Ethan Tseng",
         "country": "USA",
         "headshot": "",
-        "status": "Scheduled",
+        "status": "F",
         "toPar": "+6",
-        "thru": "2026-12-13T12:42:00Z",
+        "thru": "F",
         "rounds": [
           "+2",
           "+1",
           "+3",
-          ""
+          "E"
+        ]
+      },
+      {
+        "id": "5215038",
+        "pos": "T120",
+        "name": "Jackson Buchanan",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5215038.png",
+        "status": "F",
+        "toPar": "+6",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "+3",
+          "+3",
+          "+1"
+        ]
+      },
+      {
+        "id": "11214",
+        "pos": "T120",
+        "name": "Drew Nesbitt",
+        "country": "Canada",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/11214.png",
+        "status": "F",
+        "toPar": "+6",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "-2",
+          "+3",
+          "+3"
+        ]
+      },
+      {
+        "id": "10138",
+        "pos": "T120",
+        "name": "Corey Pereira",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10138.png",
+        "status": "F",
+        "toPar": "+6",
+        "thru": "F",
+        "rounds": [
+          "+3",
+          "-1",
+          "-2",
+          "+6"
+        ]
+      },
+      {
+        "id": "4870467",
+        "pos": "T127",
+        "name": "Chris Korte",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4870467.png",
+        "status": "F",
+        "toPar": "+7",
+        "thru": "F",
+        "rounds": [
+          "-4",
+          "+10",
+          "+2",
+          "-1"
+        ]
+      },
+      {
+        "id": "5350271",
+        "pos": "T127",
+        "name": "Seungtaek Oh",
+        "country": "South Korea",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+7",
+        "thru": "F",
+        "rounds": [
+          "+4",
+          "E",
+          "+3",
+          "E"
         ]
       },
       {
         "id": "4701571",
-        "pos": "T123",
+        "pos": "T127",
         "name": "Abel Gallegos",
         "country": "Argentina",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4701571.png",
-        "status": "Scheduled",
-        "toPar": "+6",
-        "thru": "2026-12-13T13:15:00Z",
+        "status": "F",
+        "toPar": "+7",
+        "thru": "F",
         "rounds": [
           "+1",
           "E",
           "+5",
-          ""
+          "+1"
+        ]
+      },
+      {
+        "id": "5277550",
+        "pos": "T127",
+        "name": "Robbie Higgins",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5277550.png",
+        "status": "F",
+        "toPar": "+7",
+        "thru": "F",
+        "rounds": [
+          "+3",
+          "+4",
+          "-2",
+          "+2"
+        ]
+      },
+      {
+        "id": "5482074",
+        "pos": "T127",
+        "name": "Alejandro Alonso",
+        "country": "Mexico",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+7",
+        "thru": "F",
+        "rounds": [
+          "E",
+          "+3",
+          "-2",
+          "+6"
+        ]
+      },
+      {
+        "id": "3980",
+        "pos": "T127",
+        "name": "Patton Kizzire",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/3980.png",
+        "status": "F",
+        "toPar": "+7",
+        "thru": "F",
+        "rounds": [
+          "-3",
+          "+4",
+          "E",
+          "+6"
+        ]
+      },
+      {
+        "id": "5078202",
+        "pos": "T133",
+        "name": "Nathan Petronzio",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5078202.png",
+        "status": "F",
+        "toPar": "+8",
+        "thru": "F",
+        "rounds": [
+          "+7",
+          "-1",
+          "+4",
+          "-2"
         ]
       },
       {
@@ -2132,318 +2148,302 @@
         "name": "Parker Coody",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4697379.png",
-        "status": "Scheduled",
-        "toPar": "+7",
-        "thru": "2026-12-13T13:26:00Z",
+        "status": "F",
+        "toPar": "+8",
+        "thru": "F",
         "rounds": [
           "+2",
           "+4",
           "+1",
-          ""
+          "+1"
         ]
       },
       {
-        "id": "5350271",
+        "id": "16",
         "pos": "T133",
-        "name": "Seungtaek Oh",
-        "country": "South Korea",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+7",
-        "thru": "2026-12-13T13:15:00Z",
+        "name": "Aaron Baddeley",
+        "country": "Australia",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/16.png",
+        "status": "F",
+        "toPar": "+8",
+        "thru": "F",
         "rounds": [
-          "+4",
-          "E",
+          "+2",
           "+3",
-          ""
-        ]
-      },
-      {
-        "id": "5132256",
-        "pos": "T133",
-        "name": "Ben Carr",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5132256.png",
-        "status": "Scheduled",
-        "toPar": "+7",
-        "thru": "2026-12-13T14:32:00Z",
-        "rounds": [
-          "E",
-          "-1",
-          "+8",
-          ""
-        ]
-      },
-      {
-        "id": "5317179",
-        "pos": "T133",
-        "name": "Charlie Crockett",
-        "country": "England",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5317179.png",
-        "status": "Scheduled",
-        "toPar": "+7",
-        "thru": "2026-12-13T14:32:00Z",
-        "rounds": [
-          "-5",
-          "+3",
-          "+9",
-          ""
-        ]
-      },
-      {
-        "id": "5196947",
-        "pos": "T137",
-        "name": "Brandon Berry",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5196947.png",
-        "status": "Scheduled",
-        "toPar": "+8",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "+2",
-          "+8",
-          "-2",
-          ""
-        ]
-      },
-      {
-        "id": "4683800",
-        "pos": "T137",
-        "name": "James Nicholas",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4683800.png",
-        "status": "Scheduled",
-        "toPar": "+8",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "+6",
           "+1",
-          "+1",
-          ""
+          "+2"
         ]
       },
       {
-        "id": "4870467",
-        "pos": "T137",
-        "name": "Chris Korte",
+        "id": "5482072",
+        "pos": "T133",
+        "name": "Mesa Falleur",
         "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4870467.png",
-        "status": "Scheduled",
-        "toPar": "+8",
-        "thru": "2026-12-13T13:26:00Z",
-        "rounds": [
-          "-4",
-          "+10",
-          "+2",
-          ""
-        ]
-      },
-      {
-        "id": "5196948",
-        "pos": "T137",
-        "name": "Felipe Alvarez",
-        "country": "Colombia",
         "headshot": "",
-        "status": "Scheduled",
+        "status": "F",
         "toPar": "+8",
-        "thru": "2026-12-13T13:26:00Z",
+        "thru": "F",
         "rounds": [
-          "-1",
-          "+5",
-          "+4",
-          ""
+          "+1",
+          "+3",
+          "+2",
+          "+2"
+        ]
+      },
+      {
+        "id": "6015",
+        "pos": "T133",
+        "name": "Adam Long",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/6015.png",
+        "status": "F",
+        "toPar": "+8",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "+2",
+          "E",
+          "+4"
         ]
       },
       {
         "id": "5174454",
-        "pos": "T141",
+        "pos": "138",
         "name": "Ford Clegg",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5174454.png",
-        "status": "Scheduled",
-        "toPar": "+10",
-        "thru": "2026-12-13T13:48:00Z",
+        "status": "F",
+        "toPar": "+9",
+        "thru": "F",
         "rounds": [
           "-1",
           "+9",
           "+2",
-          ""
-        ]
-      },
-      {
-        "id": "5078202",
-        "pos": "T141",
-        "name": "Nathan Petronzio",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5078202.png",
-        "status": "Scheduled",
-        "toPar": "+10",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "+7",
-          "-1",
-          "+4",
-          ""
-        ]
-      },
-      {
-        "id": "5344444",
-        "pos": "T141",
-        "name": "Alex Price",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+10",
-        "thru": "2026-12-13T13:48:00Z",
-        "rounds": [
-          "+1",
-          "+5",
-          "+4",
-          ""
-        ]
-      },
-      {
-        "id": "5215041",
-        "pos": "T141",
-        "name": "Wells Williams",
-        "country": "USA",
-        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5215041.png",
-        "status": "Scheduled",
-        "toPar": "+10",
-        "thru": "2026-12-13T13:37:00Z",
-        "rounds": [
-          "+1",
-          "+1",
-          "+8",
-          ""
-        ]
-      },
-      {
-        "id": "5027435",
-        "pos": "T145",
-        "name": "Blaine Hale Jr.",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+12",
-        "thru": "2026-12-13T14:10:00Z",
-        "rounds": [
-          "+6",
-          "+5",
-          "+1",
-          ""
+          "-1"
         ]
       },
       {
         "id": "5109769",
-        "pos": "T145",
+        "pos": "T139",
         "name": "Yuta Sugiura",
         "country": "Japan",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5109769.png",
-        "status": "Scheduled",
-        "toPar": "+12",
-        "thru": "2026-12-13T13:59:00Z",
+        "status": "F",
+        "toPar": "+10",
+        "thru": "F",
         "rounds": [
           "+3",
           "+8",
           "+1",
-          ""
-        ]
-      },
-      {
-        "id": "5960",
-        "pos": "T145",
-        "name": "Bryan Bigley",
-        "country": "USA",
-        "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+12",
-        "thru": "2026-12-13T13:59:00Z",
-        "rounds": [
-          "+2",
-          "+5",
-          "+5",
-          ""
+          "-2"
         ]
       },
       {
         "id": "5216650",
-        "pos": "T145",
+        "pos": "T139",
         "name": "Jake Holbrook",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5216650.png",
-        "status": "Scheduled",
-        "toPar": "+12",
-        "thru": "2026-12-13T13:59:00Z",
+        "status": "F",
+        "toPar": "+10",
+        "thru": "F",
         "rounds": [
           "+3",
           "+3",
           "+6",
-          ""
+          "-2"
+        ]
+      },
+      {
+        "id": "4683800",
+        "pos": "T139",
+        "name": "James Nicholas",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4683800.png",
+        "status": "F",
+        "toPar": "+10",
+        "thru": "F",
+        "rounds": [
+          "+6",
+          "+1",
+          "+1",
+          "+2"
+        ]
+      },
+      {
+        "id": "5196948",
+        "pos": "T139",
+        "name": "Felipe Alvarez",
+        "country": "Colombia",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+10",
+        "thru": "F",
+        "rounds": [
+          "-1",
+          "+5",
+          "+4",
+          "+2"
         ]
       },
       {
         "id": "6734",
-        "pos": "149",
+        "pos": "143",
         "name": "Sanghee Lee",
         "country": "South Korea",
         "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+13",
-        "thru": "2026-12-13T14:10:00Z",
+        "status": "F",
+        "toPar": "+11",
+        "thru": "F",
         "rounds": [
           "+8",
           "+4",
           "+1",
-          ""
+          "-2"
+        ]
+      },
+      {
+        "id": "5344444",
+        "pos": "144",
+        "name": "Alex Price",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+12",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "+5",
+          "+4",
+          "+2"
+        ]
+      },
+      {
+        "id": "5027435",
+        "pos": "145",
+        "name": "Blaine Hale Jr.",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+13",
+        "thru": "F",
+        "rounds": [
+          "+6",
+          "+5",
+          "+1",
+          "+1"
         ]
       },
       {
         "id": "7158",
-        "pos": "150",
+        "pos": "146",
         "name": "Zack Fischer",
         "country": "USA",
         "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/7158.png",
-        "status": "Scheduled",
+        "status": "F",
         "toPar": "+14",
-        "thru": "2026-12-13T14:10:00Z",
+        "thru": "F",
         "rounds": [
           "+6",
           "+4",
           "+4",
-          ""
+          "E"
+        ]
+      },
+      {
+        "id": "5215041",
+        "pos": "147",
+        "name": "Wells Williams",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/5215041.png",
+        "status": "F",
+        "toPar": "+16",
+        "thru": "F",
+        "rounds": [
+          "+1",
+          "+1",
+          "+8",
+          "+6"
+        ]
+      },
+      {
+        "id": "5960",
+        "pos": "148",
+        "name": "Bryan Bigley",
+        "country": "USA",
+        "headshot": "",
+        "status": "F",
+        "toPar": "+17",
+        "thru": "F",
+        "rounds": [
+          "+2",
+          "+5",
+          "+5",
+          "+5"
         ]
       },
       {
         "id": "5482070",
-        "pos": "151",
+        "pos": "149",
         "name": "Ethan Evans",
         "country": "USA",
         "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+15",
-        "thru": "2026-12-13T14:21:00Z",
+        "status": "F",
+        "toPar": "+18",
+        "thru": "F",
         "rounds": [
           "+8",
           "+6",
           "+1",
-          ""
+          "+3"
         ]
       },
       {
         "id": "5191436",
-        "pos": "152",
+        "pos": "150",
         "name": "Mark Goetz",
         "country": "USA",
         "headshot": "",
-        "status": "Scheduled",
-        "toPar": "+17",
-        "thru": "2026-12-13T14:21:00Z",
+        "status": "F",
+        "toPar": "+22",
+        "thru": "F",
         "rounds": [
           "+8",
           "+6",
           "+3",
-          ""
+          "+5"
+        ]
+      },
+      {
+        "id": "10863",
+        "pos": "-",
+        "name": "Cam Davis",
+        "country": "Australia",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/10863.png",
+        "status": "WD",
+        "toPar": "+3",
+        "thru": "WD",
+        "rounds": [
+          "+4",
+          "-4",
+          "+3",
+          "-"
+        ]
+      },
+      {
+        "id": "4708134",
+        "pos": "-",
+        "name": "Quade Cummins",
+        "country": "USA",
+        "headshot": "https://a.espncdn.com/i/headshots/golf/players/full/4708134.png",
+        "status": "WD",
+        "toPar": "+6",
+        "thru": "WD",
+        "rounds": [
+          "-1",
+          "+3",
+          "+1",
+          "+3"
         ]
       },
       {
@@ -2459,7 +2459,7 @@
           "+2",
           "+2",
           "-3",
-          ""
+          "-"
         ]
       },
       {
@@ -2475,7 +2475,7 @@
           "+1",
           "+2",
           "+1",
-          ""
+          "-"
         ]
       },
       {
@@ -2491,7 +2491,7 @@
           "E",
           "+4",
           "+2",
-          ""
+          "-"
         ]
       },
       {
@@ -2507,7 +2507,7 @@
           "E",
           "+3",
           "+5",
-          ""
+          "-"
         ]
       },
       {
