@@ -8,7 +8,6 @@ const SPORTS = [
   { id: "nba", label: "NBA", kind: "league", espn: "basketball/nba", scores: "data/nba.json", extra: "data/nba_standings.json", extraType: "standings" },
   { id: "mlb", label: "MLB", kind: "league", espn: "baseball/mlb", scores: "data/mlb.json", extra: "data/mlb_standings.json", extraType: "standings" },
   { id: "cfb", label: "CFB", kind: "league", espn: "football/college-football", scores: "data/cfb.json", extra: "data/cfb_rankings.json", extraType: "rankings" },
-  { id: "nhl", label: "NHL", kind: "league", espn: "hockey/nhl", scores: "data/nhl.json", extra: "data/nhl_standings.json", extraType: "standings" },
   // Men's and women's college basketball share one tab with a switch at the top.
   { id: "cbb", label: "CBB", kind: "league", espn: "basketball/mens-college-basketball", scores: "data/cbb.json", extra: "data/cbb_rankings.json", extraType: "rankings", group: "cbb", side: "Men's" },
   { id: "wcbb", label: "CBB", kind: "league", espn: "basketball/womens-college-basketball", scores: "data/wcbb.json", extra: "data/wcbb_rankings.json", extraType: "rankings", group: "cbb", side: "Women's", hidden: true },
@@ -28,8 +27,7 @@ const LEAGUE_TILES = [
   { id: "cbb", name: "College Basketball", desc: "Men's & women's", logo: "assets/logos/ncaa.png", color: "rgba(76, 194, 255, .18)" },
   { id: "golf", name: "Golf", desc: "PGA leaderboard", logo: "assets/logos/pga.png", color: "rgba(42, 166, 74, .22)" },
   { id: "epl", name: "Football Club", desc: "Premier League & UCL", logo: "assets/logos/premier-league.png", color: "rgba(0, 255, 133, .16)" },
-  { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" },
-  { id: "nhl", name: "NHL", desc: "Pro hockey", logo: "assets/logos/nhl.png", color: "rgba(160, 174, 192, .16)" }
+  { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" }
 ];
 
 // How each league asks ESPN for live scores straight from the phone.
@@ -40,7 +38,6 @@ const LIVE = {
   cfb:  { query: "?groups=80&limit=200" },
   nba:  { days: [-1, 0] },
   mlb:  { days: [-1, 0] },
-  nhl:  { days: [-1, 0] },
   cbb:  { days: [-1, 0], extra: "&groups=50&limit=400" },
   wcbb: { days: [-1, 0], extra: "&groups=50&limit=400" },
   epl:  { days: [-1, 0] },
@@ -959,7 +956,7 @@ function renderGames(games, sport) {
 }
 
 function standingLogoFallback(sportId, teamId, abbr) {
-  const league = { nfl: "nfl", nba: "nba", mlb: "mlb", nhl: "nhl" }[sportId];
+  const league = { nfl: "nfl", nba: "nba", mlb: "mlb" }[sportId];
   const key = teamId || String(abbr || "").toLowerCase();
   return league && key ? "https://a.espncdn.com/i/teamlogos/" + league + "/500/" + encodeURIComponent(key) + ".png" : "";
 }
@@ -1520,7 +1517,6 @@ function playPeriodLabel(play, sportId) {
   if (display) return display;
   if (!Number.isFinite(number)) return "";
   if (["nfl", "nba", "cbb", "wcbb"].includes(sportId)) return number > 4 ? "OT" : "Q" + number;
-  if (sportId === "nhl") return number > 3 ? "OT" : "P" + number;
   if (sportId === "mlb") return "Inn " + number;
   return number === 1 ? "1st" : number === 2 ? "2nd" : String(number);
 }
@@ -1674,7 +1670,6 @@ function leaderGroups(data, sportId) {
     cbb: [{ test: /point|scor/i, label: "PTS" }, { test: /rebound/i, label: "REB" }, { test: /assist/i, label: "AST" }],
     wcbb: [{ test: /point|scor/i, label: "PTS" }, { test: /rebound/i, label: "REB" }, { test: /assist/i, label: "AST" }],
     mlb: [{ test: /hit/i, label: "H" }, { test: /home.?run/i, label: "HR" }, { test: /run.?batted|rbi/i, label: "RBI" }, { test: /earned.?run|era/i, label: "ERA" }],
-    nhl: [{ test: /^points?$|point/i, label: "PTS" }, { test: /goal/i, label: "G" }, { test: /assist/i, label: "A" }],
     epl: [{ test: /goal|scor/i, label: "G" }, { test: /assist/i, label: "A" }],
     ucl: [{ test: /goal|scor/i, label: "G" }, { test: /assist/i, label: "A" }],
     laliga: [{ test: /goal|scor/i, label: "G" }, { test: /assist/i, label: "A" }]
@@ -1762,7 +1757,6 @@ function matchupStatPreferences(sportId) {
     cbb: [[/points.?per.?game|avgpoints/i, "PPG", false], [/field.?goal.?pct|fieldgoalpercentage/i, "FG%", false], [/rebound/i, "Rebounds", false], [/turnover/i, "Turnovers", true]],
     wcbb: [[/points.?per.?game|avgpoints/i, "PPG", false], [/field.?goal.?pct|fieldgoalpercentage/i, "FG%", false], [/rebound/i, "Rebounds", false], [/turnover/i, "Turnovers", true]],
     mlb: [[/runs.?per.?game|runs/i, "Runs", false], [/batting.?average|avg/i, "AVG", false], [/on.?base/i, "OBP", false], [/earned.?run|era/i, "ERA", true]],
-    nhl: [[/goals.?per.?game|goals/i, "Goals", false], [/shots.?per.?game|shots/i, "Shots", false], [/power.?play/i, "Power play", false], [/goals.?against/i, "Goals allowed", true]],
     epl: [[/goals/i, "Goals", false], [/shots.?on.?target|shots/i, "Shots", false], [/possession/i, "Possession", false], [/goals.?against/i, "Goals allowed", true]],
     ucl: [[/goals/i, "Goals", false], [/shots.?on.?target|shots/i, "Shots", false], [/possession/i, "Possession", false], [/goals.?against/i, "Goals allowed", true]],
     laliga: [[/goals/i, "Goals", false], [/shots.?on.?target|shots/i, "Shots", false], [/possession/i, "Possession", false], [/goals.?against/i, "Goals allowed", true]]
