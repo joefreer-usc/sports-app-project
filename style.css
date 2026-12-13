@@ -1409,3 +1409,58 @@ body[data-edition-theme="sunday"] {
   .live-bottom { grid-template-columns: 1fr; }
   .live-moment .eyebrow, .live-stage-heading .eyebrow { display: inline; }
 }
+.pga-edition {
+  --pga-pine:#18372a;
+  --pga-cream:#f9f4e8;
+  --pga-brass:#c4a268;
+  --pga-ink:#211e1a;
+  --pga-rule:#d6cabc;
+  color:var(--pga-ink);
+}
+.pga-mast { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 20px; padding:7px 0 10px; border-bottom:1px solid var(--pga-rule); margin-bottom:14px; }
+.pga-mast h2 { font:700 clamp(1.65rem,5vw,2.8rem)/1 Georgia,serif; color:var(--pga-pine); margin:0; }
+.pga-controls,.pga-official { display:flex; flex-wrap:wrap; align-items:center; gap:7px; }
+.pga-edition button,.pga-edition select { font:inherit; }
+.pga-edition :is(button,a,select):focus-visible { outline:3px solid #9d661d; outline-offset:2px; }
+.pga-edition button { cursor:pointer; }
+.pga-controls button,.pga-holes button { min-height:44px; border:1px solid var(--pga-rule); border-radius:3px; padding:7px 10px; color:var(--pga-ink); background:var(--pga-cream); }
+.pga-controls button[aria-pressed="true"],.pga-holes button[aria-pressed="true"] { color:#fff8e9; background:var(--pga-pine); border-color:var(--pga-pine); }
+.pga-cover { position:relative; min-height:clamp(310px,39vw,510px); padding:clamp(19px,4vw,55px); color:#fff8e9; display:flex; align-items:end; border-radius:6px; overflow:hidden; background:#142a21 linear-gradient(90deg,#102019f5 2%,#182a1dd6 43%,#182a1d38 100%); background-image:linear-gradient(90deg,#102019f5 2%,#182a1dbc 48%,#182a1d1c 100%),url("assets/pga/sunday-cover.webp"); background-size:cover; background-position:center,center 58%; }
+.pga-cover h3 { font:700 clamp(2.25rem,6.8vw,5.6rem)/.93 Georgia,serif; max-width:17ch; letter-spacing:-.04em; margin:10px 0 14px; color:inherit; overflow-wrap:anywhere; }
+.pga-cover > small { position:absolute; right:10px; bottom:6px; padding:4px 6px; background:#182820ea; color:#fff3df; font-size:.64rem; }
+.pga-kicker { text-transform:uppercase; font-size:.73rem; font-weight:850; letter-spacing:.15em; color:var(--wine); margin:0 0 7px; }
+.pga-cover .pga-kicker { color:#f4d29b; }
+.pga-cover-course,.pga-course-heading { display:flex; align-items:center; gap:12px; max-width:100%; }
+.pga-course-logo { width:68px; height:59px; background:#fff; object-fit:contain; padding:5px; border-radius:4px; flex:0 0 auto; }
+.pga-course-logo[hidden] { display:none; }
+.pga-front { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:13px; }
+.pga-card { background:var(--pga-cream); border:1px solid var(--pga-rule); padding:clamp(13px,2.4vw,23px); border-radius:5px; min-width:0; }
+.pga-card h3 { font:700 clamp(1.4rem,3vw,2.15rem)/1.03 Georgia,serif; color:var(--pga-pine); margin:5px 0 10px; overflow-wrap:anywhere; }
+.pga-card h4 { font:700 clamp(1.15rem,2vw,1.45rem) Georgia,serif; margin:5px 0; }
+.pga-edition .pga-button { display:inline-block; background:var(--wine); color:#fff7eb; border:1px solid #a56e79; border-radius:3px; min-height:44px; padding:6px 12px; font-weight:750; }
+.pga-link { display:inline-flex; align-items:center; gap:5px; min-height:44px; color:var(--wine); font-weight:750; }
+.pga-front .pga-next { display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:44px; padding:7px 0; text-align:left; background:none; color:inherit; border:0; border-top:1px solid var(--pga-rule); }
+.pga-next small { min-width:6ch; text-align:right; }
+.pga-leaderboard { margin-top:13px; scroll-margin-top:10px; }
+.pga-feed-label { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+.pga-field { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr)); gap:6px; }
+.pga-field button { min-height:44px; padding:7px; text-align:left; color:var(--pga-pine); border:1px solid var(--pga-rule); border-radius:3px; }
+.pga-field small { display:block; font-weight:400; }
+.pga-schedule h4 { padding:7px 10px; background:var(--pga-pine); color:#fff6e5; margin-top:18px; }
+.pga-edition .pga-schedule-row { display:grid; width:100%; grid-template-columns:minmax(70px,0.3fr) minmax(0,1fr) 1em; gap:10px; align-items:center; min-height:54px; padding:7px 4px; border:0; border-bottom:1px solid var(--pga-rule); text-align:left; color:inherit; background:none; }
+.pga-schedule-row:hover,.pga-next:hover { background:#ebe1d1; }
+.pga-date { font-weight:750; font-variant-numeric:tabular-nums; }
+.pga-schedule-row small { display:block; color:#5d5142; font-size:.82rem; }
+.pga-course-pick { display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; padding:7px 0 13px; }
+.pga-course-pick select { color:var(--pga-ink); background:var(--pga-cream); border:1px solid var(--pga-rule); padding:7px; min-height:44px; max-width:100%; }
+.pga-yardage .pga-course-heading { padding:12px 0; border-block:1px solid var(--pga-rule); margin:12px 0; }
+.pga-book-grid { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:14px; align-items:start; }
+.pga-holes { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap:4px; margin-bottom:9px; }
+.pga-holes button { padding:2px; }
+.pga-hole-detail { padding:14px; background:#e8e8d7; border-left:3px solid var(--pga-pine); }
+@media (max-width:720px) {
+  .pga-front,.pga-book-grid { grid-template-columns:1fr; }
+  .pga-cover { background-position:center,65% center; }
+  .pga-cover > small { font-size:.6rem; }
+}
+

@@ -1445,18 +1445,16 @@ function openGolfPlayer(playerId) {
   show();
 }
 
-function renderGolf(payload) {
+function renderGolfLeaderboard(payload) {
   const d = payload.data || {};
   const ev = d.event;
   const players = d.players || [];
-  const schedule = d.schedule || [];
   let html = "";
 
   if (ev) {
     const live = ev.state === "in";
-    html += '<section class="card next-race"><div class="name">' + esc(ev.name) + "</div>" +
-      '<div class="when">' + esc(fmtRange(ev.start, ev.end)) + "</div>" +
-      '<div class="where"><span class="' + (live ? "livetag" : "") + '">' + esc(ev.detail || "") + "</span></div></section>";
+    html += '<p class="pga-feed-label"><strong>' + esc(ev.name) + '</strong>' +
+      (ev.detail ? ' <span class="' + (live ? "livetag" : "") + '">' + esc(ev.detail) + '</span>' : "") + '</p>';
 
     if (players.length) {
       if (ev.round >= 2 && ev.cutLine) {
@@ -1486,17 +1484,178 @@ function renderGolf(payload) {
     html += '<section class="card"><div class="muted">No tournament on the schedule right now.</div></section>';
   }
 
-  if (schedule.length) {
-    const now = Date.now();
-    const rows = schedule.map((t) => {
-      const past = Date.parse(t.end) < now;
-      return '<tr class="' + (past ? "past" : "") + '"><td>' + esc(t.name) + '</td><td class="num">' +
-        esc(fmtRange(t.start, t.end)) + "</td></tr>";
-    });
-    html += '<section class="card"><details><summary>Season schedule</summary>' +
-      table([{ label: "Tournament" }, { label: "Dates", num: true }], rows) + "</details></section>";
-  }
   return html;
+}
+
+let pgaPayload = {};
+const pgaView = {tab:"overview", event:"", filter:"All", course:0, hole:0, center:"board"};
+
+function pgaDateRange(start, end) {
+  const option = {month:"short", day:"numeric", timeZone:"UTC"};
+  const a = new Date(start + "T00:00:00Z");
+  const b = new Date(end + "T00:00:00Z");
+  return a.toLocaleDateString([],option) + "–" + (start.slice(0,7) === end.slice(0,7) ? b.getUTCDate() : b.toLocaleDateString([],option));
+}
+
+function pgaLocalDay(now = new Date()) {
+  return new Date(+now - now.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+
+function pgaEventButton(event, text, kind = "pga-button") {
+  return '<button class="' + kind + '" type="button" data-pga-event="' + esc(event.key) + '">' + text + '</button>';
+}
+
+function pgaCenter(payload) {
+  const data = payload.data || {};
+  const feed = data.event;
+  const players = data.players || [];
+  const tabs = {board:"Leaderboard", tee:"Tee times", field:"Field"};
+  const choose = Object.entries(tabs).map(([key,label]) => '<button type="button" data-pga-center="' + key +
+    '" aria-pressed="' + (pgaView.center === key) + '">' + label + '</button>').join("");
+  let html;
+  if (pgaView.center === "board") html = renderGolfLeaderboard(payload);
+  else {
+    const times = players.filter((player) => /^\d{4}-\d{2}-\d{2}T/.test(player.thru || "") && Number.isFinite(Date.parse(player.thru)))
+      .sort((a,b) => Date.parse(a.thru) - Date.parse(b.thru));
+    const list = pgaView.center === "tee" ? times : players;
+    html = (feed ? '<p class="pga-feed-label"><strong>' + esc(feed.name) + '</strong></p>' : '') +
+      (list.length ? '<div class="pga-field">' + list.map((player) =>
+        '<button type="button" class="golfer-link" data-golfer="' + esc(player.id) + '">' + esc(player.name) +
+        (pgaView.center === "tee" ? '<small>' + esc(new Date(player.thru).toLocaleString([],{
+          weekday:"short", hour:"numeric", minute:"2-digit", timeZoneName:"short"
+        })) + '</small>' : '') + '</button>').join("") + '</div>' :
+        '<p>' + (pgaView.center === "tee" ? 'No scheduled tee times in the current feed.' : 'The current field hasn’t been posted yet.') + '</p>');
+  }
+  return '<section class="pga-card pga-leaderboard" id="pga-leaderboard" tabindex="-1"><h3>Tournament Center</h3>' +
+    '<div class="pga-controls" role="group" aria-label="Tournament Center view">' + choose + '</div>' + html + '</section>';
+}
+
+function pgaLogo(name) {
+  const course = PGA_COURSE_DETAILS[name];
+  return course?.logo ? '<img class="pga-course-logo" data-pga-logo src="' + esc(course.logo) + '" alt="' +
+    esc(course.logoName + " logo") + '" loading="lazy">' : "";
+}
+
+function pgaOfficialLink(url, label) {
+  return url ? '<a class="pga-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' +
+    esc(label) + ' <span aria-hidden="true">↗</span></a>' : "";
+}
+
+function pgaWeekLabel(event) {
+  return pgaDateRange(event.start,event.end) + " · Tournament week";
+}
+
+function pgaComingUp(today) {
+  return PGA_2027_EVENTS.filter((event) => event.end >= today && event.courses.length);
+}
+
+function pgaActiveEvent(payload, today) {
+  const feed = payload.data?.event;
+  if (!feed || !["in","post"].includes(feed.state) || !feed.end || feed.end.slice(0,10) < today) return null;
+  const normalize = (name) => String(name || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const alias = {"theplayerschampionship":"playerschampionship","theamericanexpress":"americanexpress","thesentry":"sentry"};
+  const key = (name) => { const id = normalize(name); return alias[id] || id; };
+  return PGA_2027_EVENTS.find((event) => feed.start?.slice(0,10) >= event.start && feed.start?.slice(0,10) <= event.end &&
+    key(feed.name) === key(event.name)) || null;
+}
+
+function pgaSchedule() {
+  const selected = PGA_2027_EVENTS.filter((event) => pgaView.filter === "All" || pgaView.filter === event.category);
+  const months = new Map();
+  for (const event of selected) {
+    const month = new Date(event.start + "T12:00:00Z").toLocaleDateString([], {month:"long",timeZone:"UTC"});
+    if (!months.has(month)) months.set(month,[]);
+    months.get(month).push(event);
+  }
+  return '<section class="pga-card pga-schedule"><h3>2027 Tour Calendar</h3><p>January through the TOUR Championship. Dates are tournament weeks unless a competition range is shown. FedExCup Fall is not included.</p>' +
+    '<div class="pga-controls" role="group" aria-label="Tournament category">' + ["All","Signature","Major","Playoffs"].map((category) =>
+      '<button type="button" data-pga-filter="' + category + '" aria-pressed="' + (pgaView.filter === category) + '">' + category +
+      (category === "Major" ? "s" : "") + '</button>').join("") + '</div>' +
+    [...months].map(([month, events]) => '<section><h4>' + esc(month) + '</h4>' + events.map((event) =>
+      pgaEventButton(event, '<span class="pga-date">' + esc(pgaDateRange(event.start, event.end)) + '</span>' +
+        '<span><strong>' + esc(event.name) + '</strong><small>' + esc(event.courses.join(" / ") || "Course TBD") +
+        '</small></span><span aria-hidden="true">→</span>',"pga-schedule-row")).join("") + '</section>').join("") +
+    pgaOfficialLink(PGA_2027_SOURCE,"Official PGA TOUR announcement") + '</section>';
+}
+
+function pgaYardageBook(event) {
+  const name = event.courses[pgaView.course];
+  const course = PGA_COURSE_DETAILS[name];
+  const hole = pgaView.hole || course?.feature || 1;
+  const sum = (values) => values.reduce((total, value) => total + value, 0);
+  const mapPage = course?.firstHolePage ? course.firstHolePage + (hole - 1) * 2 : 0;
+  const history = course?.history?.[hole];
+  return '<section class="pga-card pga-yardage"><p class="pga-kicker">Yardage Book</p><h3>' + esc(event.name) + '</h3><p>' +
+    esc(event.location + " · " + (event.playStart ? pgaDateRange(event.playStart,event.end) + " · Competition" : pgaWeekLabel(event))) + '</p>' +
+    (event.courses.length > 1 ? '<div class="pga-controls" role="group" aria-label="Host course">' + event.courses.map((courseName,i) =>
+      '<button type="button" data-pga-course="' + i + '" aria-pressed="' + (i === pgaView.course) + '">' + esc(courseName) + '</button>').join("") + '</div>' : '') +
+    '<div class="pga-course-heading">' + pgaLogo(name) + '<h4>' + esc(name || "Course to be announced") + '</h4></div>' +
+    (course?.pars ? '<div class="pga-book-grid"><div><p class="pga-kicker">Choose a hole</p><div class="pga-holes" role="group" aria-label="Hole">' +
+      course.pars.map((_,i) => '<button type="button" data-pga-hole="' + (i+1) + '" aria-pressed="' + (hole === i+1) + '" aria-label="Hole ' + (i+1) + '">' + (i+1) + '</button>').join("") +
+      '</div><div class="pga-official">' +
+      (course.routing ? pgaOfficialLink(course.guide + "#page=" + course.routing[0], "Front nine map") +
+        pgaOfficialLink(course.guide + "#page=" + course.routing[1], "Back nine map") :
+        pgaOfficialLink(course.guide, "Course map and scorecard")) + '</div></div>' +
+      '<div class="pga-hole-detail" aria-live="polite"><p class="pga-kicker">Hole ' + hole + '</p><h4>' +
+      (event.key === "players" && hole === 17 ? "Island Green" : "Par " + course.pars[hole-1]) + '</h4><p>' +
+      (event.key === "players" && hole === 17 ? "Par 3 · " : "") + course.yards[hole-1] + ' yards · ' + esc(course.tees) +
+      '</p>' + (history ? '<p>' + history.year + ' scoring average: <strong>' + history.average + '</strong></p>' : '') +
+      (mapPage ? pgaOfficialLink(course.guide + "#page=" + mapPage,"Official hole diagram") : '') +
+      '</div></div><p><strong>Course card:</strong> Par ' + sum(course.pars) + ' · ' + sum(course.yards).toLocaleString() +
+      ' yards (' + esc(course.tees) + '). Published scorecard yardage; tournament setup can differ.</p>' :
+      '<p>' + (name ? 'Verified hole-by-hole stats and routing are not available here for this course yet.' : 'The TOUR has not announced a venue for this event.') + '</p>') +
+    '<div class="pga-official">' + (!course?.pars ? pgaOfficialLink(course?.guide,"Official course guide") : '') +
+    pgaOfficialLink(course?.website,"Course website") +
+    (course?.scorecard && course.scorecard !== course.guide ? pgaOfficialLink(course.scorecard,"Official scorecard") : '') +
+    pgaOfficialLink(event.website,"Tournament details") + '</div></section>';
+}
+
+function renderGolf(payload = {}) {
+  const today = pgaLocalDay();
+  const coming = pgaComingUp(today);
+  const active = pgaActiveEvent(payload,today);
+  const featured = active || coming[0] || PGA_2027_EVENTS.at(-1);
+  const selected = PGA_2027_EVENTS.find((event) => event.key === pgaView.event) || featured;
+  const course = featured.courses[0];
+  const feed = payload.data?.event;
+  const tabs = {overview:"Overview", schedule:"2027 Schedule", courses:"Courses"};
+  const showBoard = feed && ((payload.data?.players || []).length || feed.state === "in");
+  const boardLink = '<button type="button" class="pga-button" data-pga-leaderboard>View leaderboard ↓</button>';
+  return '<article class="pga-edition"><div class="pga-mast"><h2>PGA TOUR</h2><div class="pga-controls" role="group" aria-label="PGA TOUR page">' +
+    Object.entries(tabs).map(([tab,label]) => '<button type="button" data-pga-tab="' + tab + '" aria-pressed="' + (pgaView.tab === tab) + '">' + label + '</button>').join("") +
+    '</div></div><div id="pga-content">' +
+    (pgaView.tab === "schedule" ? pgaSchedule() : pgaView.tab === "courses" ?
+      '<div class="pga-course-pick"><label for="pga-tournament">Choose a tournament</label><select id="pga-tournament" data-pga-select>' +
+      PGA_2027_EVENTS.map((event) => '<option value="' + event.key + '"' + (event === selected ? ' selected' : '') + '>' + esc(event.name) + '</option>').join("") +
+      '</select></div>' + pgaYardageBook(selected) :
+      '<header class="pga-cover"><div><p class="pga-kicker">Sunday at the Course</p><h3>' + esc(featured.name) + '</h3>' +
+      '<div class="pga-cover-course">' + pgaLogo(course) + '<span><strong>' + esc(course || "Course TBD") +
+      '</strong><br>' + esc(featured.location) + '</span></div><p>' +
+      esc(featured.playStart ? pgaDateRange(featured.playStart,featured.end) + " · Competition" : pgaWeekLabel(featured)) + '</p>' +
+      pgaEventButton(featured,"Open Yardage Book →") + '</div><small>Course illustration</small></header>' +
+      '<div class="pga-front"><section class="pga-card"><p class="pga-kicker">Yardage Book</p><h3>The Course</h3><p>' +
+      esc(featured.courses.join(" / ") || "Venue not yet announced") + '</p>' + pgaEventButton(featured,"Explore host courses →") +
+      '</section><section class="pga-card"><p class="pga-kicker">Tournament Center</p><h3>' +
+      esc(showBoard ? "Leaderboard" : "Waiting for first tee") + '</h3><p>' +
+      esc(showBoard ? feed.name : "Scores and player scorecards appear as the feed posts them.") + '</p>' +
+      (showBoard ? boardLink : pgaOfficialLink(featured.website,"Official event page")) +
+      '</section><section class="pga-card"><p class="pga-kicker">2027 season</p><h3>Coming up</h3>' +
+      (coming.filter((event) => event !== featured).slice(0,3).map((event) =>
+        pgaEventButton(event, '<strong>' + esc(event.name) + '</strong><small>' + esc(pgaDateRange(event.start,event.end)) + '</small>',"pga-next")).join("") ||
+        '<p>No more events on the published calendar.</p>') + '</section></div>' +
+      pgaCenter(payload)) + '</div></article>';
+}
+
+function repaintGolf(selector) {
+  view.innerHTML = renderGolf(pgaPayload);
+  if (selector) view.querySelector(selector)?.focus({preventScroll:true});
+}
+
+function selectPgaEvent(key) {
+  if (!PGA_2027_EVENTS.some((event) => event.key === key)) return;
+  Object.assign(pgaView,{tab:"courses",event:key,course:0,hole:0});
+  repaintGolf("[data-pga-select]");
+  view.querySelector("[data-pga-select]")?.scrollIntoView({block:"nearest"});
 }
 
 // League table for soccer: position, team, played, won, drawn, lost, goal difference, points.
@@ -3400,6 +3559,35 @@ function goBack() {
 window.addEventListener("popstate", () => { if (detail) leaveDetail(); });
 
 view.addEventListener("click", (event) => {
+  const pgaControl = event.target.closest("button[data-pga-tab], button[data-pga-event], button[data-pga-filter], button[data-pga-course], button[data-pga-hole], button[data-pga-leaderboard], button[data-pga-center]");
+  if (pgaControl && current === "golf" && !detail) {
+    const {pgaTab,pgaEvent,pgaFilter,pgaCourse,pgaHole,pgaLeaderboard,pgaCenter} = pgaControl.dataset;
+    if (pgaEvent) selectPgaEvent(pgaEvent);
+    else if (pgaTab) {
+      pgaView.tab = pgaTab;
+      repaintGolf('[data-pga-tab="' + pgaTab + '"]');
+    } else if (pgaFilter) {
+      pgaView.filter = pgaFilter;
+      repaintGolf('[data-pga-filter="' + pgaFilter + '"]');
+    } else if (pgaCourse != null) {
+      pgaView.course = Number(pgaCourse);
+      pgaView.hole = 0;
+      repaintGolf('[data-pga-course="' + pgaCourse + '"]');
+    } else if (pgaHole) {
+      pgaView.hole = Number(pgaHole);
+      repaintGolf('[data-pga-hole="' + pgaHole + '"]');
+    } else if (pgaCenter) {
+      pgaView.center = pgaCenter;
+      repaintGolf('[data-pga-center="' + pgaCenter + '"]');
+    } else if (pgaLeaderboard != null) {
+      pgaView.center = "board";
+      repaintGolf();
+      const board = view.querySelector("#pga-leaderboard");
+      board?.scrollIntoView({block:"start"});
+      board?.focus({preventScroll:true});
+    }
+    return;
+  }
   if (event.target.closest("[data-college-directory]") && isCollegeHoops(current)) { openCollegeDirectory(current); return; }
   if (event.target.closest("[data-more-college-teams]") && detail?.kind === "college-directory") {
     detail.limit = (detail.limit || 48) + 48;
@@ -3561,6 +3749,10 @@ view.addEventListener("input", (event) => {
 
 // Picking a different driver in the lap-by-lap table.
 view.addEventListener("change", (event) => {
+  if (event.target.matches?.("[data-pga-select]") && current === "golf" && !detail) {
+    selectPgaEvent(event.target.value);
+    return;
+  }
   if (event.target.id === "f1-schedule-zone") {
     const rows = document.getElementById("f1-schedule-rows");
     if (rows) rows.innerHTML = f1ScheduleRows(JSON.parse(rows.dataset.schedule), event.target.value);
@@ -3605,6 +3797,7 @@ view.addEventListener("change", (event) => {
 
 view.addEventListener("error", (event) => {
   const img = event.target;
+  if (img.matches?.("img[data-pga-logo]")) { img.hidden = true; return; }
   if (!img.matches?.("img[data-crest]")) return;
   const remaining = JSON.parse(img.dataset.crest);
   const next = remaining.shift();
@@ -3659,15 +3852,22 @@ async function show() {
   }
 
   try {
-    if (sport.kind === "f1" || sport.kind === "golf") {
+    if (sport.kind === "golf") {
+      const payload = await getJson(sport.file).catch(() => pgaPayload);
+      if (current !== sport.id || detail) return;
+      pgaPayload = payload;
+      const focused = document.activeElement?.closest?.(".pga-edition");
+      if (!focused || !view.querySelector(".pga-edition")) repaintGolf();
+      updatedEl.textContent = payload.updated ? "Data changed " + timeAgo(payload.updated) : "";
+      return;
+    }
+    if (sport.kind === "f1") {
       const payload = await getJson(sport.file);
-      if (current !== sport.id) return; // user switched tabs while loading
-      view.innerHTML = sport.kind === "golf" ? renderGolf(payload) : renderF1(payload);
-      if (sport.kind === "f1") {
-        tickF1Countdown();
-        const next = view.querySelector(".f1-calendar-next");
-        if (next) next.parentElement.scrollLeft = next.offsetLeft;
-      }
+      if (current !== sport.id || detail) return;
+      view.innerHTML = renderF1(payload);
+      tickF1Countdown();
+      const next = view.querySelector(".f1-calendar-next");
+      if (next) next.parentElement.scrollLeft = next.offsetLeft;
       updatedEl.textContent = payload.updated ? "Data changed " + timeAgo(payload.updated) : "";
       return;
     }
