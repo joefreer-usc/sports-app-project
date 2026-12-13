@@ -330,7 +330,7 @@ button.edition-feature-link { min-height: 44px; cursor: pointer; }
 .edition-own-list { display:grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 20px; padding:0 0 9px; }
 .edition-note { margin: 0; padding: 13px 0 16px; color: var(--paper-text-muted); font-size: .84rem; }
 .edition-leagues { padding-top: 18px; }
-.edition-leagues > div { display:grid; grid-template-columns:repeat(9,minmax(0,1fr)); gap: 8px; margin-top:12px; }
+.edition-leagues > div { display:grid; grid-template-columns:repeat(8,minmax(0,1fr)); gap: 8px; margin-top:12px; }
 .edition-leagues button { display:flex; justify-content:center; align-items:center; min-height:48px; gap:6px; padding:6px; border:1px solid var(--rule); background:var(--paper-lift); color:var(--wine); font-size:.77rem; font-weight:850; }
 .edition-leagues .edition-crest { width:29px; height:29px; }
 .edition-toolbar { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 14px; padding:12px 0; border-bottom:1px solid var(--rule); }
@@ -1033,4 +1033,125 @@ tr.fastest td { color: #c77dff; }
   .driver-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .play-row { grid-template-columns: 62px 28px minmax(0, 1fr); gap: 8px; }
   .play-mark, .play-mark img { width: 26px; height: 26px; }
+}
+
+/* Sunday Edition beyond the front page. F1 keeps the original dark tokens
+   and component styles by staying outside this theme scope. */
+body[data-edition-theme="sunday"] {
+  --paper: #f2eee7;
+  --paper-lift: #faf7f1;
+  --ink: #242328;
+  --wine: #69263d;
+  --ember: #a63c16;
+  --paper-text-muted: #615957;
+  --rule: #c7bdb1;
+  --bg: var(--paper);
+  --card: var(--paper-lift);
+  --card-raised: #fffcf6;
+  --line: var(--rule);
+  --text: var(--ink);
+  --muted: var(--paper-text-muted);
+  --accent: var(--wine);
+  --accent-soft: #69263d12;
+  --live: var(--ember);
+  --up: var(--wine);
+  --down: var(--ember);
+  --chart-secondary: var(--ember);
+  --shadow: 0 5px 16px #3e211510;
+  background: var(--paper);
+  color: var(--ink);
+  color-scheme: light;
+}
+
+[data-edition-theme="sunday"] :is(.card, .matchup-intelligence) {
+  background: var(--card);
+  border-radius: 6px;
+}
+[data-edition-theme="sunday"] :is(.card h2, .section-title h2, .intel-head h2) {
+  color: var(--wine);
+  letter-spacing: -.02em;
+}
+[data-edition-theme="sunday"] :is(.game.tap:hover, .game.tap:active, .standings-row:hover) { background: var(--accent-soft); }
+[data-edition-theme="sunday"] :is(.empty-state button, .game-center-tabs button.active) {
+  background: var(--wine);
+  color: #fff7eb;
+}
+[data-edition-theme="sunday"] :is(.favorite-button, .empty-star) { color: var(--muted); }
+[data-edition-theme="sunday"] :is(.favorite-button.active, .favorite-button:hover, .empty-star) { color: var(--ember); }
+[data-edition-theme="sunday"] .favorite-button:hover { background: var(--accent-soft); }
+[data-edition-theme="sunday"] .favorite-button:focus-visible { outline-color: var(--ember); }
+[data-edition-theme="sunday"] :is(.hero-favorite, .game-center-favorite) {
+  background: var(--accent-soft);
+  border-color: var(--line);
+}
+[data-edition-theme="sunday"] :is(.team-stat, .schedule-month, .nba-depth-position, .leader-board, .team-leader-metric, .golf-round > summary) {
+  background: var(--paper);
+}
+[data-edition-theme="sunday"] .golfer-hero { background: linear-gradient(135deg, #69263d24, var(--card) 68%); }
+[data-edition-theme="sunday"] .nfl-player-photo span { color: #69263d70; }
+[data-edition-theme="sunday"] :is(.golf-hole-score.birdie, .golf-hole-score.eagle) { border-color: var(--wine); color: var(--wine); }
+[data-edition-theme="sunday"] :is(.golf-hole-score.bogey, .golf-hole-score.double) { border-color: var(--ember); color: var(--ember); }
+
+[data-edition-theme="sunday"] .game-center-hero {
+  background: linear-gradient(115deg, #faf7f1 45%, #ece0df);
+  border: 1px solid var(--line);
+  border-radius: 6px 6px 0 0;
+  box-shadow: var(--shadow);
+}
+[data-edition-theme="sunday"] .game-center-kicker {
+  background: var(--wine);
+  color: #fff7eb;
+  border-bottom-color: var(--wine);
+}
+[data-edition-theme="sunday"] .game-center-kicker b { color: #fff7eb; }
+[data-edition-theme="sunday"] .game-center-kicker b i {
+  background: #ffb896;
+  box-shadow: 0 0 0 4px #ffb89630;
+}
+[data-edition-theme="sunday"] .game-center-logo img { filter: none; }
+[data-edition-theme="sunday"] :is(.game-center-score, .game-center-status strong) { color: var(--ink); }
+[data-edition-theme="sunday"] .game-center-tabs {
+  border-radius: 0 0 6px 6px;
+  background: var(--card);
+  box-shadow: var(--shadow);
+  backdrop-filter: none;
+}
+[data-edition-theme="sunday"] .game-center-tabs button:not(.active):hover { background: var(--accent-soft); }
+[data-edition-theme="sunday"] .game-center-tabs button.active::after { background: none; box-shadow: none; }
+[data-edition-theme="sunday"] .intel-head { background: var(--accent-soft); }
+[data-edition-theme="sunday"] :is(.matchup-edge-row, .intel-player-teams > div > span) { border-top-color: var(--line); }
+[data-edition-theme="sunday"] .intel-odds > span { background: var(--paper); }
+[data-edition-theme="sunday"] :is(.chart-switch, .lineup-team-switch, .comparison-bars) { background: var(--paper); }
+[data-edition-theme="sunday"] .comparison-bars i:last-child { background: var(--chart-secondary); }
+[data-edition-theme="sunday"] .scoring-chart {
+  background-image: repeating-linear-gradient(to top, transparent 0 49px, var(--line) 49px 50px);
+}
+[data-edition-theme="sunday"] :is(.play-row.scoring, .score-tag, .position-pill, .status.in::before) { background: var(--accent-soft); }
+
+/* Keep the field and pitch recognizable; recolor their UI and highlights. */
+[data-edition-theme="sunday"] .nfl-live-center {
+  background: var(--card);
+  border-color: var(--line);
+  border-radius: 6px;
+  box-shadow: var(--shadow);
+}
+[data-edition-theme="sunday"] .nfl-live-scorebar { background: var(--accent-soft); }
+[data-edition-theme="sunday"] .nfl-live-team img { filter: none; }
+[data-edition-theme="sunday"] :is(.nfl-live-team > div > strong, .nfl-live-status strong, .nfl-drive-strip strong, .nfl-last-play p) { color: var(--ink); }
+[data-edition-theme="sunday"] :is(.nfl-live-team > div > span, .nfl-drive-strip span, .nfl-last-play > span) { color: var(--muted); }
+[data-edition-theme="sunday"] .nfl-live-status > span { color: var(--live); }
+[data-edition-theme="sunday"] .nfl-live-status > span i { background: var(--live); box-shadow: none; }
+[data-edition-theme="sunday"] .nfl-timeouts i { background: var(--line); }
+[data-edition-theme="sunday"] .nfl-timeouts i.on { background: var(--wine); box-shadow: none; }
+[data-edition-theme="sunday"] :is(.nfl-field, .soccer-pitch) { border-color: var(--line); background-color: #305240; }
+[data-edition-theme="sunday"] .nfl-scrimmage { background: #ffbe95; box-shadow: none; }
+[data-edition-theme="sunday"] :is(.nfl-ball-marker span, .pitch-player b, .pitch-player span) {
+  background: var(--wine);
+  color: #fff7eb;
+}
+[data-edition-theme="sunday"] .nfl-drive-strip { border-color: var(--line); background: var(--line); }
+[data-edition-theme="sunday"] .nfl-drive-strip > div { background: var(--paper); }
+[data-edition-theme="sunday"] :is(.game-center-tabs, .game-center-panel, .game-center-hero) button:focus-visible {
+  outline: 2px solid var(--ember);
+  outline-offset: -2px;
 }

@@ -661,8 +661,6 @@ parse_entry <- function(en) {
   w <- stat_of(st, "wins")
   l <- stat_of(st, "losses")
   t <- stat_of(st, "ties")
-  otl <- stat_of(st, "otLosses") %||% stat_of(st, "overtimeLosses")
-  points <- stat_of(st, "points")
   overall <- stat_of(st, "overall")
   pct <- stat_of(st, "winPercent")
   gb <- stat_of(st, "gamesBehind")
@@ -678,7 +676,6 @@ parse_entry <- function(en) {
   } else if (!is.null(w) && !is.null(l)) {
     r <- paste(w$displayValue, l$displayValue, sep = "-")
     if (!is.null(t) && !identical(t$displayValue, "0")) r <- paste(r, t$displayValue, sep = "-")
-    if (!is.null(otl)) r <- paste(r, otl$displayValue %||% otl$value %||% 0, sep = "-")
     r
   } else ""
 
@@ -690,11 +687,10 @@ parse_entry <- function(en) {
     record = record,
     pct    = pct$displayValue %||% "",
     gb     = gb$displayValue %||% "",
-    points = points$displayValue %||% "",
     streak = strk$displayValue %||% "",
     lastTen = last_ten$displayValue %||% last_ten$summary %||% "",
     note   = en$note$description %||% "",
-    sort   = as.numeric(if (!is.null(otl)) points$value %||% 0 else pct$value %||% 0)
+    sort   = as.numeric(pct$value %||% 0)
   )
 }
 
@@ -756,9 +752,6 @@ run_section("nba_standings", function() fetch_standings("basketball/nba"))
 
 run_section("mlb",           function() fetch_scores("baseball/mlb", offsets = day_offsets))
 run_section("mlb_standings", function() fetch_standings("baseball/mlb", level = 3))
-
-run_section("nhl",           function() fetch_scores("hockey/nhl", offsets = day_offsets))
-run_section("nhl_standings", function() fetch_standings("hockey/nhl", level = 3))
 
 run_section("cfb",           function() fetch_scores("football/college-football", "?groups=80&limit=200"))
 run_section("cfb_rankings",  function() fetch_rankings("football/college-football"))

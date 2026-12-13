@@ -7,7 +7,6 @@ const SPORTS = [
   { id: "nfl", label: "NFL", kind: "league", espn: "football/nfl", scores: "data/nfl.json", extra: "data/nfl_standings.json", extraType: "standings" },
   { id: "nba", label: "NBA", kind: "league", espn: "basketball/nba", scores: "data/nba.json", extra: "data/nba_standings.json", extraType: "standings" },
   { id: "mlb", label: "MLB", kind: "league", espn: "baseball/mlb", scores: "data/mlb.json", extra: "data/mlb_standings.json", extraType: "standings" },
-  { id: "nhl", label: "NHL", kind: "league", espn: "hockey/nhl", scores: "data/nhl.json", extra: "data/nhl_standings.json", extraType: "standings" },
   { id: "cfb", label: "CFB", kind: "league", espn: "football/college-football", scores: "data/cfb.json", extra: "data/cfb_rankings.json", extraType: "rankings" },
   // Men's and women's college basketball share one tab with a switch at the top.
   { id: "cbb", label: "CBB", kind: "league", espn: "basketball/mens-college-basketball", scores: "data/cbb.json", extra: "data/cbb_rankings.json", extraType: "rankings", group: "cbb", side: "Men's" },
@@ -28,8 +27,7 @@ const LEAGUE_TILES = [
   { id: "cbb", name: "College Basketball", desc: "Men's & women's", logo: "assets/logos/ncaa.png", color: "rgba(76, 194, 255, .18)" },
   { id: "golf", name: "Golf", desc: "PGA leaderboard", logo: "assets/logos/pga.png", color: "rgba(42, 166, 74, .22)" },
   { id: "epl", name: "Football Club", desc: "Premier League & UCL", logo: "assets/logos/premier-league.png", color: "rgba(0, 255, 133, .16)" },
-  { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" },
-  { id: "nhl", name: "NHL", desc: "Pro hockey", logo: "assets/logos/nhl.png" }
+  { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" }
 ];
 
 // How each league asks ESPN for live scores straight from the phone.
@@ -40,7 +38,6 @@ const LIVE = {
   cfb:  { query: "?groups=80&limit=200" },
   nba:  { days: [-1, 0] },
   mlb:  { days: [-1, 0] },
-  nhl:  { days: [-1, 0] },
   cbb:  { days: [-1, 0], extra: "&groups=50&limit=400" },
   wcbb: { days: [-1, 0], extra: "&groups=50&limit=400" },
   epl:  { days: [-1, 0] },
@@ -86,12 +83,16 @@ function saveTab(id) {
 function syncPageMenu() {
   pageMenu.value = ["home", "today", "favorites"].includes(current) ? current : "";
   document.body.dataset.editionPage = !detail && ["home", "today"].includes(current) ? current : "";
+  document.body.dataset.editionTheme = (detail?.sportId || current) === "f1" ? "classic" : "sunday";
 }
 
 function loadFavorites() {
   try {
     const saved = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "{}");
-    return saved && typeof saved === "object" && !Array.isArray(saved) ? saved : {};
+    if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+    // Ignore favorites from leagues removed since this browser saved them.
+    return Object.fromEntries(Object.entries(saved).filter(([, team]) =>
+      team && SPORTS.some((sport) => sport.kind === "league" && sport.id === team.sportId)));
   } catch (e) { return {}; }
 }
 
@@ -1068,7 +1069,7 @@ function renderGames(games, sport) {
 
 function teamCrestFallbacks(sportId, team) {
   const abbr = String(team.abbr || "").toLowerCase();
-  const pro = ["nfl", "nba", "mlb", "nhl"].includes(sportId);
+  const pro = ["nfl", "nba", "mlb"].includes(sportId);
   const college = ["cfb", "cbb", "wcbb"].includes(sportId);
   const soccer = ["epl", "ucl", "laliga"].includes(sportId);
   const id = /^\d+$/.test(String(team.id || "")) ? team.id : "";
@@ -1087,10 +1088,8 @@ function renderStandings(data, sportId, scoreLogos) {
     const hasGb = teams.some((t) => t.gb && t.gb !== "-" && t.gb !== "0");
     const hasStreak = teams.some((t) => t.streak);
     const hasLastTen = teams.some((t) => t.lastTen);
-    const hasPoints = sportId === "nhl" && teams.some((t) => t.points != null && t.points !== "");
 
     const headers = [{ label: "#" }, { label: "Team" }, { label: "Record", num: true }];
-    if (hasPoints) headers.push({ label: "Pts", num: true });
     if (hasGb) headers.push({ label: "GB", num: true });
     if (hasLastTen) headers.push({ label: "L10", num: true });
     if (hasStreak) headers.push({ label: "Strk", num: true });
@@ -1105,7 +1104,6 @@ function renderStandings(data, sportId, scoreLogos) {
         crestMark(crests, t.abbr) +
         '<span>' + linked + (t.note ? '<small>' + esc(t.note) + '</small>' : '') + '</span>' + favoriteButton(sportId, displayTeam, "standings-favorite") +
         '</span></td><td class="num">' + esc(t.record) + "</td>";
-      if (hasPoints) cells += '<td class="num">' + esc(t.points) + "</td>";
       if (hasGb) cells += '<td class="num">' + esc(t.gb) + "</td>";
       if (hasLastTen) cells += '<td class="num standings-form">' + esc(t.lastTen) + "</td>";
       if (hasStreak) cells += '<td class="num">' + esc(t.streak) + "</td>";
@@ -1969,7 +1967,7 @@ function renderScoringChart(data) {
     if (Number.isFinite(value)) values.push(value);
   }));
   const max = Math.max(1, ...values);
-  const colors = ["var(--accent)", "#ff7b83"];
+  const colors = ["var(--accent)", "var(--chart-secondary, #ff7b83)"];
   return '<div class="scoring-chart" style="--periods:' + periods + '">' + Array.from({ length: periods }, (_, index) => {
     const bars = teams.map((team, teamIndex) => {
       const line = (team.linescores || [])[index] || {};
