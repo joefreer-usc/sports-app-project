@@ -83,7 +83,8 @@ function saveTab(id) {
 function syncPageMenu() {
   pageMenu.value = ["home", "today", "favorites"].includes(current) ? current : "";
   document.body.dataset.editionPage = !detail && ["home", "today"].includes(current) ? current : "";
-  document.body.dataset.editionTheme = (detail?.sportId || current) === "f1" ? "classic" : "sunday";
+  document.body.dataset.editionTheme = "sunday";
+  document.body.classList.toggle("f1-edition", (detail?.sportId || current) === "f1");
 }
 
 function loadFavorites() {
@@ -460,93 +461,144 @@ function driverName(driver) {
     driverFlag(driver, false) + '<span>' + name + '</span></button>';
 }
 
+// Editorial art is tied to the circuit, not the season or round number.
+// Keep venue aliases separate from event labels: a GP can move circuits.
+const F1_VENUES = [
+  ["bahrain", /\b(?:bahrain(?: international circuit)?|sakhir)\b/, /\bbahrain\b/, "Asia/Bahrain"],
+  ["jeddah", /\b(?:jeddah|jiddah)\b/, /\bsaudi arabia(?:n)?\b/, "Asia/Riyadh"],
+  ["albert_park", /\b(?:albert park|melbourne)\b/, /\baustralia(?:n)?\b/, "Australia/Melbourne"],
+  ["suzuka", /\bsuzuka\b/, /\b(?:japan|japanese)\b/, "Asia/Tokyo"],
+  ["shanghai", /\bshanghai\b/, /\b(?:china|chinese)\b/, "Asia/Shanghai"],
+  ["miami", /\bmiami\b/, /\bmiami\b/, "America/New_York"],
+  ["villeneuve", /\b(?:villeneuve|montreal)\b/, /\bcanad(?:a|ian)\b/, "America/Toronto"],
+  ["monaco", /\b(?:monaco|monte carlo|montecarlo)\b/, /\bmonaco\b/, "Europe/Monaco"],
+  ["portimao", /\b(?:portimao|(?:autodromo internacional (?:do )?)?algarve|parkalgar)\b/, /\b(?:portugal|portuguese)\b/, "Europe/Lisbon"],
+  ["silverstone", /\bsilverstone\b/, /\b(?:great britain|british)\b/, "Europe/London"],
+  ["red_bull_ring", /\b(?:red bull ring|redbullring|spielberg|osterreichring|a1 ring)\b/, /\baustria(?:n)?\b/, "Europe/Vienna"],
+  ["spa", /\b(?:spa|francorchamps)\b/, /\bbelgi(?:um|an)\b/, "Europe/Brussels"],
+  ["hungaroring", /\b(?:hungaroring|mogyorod|budapest)\b/, /\bhungar(?:y|ian)\b/, "Europe/Budapest"],
+  ["monza", /\bmonza\b/, /\b(?:italy|italian|d italia)\b/, "Europe/Rome"],
+  ["madring", /\b(?:madring|madrid|ifema)\b/, /\b(?:spain|spanish|de espana)\b/, "Europe/Madrid"],
+  ["baku", /\bbaku\b/, /\bazerbaijan\b/, "Asia/Baku"],
+  ["istanbul", /\b(?:istanbul|istanbulpark|tuzla)\b/, /\b(?:turkey|turkiye|turkish)\b/, "Europe/Istanbul"],
+  ["marina_bay", /\b(?:marina bay|marinabay|singapore)\b/, /\bsingapore\b/, "Asia/Singapore"],
+  ["americas", /\b(?:americas|cota|austin)\b/, /\b(?:united states|austin)\b/, "America/Chicago"],
+  ["rodriguez", /\b(?:rodriguez|mexico city|ciudad de mexico)\b/, /\b(?:mexico|mexican)\b/, "America/Mexico_City"],
+  ["interlagos", /\b(?:interlagos|jose carlos pace|sao paulo)\b/, /\b(?:brazil(?:ian)?|sao paulo)\b/, "America/Sao_Paulo"],
+  ["vegas", /\b(?:vegas|lasvegas)\b/, /\blas vegas\b/, "America/Los_Angeles"],
+  ["losail", /\b(?:losail|lusail)\b/, /\bqatar\b/, "Asia/Qatar"],
+  ["yas_marina", /\b(?:yas marina|yasmarina|abu dhabi)\b/, /\babu dhabi\b/, "Asia/Dubai"],
+  // No editorial art for these older venues; track maps still work.
+  ["catalunya", /\b(?:barcelona|catalunya|cataluna|montmelo)\b/, /\bbarcelona\b/, "Europe/Madrid", false],
+  ["zandvoort", /\bzandvoort\b/, /\b(?:dutch|netherlands)\b/, "Europe/Amsterdam", false],
+  ["sepang", /\b(?:sepang|kuala lumpur)\b/, /\bmalaysia\b/, "Asia/Kuala_Lumpur", false],
+  ["estoril", /\bestoril\b/, null, "Europe/Lisbon", false],
+  ["imola", /\bimola\b/, null, "Europe/Rome", false]
+];
+
+function f1Venue(race = {}) {
+  const normalize = (value) => String(value || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const [id, circuit, location, event] = [race.circuitId, race.circuit, race.location, race.name].map(normalize);
+  const byCircuit = (value) => F1_VENUES.find(([, pattern]) => pattern.test(value));
+  return byCircuit(id) || byCircuit(circuit) || byCircuit(location) ||
+    ((!id && !circuit) ? byCircuit(event) || F1_VENUES.find(([, , pattern]) => pattern?.test(event)) : null);
+}
+
+function f1HeroArt(race, thumbnail = false) {
+  const venue = f1Venue(race);
+  return venue && venue[4] !== false ?
+    '<img class="f1-editorial-art" src="assets/f1-heroes/' + venue[0] + '.webp" alt="" decoding="async" ' +
+    (thumbnail ? 'loading="lazy"' : 'fetchpriority="high"') + '>' : "";
+}
+
+function f1RaceMillis(race) {
+  return Date.parse(race.date + (race.time ? "T" + race.time : "T23:59:59Z"));
+}
+
+function f1Countdown(race) {
+  const start = race.time && raceStartMs(race);
+  if (!(start > Date.now())) return '';
+  return '<div class="f1-start-clock" role="timer" aria-live="off" aria-label="Time to race" data-f1-countdown="' + start + '">' +
+    '<small>TIME TO RACE</small><div class="f1-start-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>' +
+    '<div class="f1-clock-digits">' + ["Days", "Hrs", "Min", "Sec"].map((label) =>
+      '<span><b>00</b><small>' + label + '</small></span>').join("") + '</div></div>';
+}
+
+function tickF1Countdown() {
+  const el = view.querySelector("[data-f1-countdown]");
+  if (!el) return;
+  const seconds = Math.max(0, Math.ceil((Number(el.dataset.f1Countdown) - Date.now()) / 1000));
+  const values = [Math.floor(seconds / 86400), Math.floor(seconds / 3600) % 24, Math.floor(seconds / 60) % 60, seconds % 60];
+  el.querySelectorAll("b").forEach((digit, index) => { digit.textContent = String(values[index]).padStart(2, "0"); });
+  if (!seconds) el.querySelector("small").textContent = "Scheduled start";
+}
+
+function f1ScheduleRows(race, zone = "") {
+  const sessions = [...(race.sessions || []), {name: "Race", date: race.date, time: race.time}]
+    .filter((s) => s.date).sort((a,b) => f1RaceMillis(a) - f1RaceMillis(b));
+  const next = sessions.find((s) => s.time && raceStartMs(s) > Date.now());
+  return sessions.map((s) => {
+    const when = s.time ? new Date(raceStartMs(s)).toLocaleString([], {
+      weekday:"short", month:"short", day:"numeric", hour:"numeric", minute:"2-digit", timeZoneName:"short",
+      ...(zone ? {timeZone:zone} : {})
+    }) : s.date + " · Time TBA";
+    return '<li><time>' + esc(when) + '</time><strong>' + esc(s.name) + '</strong>' +
+      (s === next ? '<small>UP NEXT</small>' : '') + '</li>';
+  }).join("");
+}
+
+function f1Zone(race) {
+  return f1Venue(race)?.[3] || "";
+}
+
+function f1Championship(rows, constructors = false) {
+  if (!rows.length) return '<p class="muted">Standings have not been posted for this season.</p>';
+  const max = Number(rows[0].points) || 0;
+  const top = constructors ? "" : '<div class="f1-title-fight">' + rows.slice(0,2).map((driver) =>
+    '<article>' + (driver.headshot ? '<img loading="lazy" src="' + esc(driver.headshot) + '" alt="">' : '') +
+    '<div><small>P' + esc(driver.position) + ' · ' + esc(driver.team) + '</small><h3>' + driverName(driver) + '</h3><strong>' + esc(driver.points) + ' <small>PTS</small></strong></div></article>').join("") +
+    (rows.length > 1 ? '<p>' + esc(max - Number(rows[1].points)) + ' points separate the top two</p>' : '') + '</div>';
+  return top + '<div class="scroll">' + table([{label:"#"}, {label: constructors ? "Team" : "Driver"}, {label:"Wins",num:true},
+    {label:"Points",num:true},{label:"Behind",num:true}], rows.map((r) =>
+      '<tr><td>' + esc(r.position) + '</td><td>' + (constructors ? esc(r.name) : driverName(r) + '<span class="sub">' + esc(r.team) + '</span>') +
+      '</td><td class="num">' + esc(r.wins) + '</td><td class="num"><b>' + esc(r.points) + '</b></td><td class="num">' +
+      (r === rows[0] ? '—' : esc(max - Number(r.points))) + '</td></tr>')) + '</div>';
+}
+
 function renderF1(payload) {
-  const d = payload.data || {};
-  const drivers = d.drivers || [];
-  const constructors = d.constructors || [];
-  const schedule = d.schedule || [];
-  const last = d.lastRace || { results: [] };
-
-  const now = Date.now();
-  const next = schedule.find((r) => raceStartMs(r) > now);
-
-  let html = "";
-
-  html += '<section class="card next-race"><h2>Next race</h2>';
-  if (next) {
-    html +=
-      '<div class="tap" data-round="' + esc(next.round) + '">' +
-      '<div class="name">' + esc(next.name) + ' <span class="chev">&rsaquo;</span></div>' +
-      '<div class="when">' + esc(fmtRaceWhen(next)) + "</div>" +
-      '<div class="where">' + esc(next.circuit) + " &middot; " + esc(next.location) +
-      " &middot; Round " + esc(next.round) + "</div></div>";
-  } else {
-    html += '<div class="muted">No upcoming races on the schedule.</div>';
-  }
-  html += "</section>";
-
-  html += '<section class="card"><details><summary>Driver standings</summary>';
-  if (drivers.length) {
-    html += table(
-      [{ label: "#" }, { label: "Driver" }, { label: "Wins", num: true }, { label: "Pts", num: true }],
-      drivers.map((r) =>
-        '<tr class="tap"><td class="pos">' + esc(r.position) + "</td><td>" + driverName(r) +
-        '<span class="sub">' + esc(r.team) + "</span></td>" +
-        '<td class="num">' + esc(r.wins) + '</td><td class="num">' + esc(r.points) + "</td></tr>"
-      )
-    );
-  } else {
-    html += '<div class="muted">No standings yet.</div>';
-  }
-  html += "</details></section>";
-
-  html += '<section class="card"><details><summary>Constructor standings</summary>';
-  if (constructors.length) {
-    html += table(
-      [{ label: "#" }, { label: "Team" }, { label: "Wins", num: true }, { label: "Pts", num: true }],
-      constructors.map((r) =>
-        '<tr><td class="pos">' + esc(r.position) + "</td><td>" + esc(r.name) + "</td>" +
-        '<td class="num">' + esc(r.wins) + '</td><td class="num">' + esc(r.points) + "</td></tr>"
-      )
-    );
-  } else {
-    html += '<div class="muted">No standings yet.</div>';
-  }
-  html += "</details></section>";
-
-  html += '<section class="card"><h2' + (last.round > 0 ? ' class="tap" data-round="' + esc(last.round) + '"' : "") + ">Last race" +
-    (last.name ? "<small>" + esc(last.name) + "</small>" : "") +
-    (last.round > 0 ? ' <span class="chev">&rsaquo;</span>' : "") + "</h2>";
-  if (last.results && last.results.length) {
-    html += table(
-      [{ label: "#" }, { label: "Driver" }, { label: "Result", num: true }, { label: "Pts", num: true }],
-      last.results.map((r) =>
-        '<tr class="tap"><td class="pos">' + esc(r.position) + "</td><td>" + driverName(r) +
-        '<span class="sub">' + esc(r.team) + "</span></td>" +
-        '<td class="num">' + esc(r.result) + '</td><td class="num">' + esc(r.points) + "</td></tr>"
-      )
-    );
-  } else {
-    html += '<div class="muted">No results yet.</div>';
-  }
-  html += "</section>";
-
-  html += '<section class="card"><details open><summary>Season schedule <small class="muted">tap a race for details</small></summary>';
-  if (schedule.length) {
-    html += table(
-      [{ label: "Rd" }, { label: "Race" }, { label: "Date", num: true }],
-      schedule.map((r) =>
-        '<tr class="tap ' + (raceStartMs(r) < now ? "past" : "") + '" data-round="' + esc(r.round) + '"><td class="pos">' + esc(r.round) +
-        "</td><td>" + esc(r.name) + '<span class="sub">' + esc(r.location) + "</span></td>" +
-        '<td class="num">' + esc(fmtShortDate(r)) + "</td></tr>"
-      )
-    );
-  } else {
-    html += '<div class="muted">No schedule yet.</div>';
-  }
-  html += "</details></section>";
-
-  return html;
+  const data = payload.data || {};
+  const schedule = (data.schedule || []).slice().sort((a,b) => f1RaceMillis(a) - f1RaceMillis(b));
+  const next = schedule.find((race) => f1RaceMillis(race) > Date.now());
+  const last = data.lastRace || {};
+  const featured = next || schedule.find((r) => Number(r.round) === Number(last.round));
+  const drivers = data.drivers || [];
+  const calendar = schedule.length ? '<div class="f1-calendar-rail">' + schedule.map((race) =>
+    '<button type="button" data-round="' + esc(race.round) + '"' + (race === next ? ' class="f1-calendar-next"' : '') + '>' +
+    f1HeroArt(race, true) + '<small>ROUND ' + esc(race.round) + ' · ' + esc(race.date) + '</small><strong>' + esc(race.name) + '</strong><span>' + esc(race.circuit) + '</span></button>').join("") + '</div>' :
+    '<p class="muted">The calendar has not been published in the feed.</p>';
+  const nextSection = next ? '<section class="f1-hub-surface"><h2>Weekend schedule</h2><div class="f1-schedule-grid"><div>' +
+    '<label>Time zone <select id="f1-schedule-zone"><option value="">My time</option>' +
+    (f1Zone(next) ? '<option value="' + esc(f1Zone(next)) + '">Track time</option>' : '') +
+    '<option value="UTC">UTC</option></select></label><ul id="f1-schedule-rows" data-schedule="' +
+    esc(JSON.stringify(next)) + '">' + f1ScheduleRows(next) +
+    '</ul></div><div class="f1-track-panel">' + renderF1TrackSvg(null,next) + '</div></div></section>' : '';
+  const snapshot = (title, rows, standings) => '<section class="f1-hub-surface"><h2>' + esc(title) + '</h2>' +
+    (rows.length ? '<ol>' + rows.slice(0,3).map((r) => '<li>' + driverName(r) + '<b>' + esc(standings ? r.points + " pts" : r.result || "—") + '</b></li>').join("") +
+      '</ol>' : '<p class="muted">Not posted yet.</p>') + '</section>';
+  return '<div class="f1-editorial"><section class="f1-editorial-hero">' + f1HeroArt(featured) +
+    '<div><span class="eyebrow">SPORTS HUB / FORMULA 1 · ' + esc(data.season || "") + '</span><h2>' +
+    esc(next ? next.name : "Season recap") + '</h2><p>' + esc(next ? (next.time ? fmtRaceWhen(next) : next.date + " · Time TBA") + " · " + next.circuit :
+      "The next race isn’t available in the schedule yet.") + '</p><div class="f1-hero-actions">' +
+    (featured ? '<button type="button" data-round="' + esc(featured.round) + '">' + (next ? "Race weekend" : "Last race") + '</button>' : '') +
+    '<a href="#f1-calendar" data-f1-jump="f1-calendar">Calendar</a><a href="#f1-championship" data-f1-jump="f1-championship">Standings</a></div></div>' +
+    (next ? f1Countdown(next) : '') + '</section>' + nextSection +
+    '<section class="f1-hub-surface" id="f1-calendar" tabindex="-1"><h2>' + esc(data.season || "Season") + ' calendar</h2>' + calendar + '</section>' +
+    '<div class="f1-snapshot-grid">' + snapshot(last.name || "Last race", last.results || [], false) + snapshot("Championship leaders", drivers, true) + '</div>' +
+    '<section class="f1-hub-surface" id="f1-championship" tabindex="-1"><h2>Championship standings</h2><div class="f1-standings-choice" role="group" aria-label="Standings type">' +
+    '<button type="button" data-f1-standing="drivers" aria-pressed="true">Drivers</button><button type="button" data-f1-standing="teams" aria-pressed="false">Constructors</button></div>' +
+    '<div data-f1-board="drivers">' + f1Championship(drivers) + '</div><div data-f1-board="teams" hidden>' + f1Championship(data.constructors || [], true) +
+    '</div></section></div>';
 }
 
 function driverAge(dateOfBirth) {
@@ -684,32 +736,27 @@ function f1WeekendDrivers(weekend) {
 
 function f1SessionRows(session, weekend, limit) {
   const drivers = f1WeekendDrivers(weekend);
-  return (session.results || []).slice().sort((a, b) => Number(a.position) - Number(b.position))
+  const unclassified = (row) => row.dnf || row.dns || row.dsq || !(Number(row.position) > 0);
+  return (session.results || []).slice().sort((a, b) => Number(Boolean(unclassified(a))) - Number(Boolean(unclassified(b))) || Number(a.position) - Number(b.position))
     .slice(0, limit || 100).map((result) => {
       const driver = drivers[String(result.driver_number)] || {};
       const gapRaw = Array.isArray(result.gap_to_leader)
         ? result.gap_to_leader.filter((x) => x != null).slice(-1)[0] : result.gap_to_leader;
-      const gap = Number(result.position) === 1 ? "LEADER" : (Number.isFinite(Number(gapRaw)) ? "+" + Number(gapRaw).toFixed(3) : "");
+      const gap = Number(result.position) === 1 ? "LEADER" : (gapRaw != null && gapRaw !== "" && Number.isFinite(Number(gapRaw)) ? "+" + Number(gapRaw).toFixed(3) : "");
       const status = result.dsq ? "DSQ" : result.dns ? "DNS" : result.dnf ? "DNF" : "";
       return { result: result, driver: driver, gap: status || gap, time: f1SessionValue(result.duration) };
     });
 }
 
+const F1_SECTOR_MAPS = new Set([
+  "albert_park", "americas", "baku", "catalunya", "hungaroring", "interlagos", "losail", "madring",
+  "marina_bay", "miami", "monaco", "monza", "red_bull_ring", "rodriguez", "sepang", "shanghai",
+  "silverstone", "spa", "suzuka", "vegas", "villeneuve", "yas_marina", "zandvoort"
+]);
+
 function f1TrackAsset(race) {
-  const text = [race.circuitId, race.circuit, race.name, race.location].filter(Boolean).join(" ").toLowerCase();
-  const matches = [
-    [/madring|madrid/, "madring"], [/barcelona|catalunya/, "catalunya"], [/albert|melbourne/, "albert_park"],
-    [/shanghai|chinese/, "shanghai"], [/suzuka|japanese/, "suzuka"], [/miami/, "miami"],
-    [/villeneuve|montreal|canadian/, "villeneuve"], [/monaco|monte carlo/, "monaco"],
-    [/red bull ring|spielberg|austrian/, "red_bull_ring"], [/silverstone|british/, "silverstone"],
-    [/spa|belgian/, "spa"], [/hungaroring|hungarian/, "hungaroring"], [/zandvoort|dutch/, "zandvoort"],
-    [/monza|italian/, "monza"], [/baku|azerbaijan/, "baku"], [/sepang|kuala lumpur|malaysia/, "sepang"],
-    [/marina bay|singapore/, "marina_bay"], [/americas|austin|united states/, "americas"],
-    [/rodríguez|rodriguez|mexico/, "rodriguez"], [/interlagos|josé carlos pace|jose carlos pace|brazil|são paulo|sao paulo/, "interlagos"],
-    [/vegas/, "vegas"], [/lusail|losail|qatar/, "losail"], [/yas marina|abu dhabi/, "yas_marina"]
-  ];
-  const found = matches.find((item) => item[0].test(text));
-  return found ? found[1] : "";
+  const id = f1Venue(race)?.[0];
+  return F1_SECTOR_MAPS.has(id) ? id : "";
 }
 
 function renderF1TrackSvg(track, race) {
@@ -738,11 +785,11 @@ function renderF1WeekendControl(race, weekend, track) {
     const hasResults = (session.results || []).length > 0;
     const start = Date.parse(session.dateStart);
     const when = isNaN(start) ? "" : new Date(start).toLocaleString([], { weekday: "short", hour: "numeric", minute: "2-digit" });
-    return '<button type="button" class="f1-session-link' + (hasResults ? ' complete' : '') + '" data-f1-session="' +
+    return '<button type="button" class="f1-session-link' + (hasResults ? ' complete' : '') + '"' + (hasResults ? '' : ' disabled') + ' data-f1-session="' +
       esc(session.sessionKey) + '" data-f1-round="' + esc(race.round) + '"><span>' + esc(session.name) + '</span><small>' +
       esc(hasResults ? "View results" : when || "Scheduled") + '</small><i>&rsaquo;</i></button>';
   }).join("") : "";
-  return '<section class="f1-control"><div class="f1-control-head"><div><span class="f1-control-kicker">WEEKEND CONTROL</span><h2>' +
+  return '<section class="f1-control"><div class="f1-control-head">' + f1HeroArt(race) + '<div><span class="f1-control-kicker">WEEKEND CONTROL</span><h2>' +
     esc(race.name) + '</h2><p>' + esc(race.circuit) + ' · Round ' + esc(race.round) + '</p></div><div class="f1-control-state"><i></i>' +
     esc(active ? "LATEST: " + active.name : "UPCOMING") + '</div></div><div class="f1-control-grid"><div class="f1-timing-tower"><div class="f1-timing-head"><span>POS</span><span>DRIVER</span><span>TEAM</span><span>GAP / TIME</span></div>' +
     tower + '</div><div class="f1-track-panel">' + trackArt + '<div><span>' + esc(race.location) + '</span><strong>' +
@@ -869,6 +916,34 @@ function renderLapSection(rd) {
     '<div id="lapTable">' + renderLapTable(rd, drivers[0].driverId) + "</div></section>";
 }
 
+function f1LapComparison(rd, first, second) {
+  const a = (rd.laps || []).find((d) => d.driverId === first);
+  const b = (rd.laps || []).find((d) => d.driverId === second);
+  if (!a || !b || first === second) return '<p class="muted">Choose two different drivers.</p>';
+  const length = Math.max((a.times || []).length, (b.times || []).length);
+  const rows = Array.from({length}, (_, i) => {
+    const ta = a.times?.[i], tb = b.times?.[i];
+    if (!ta && !tb) return "";
+    const delta = (lapMs(ta) - lapMs(tb)) / 1000;
+    const text = !Number.isFinite(delta) ? "—" : (delta > 0 ? "+" : "") + delta.toFixed(3) + " s";
+    return '<tr><td>' + (i + 1) + '</td><td class="num">' + esc(ta || "—") + '</td><td class="num">' +
+      esc(tb || "—") + '</td><td class="num">' + esc(text) + '</td></tr>';
+  });
+  return table([{label:"Lap"},{label:a.name,num:true},{label:b.name,num:true},{label:"A − B",num:true}], rows);
+}
+
+function renderF1LapLab(rd) {
+  const drivers = (rd.laps || []).filter((d) => (d.times || []).some(Boolean));
+  if (drivers.length < 2) return "";
+  const select = (id, label, index) => '<label>' + label + ' <select id="' + id + '" data-f1-lap-pick>' +
+    drivers.map((d,i) => '<option value="' + esc(d.driverId) + '"' + (index === i ? ' selected' : '') + '>' +
+      esc(d.name) + '</option>').join("") + '</select></label>';
+  return '<section class="f1-hub-surface f1-lap-lab"><span class="eyebrow">ARCHIVED TIMING</span><h2>Lap Lab</h2>' +
+    '<div class="f1-lab-picks">' + select("f1-lap-a","Driver A",0) + select("f1-lap-b","Driver B",1) + '</div>' +
+    '<p class="muted">Compare the same race lap. Negative delta means Driver A was faster.</p>' +
+    '<div id="f1-lap-comparison" class="scroll">' + f1LapComparison(rd,drivers[0].driverId,drivers[1].driverId) + '</div></section>';
+}
+
 function wireTrackImage() {
   if (!view.querySelectorAll) return;
   view.querySelectorAll("img.trackimg").forEach((img) => {
@@ -897,7 +972,7 @@ async function showRace() {
   if (detail !== d) return;
 
   const data = f1.data || {};
-  const race = (data.schedule || []).find((r) => r.round === d.round);
+  const race = (data.schedule || []).find((r) => Number(r.round) === Number(d.round));
   if (!race) {
     view.innerHTML = backButton() + '<div class="message">Couldn\'t find that race.</div>';
     return;
@@ -912,7 +987,8 @@ async function showRace() {
   let html = backButton() + renderF1WeekendControl(race, weekend || {}, null);
   if (!weekend) html += renderSessions(race);
 
-  const finished = raceStartMs(race) + 3 * 3600 * 1000 < Date.now();
+  const finished = (weekend?.sessions || []).some((s) => s.name === "Race" && s.results?.length) ||
+    f1RaceMillis(race) + 3 * 3600 * 1000 < Date.now();
   if (finished) {
     const file = "data/f1_race_" + (data.season || "") + "_" + String(race.round).padStart(2, "0") + ".json";
     try {
@@ -922,7 +998,7 @@ async function showRace() {
       (data.drivers || []).forEach((x) => { driverMeta[x.driverId] = x; });
       rd.results = (rd.results || []).map((r) => Object.assign({}, driverMeta[r.driverId] || {}, r));
       raceData = rd;
-      html += renderRaceResults(rd) + renderLapSection(rd);
+      html += renderRaceResults(rd) + renderF1LapLab(rd) + renderLapSection(rd);
     } catch (err) {
       if (detail !== d) return;
       html += '<section class="card"><h2>Results and lap times</h2><div class="muted">' +
@@ -2985,6 +3061,20 @@ function goBack() {
 window.addEventListener("popstate", () => { if (detail) leaveDetail(); });
 
 view.addEventListener("click", (event) => {
+  const f1Jump = event.target.closest("[data-f1-jump]");
+  if (f1Jump) {
+    event.preventDefault();
+    const section = document.getElementById(f1Jump.dataset.f1Jump);
+    section?.focus({preventScroll:true});
+    section?.scrollIntoView({block:"start"});
+    return;
+  }
+  const f1Standing = event.target.closest("[data-f1-standing]");
+  if (f1Standing) {
+    view.querySelectorAll("[data-f1-standing]").forEach((button) => button.setAttribute("aria-pressed", String(button === f1Standing)));
+    view.querySelectorAll("[data-f1-board]").forEach((board) => { board.hidden = board.dataset.f1Board !== f1Standing.dataset.f1Standing; });
+    return;
+  }
   const editionGameButton = event.target.closest("[data-edition-game]");
   if (editionGameButton) { openGame(editionGameButton.dataset.editionGame, editionGameButton.dataset.sport); return; }
   if (event.target.closest("[data-open-today]")) {
@@ -3081,6 +3171,16 @@ view.addEventListener("click", (event) => {
 
 // Picking a different driver in the lap-by-lap table.
 view.addEventListener("change", (event) => {
+  if (event.target.id === "f1-schedule-zone") {
+    const rows = document.getElementById("f1-schedule-rows");
+    if (rows) rows.innerHTML = f1ScheduleRows(JSON.parse(rows.dataset.schedule), event.target.value);
+    return;
+  }
+  if (event.target.matches?.("[data-f1-lap-pick]") && raceData) {
+    document.getElementById("f1-lap-comparison").innerHTML = f1LapComparison(raceData,
+      document.getElementById("f1-lap-a").value, document.getElementById("f1-lap-b").value);
+    return;
+  }
   const control = event.target.dataset?.liveControl;
   if (control && detail?.summary && !detail.kind) {
     const controls = detail.controls ??= {};
@@ -3173,6 +3273,11 @@ async function show() {
       const payload = await getJson(sport.file);
       if (current !== sport.id) return; // user switched tabs while loading
       view.innerHTML = sport.kind === "golf" ? renderGolf(payload) : renderF1(payload);
+      if (sport.kind === "f1") {
+        tickF1Countdown();
+        const next = view.querySelector(".f1-calendar-next");
+        if (next) next.parentElement.scrollLeft = next.offsetLeft;
+      }
       updatedEl.textContent = payload.updated ? "Data changed " + timeAgo(payload.updated) : "";
       return;
     }
@@ -3317,6 +3422,7 @@ async function refreshLive() {
 }
 
 setInterval(refreshLive, 30 * 1000);
+setInterval(() => { if (current === "f1" && !detail && !document.hidden) tickF1Countdown(); }, 1000);
 
 // Refresh every 5 minutes while the app is open, and when you come back to it.
 setInterval(() => { if (!document.hidden) show(); }, 5 * 60 * 1000);
