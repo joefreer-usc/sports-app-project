@@ -1,6 +1,6 @@
 // Simple service worker: always try the network first, fall back to the
 // last saved copy so the app still opens when you have no signal.
-const CACHE = "sports-hub-v44";
+const CACHE = "sports-hub-sunday-edition-v1";
 const SHELL = [
   "./",
   "index.html",
@@ -16,7 +16,8 @@ const SHELL = [
   "assets/logos/mlb.png",
   "assets/logos/pga.png",
   "assets/logos/premier-league.png",
-  "assets/logos/f1.png"
+  "assets/logos/f1.png",
+  "assets/logos/nhl.png"
 ];
 
 self.addEventListener("install", (event) => {

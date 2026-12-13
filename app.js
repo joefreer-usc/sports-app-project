@@ -7,6 +7,7 @@ const SPORTS = [
   { id: "nfl", label: "NFL", kind: "league", espn: "football/nfl", scores: "data/nfl.json", extra: "data/nfl_standings.json", extraType: "standings" },
   { id: "nba", label: "NBA", kind: "league", espn: "basketball/nba", scores: "data/nba.json", extra: "data/nba_standings.json", extraType: "standings" },
   { id: "mlb", label: "MLB", kind: "league", espn: "baseball/mlb", scores: "data/mlb.json", extra: "data/mlb_standings.json", extraType: "standings" },
+  { id: "nhl", label: "NHL", kind: "league", espn: "hockey/nhl", scores: "data/nhl.json", extra: "data/nhl_standings.json", extraType: "standings" },
   { id: "cfb", label: "CFB", kind: "league", espn: "football/college-football", scores: "data/cfb.json", extra: "data/cfb_rankings.json", extraType: "rankings" },
   // Men's and women's college basketball share one tab with a switch at the top.
   { id: "cbb", label: "CBB", kind: "league", espn: "basketball/mens-college-basketball", scores: "data/cbb.json", extra: "data/cbb_rankings.json", extraType: "rankings", group: "cbb", side: "Men's" },
@@ -27,7 +28,8 @@ const LEAGUE_TILES = [
   { id: "cbb", name: "College Basketball", desc: "Men's & women's", logo: "assets/logos/ncaa.png", color: "rgba(76, 194, 255, .18)" },
   { id: "golf", name: "Golf", desc: "PGA leaderboard", logo: "assets/logos/pga.png", color: "rgba(42, 166, 74, .22)" },
   { id: "epl", name: "Football Club", desc: "Premier League & UCL", logo: "assets/logos/premier-league.png", color: "rgba(0, 255, 133, .16)" },
-  { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" }
+  { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" },
+  { id: "nhl", name: "NHL", desc: "Pro hockey", logo: "assets/logos/nhl.png" }
 ];
 
 // How each league asks ESPN for live scores straight from the phone.
@@ -38,6 +40,7 @@ const LIVE = {
   cfb:  { query: "?groups=80&limit=200" },
   nba:  { days: [-1, 0] },
   mlb:  { days: [-1, 0] },
+  nhl:  { days: [-1, 0] },
   cbb:  { days: [-1, 0], extra: "&groups=50&limit=400" },
   wcbb: { days: [-1, 0], extra: "&groups=50&limit=400" },
   epl:  { days: [-1, 0] },
@@ -72,7 +75,8 @@ function loadTab() {
   let saved = null;
   try { saved = localStorage.getItem("sports-hub-tab"); } catch (e) { /* ignore */ }
   const wanted = (location.hash || "").replace("#", "") || saved;
-  return SPORTS.some((s) => s.id === wanted) || ["home", "live", "favorites"].includes(wanted) ? wanted : "home";
+  if (wanted === "live") return "today";
+  return SPORTS.some((s) => s.id === wanted) || ["home", "today", "favorites"].includes(wanted) ? wanted : "home";
 }
 
 function saveTab(id) {
@@ -80,7 +84,8 @@ function saveTab(id) {
 }
 
 function syncPageMenu() {
-  pageMenu.value = ["home", "live", "favorites"].includes(current) ? current : "";
+  pageMenu.value = ["home", "today", "favorites"].includes(current) ? current : "";
+  document.body.dataset.editionPage = !detail && ["home", "today"].includes(current) ? current : "";
 }
 
 function loadFavorites() {
@@ -127,113 +132,221 @@ function toggleFavorite(button) {
   else show();
 }
 
-function renderLeagueTiles() {
-  return '<section class="league-grid" aria-label="Sports leagues">' + LEAGUE_TILES.map((l) =>
-      '<button type="button" class="league-tile' + (l.disabled ? ' disabled' : '') + '"' +
-      (l.disabled ? ' disabled' : ' data-league="' + esc(l.id) + '"') + ' style="--tile-glow:' + esc(l.color) + '">' +
-      (l.disabled ? '<span class="coming">Coming soon</span>' : '') +
-      '<span class="league-mark"><img class="league-logo" src="' + esc(l.logo) + '" alt="' + esc(l.name) + ' logo" loading="lazy"></span>' +
-      '<span class="league-copy"><span class="league-name">' + esc(l.name) + '</span>' +
-      '<span class="league-desc">' + esc(l.desc) + '</span></span>' +
-      (l.disabled ? '' : '<span class="league-arrow" aria-hidden="true">&rsaquo;</span>') + '</button>'
-    ).join("") + '</section>';
+const EDITION_LEAGUES = SPORTS.filter((sport) => sport.kind === "league");
+const editionSaved = new Map();
+const editionScores = new Map();
+const editionRequests = new Map();
+let slateOffset = 0;
+let slateState = "all";
+let slateLeague = "all";
+let editionRender = 0;
+let homeGamesOpen = true;
+
+function editionDate(offset) {
+  const date = new Date();
+  date.setDate(date.getDate() + offset);
+  return date;
 }
 
-function homeExplore() {
-  return '<section class="home-intro home-explore"><h2>Explore leagues</h2>' +
-    '<p>Scores, standings, profiles and game centers.</p></section>' + renderLeagueTiles();
+function editionLabel(sport) {
+  return sport.group === "cbb" ? sport.side + " CBB" : (sport.side || sport.label);
+}
+
+function editionCrests(sportId, team, supplied) {
+  return [...new Set([team.logo, supplied, ...teamCrestFallbacks(sportId, team)].filter(Boolean))];
+}
+
+function crestMark(urls, abbr) {
+  return '<span class="edition-crest" aria-hidden="true"><span class="edition-crest-text"' + (urls.length ? ' hidden' : '') + '>' + esc(abbr || "—") + '</span>' +
+    (urls.length ? '<img alt="" loading="lazy" data-crest="' + esc(JSON.stringify(urls.slice(1))) + '" src="' + esc(urls[0]) + '">' : '') + '</span>';
+}
+
+function editionTeams(game, sport) {
+  return [game.away || {}, game.home || {}].map((team) => {
+    const urls = editionCrests(sport.id, team);
+    return { team, mark: crestMark(urls, team.abbr) };
+  });
+}
+
+function editionStatus(game) {
+  if (game.state === "in") return ["Live", game.detail || "In progress"];
+  if (/postponed|canceled|cancelled|suspended|delayed/i.test(game.detail || "")) return [game.detail, ""];
+  if (game.state === "post") return ["Final", /^(final|ft)$/i.test(game.detail || "") ? "" : game.detail || ""];
+  const start = new Date(game.date);
+  return ["Upcoming", !Number.isNaN(+start) ? start.toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }) : "TBD"];
+}
+
+function editionGame(item, featured = false) {
+  const { sport, game } = item;
+  const [status, detailText] = editionStatus(game);
+  const teams = editionTeams(game, sport).map(({team, mark}) => '<span class="edition-team' + (team.winner ? ' won' : '') + '">' +
+    mark + '<span class="edition-team-name">' + esc(team.name || team.abbr || "TBD") + '</span>' +
+    (game.state !== "pre" && team.score !== "" && team.score != null ? '<b>' + esc(team.score) + '</b>' : '') + '</span>').join("");
+  const statusBlock = '<span class="edition-status ' + (game.state === "in" ? 'is-live' : '') + '"><strong>' + esc(status) + '</strong>' +
+    (detailText ? '<small>' + esc(detailText) + '</small>' : '') + '</span>';
+  gamesById[sport.id + ":" + game.id] = game;
+  return '<button type="button" class="' + (featured ? 'edition-feature' : 'edition-score') + '" data-edition-game="' +
+    esc(game.id) + '" data-sport="' + esc(sport.id) + '">' +
+    (featured ? '<span class="edition-feature-label">Featured matchup <span>·</span> ' : '<span class="edition-row-league">') +
+    esc(editionLabel(sport)) + '</span><span class="edition-match-teams">' + teams + '</span>' + statusBlock +
+    (featured ? '<span class="edition-feature-link">Game Center <span aria-hidden="true">↗</span></span>' : '') + '</button>';
+}
+
+function editionShortcuts() {
+  return '<section class="edition-leagues" aria-label="Explore leagues"><h2>Explore leagues</h2><div>' +
+    LEAGUE_TILES.map((l) => '<button type="button" data-league="' + esc(l.id) + '" aria-label="' + esc(l.name) + '">' +
+      crestMark([l.logo], l.id.toUpperCase()) + '<span>' + esc(({cfb:"CFB", cbb:"CBB", epl:"FC", f1:"F1", golf:"PGA"})[l.id] || l.name) + '</span></button>').join("") +
+    '</div></section>';
+}
+
+function editionGames(offset, includeWindow = false) {
+  const date = editionDate(offset);
+  const key = dayKey(+date);
+  const games = [];
+  for (const sport of EDITION_LEAGUES) {
+    const map = new Map();
+    const saved = editionSaved.get(sport.id) || [];
+    const fresh = editionScores.get(key + ":" + sport.id);
+    for (const game of saved) {
+      const when = Date.parse(game.date);
+      if (game.id && (includeWindow || dayKey(when) === key || (offset === 0 && game.state === "in" && Math.abs(Date.now() - when) < 12 * 3600000))) map.set(String(game.id), game);
+    }
+    if (fresh) for (const game of fresh) {
+      const when = Date.parse(game.date);
+      if (dayKey(when) === key || (offset === 0 && game.state === "in" && Math.abs(Date.now() - when) < 12 * 3600000)) map.set(game.id, game);
+    }
+    for (const game of map.values()) games.push({sport, game});
+  }
+  const priority = {in: 0, pre: 1, post: 2};
+  return games.sort((a,b) => (priority[a.game.state] ?? 3) - (priority[b.game.state] ?? 3) ||
+    (a.game.state === "post" ? -1 : 1) * (Date.parse(a.game.date) - Date.parse(b.game.date)));
+}
+
+function followsGame({sport, game}, favorites) {
+  return [game.away, game.home].some((team) => team && favorites[favoriteKey(sport.id, team.abbr)]);
+}
+
+async function readEditionSaved() {
+  await Promise.all(EDITION_LEAGUES.map(async (sport) => {
+    if (editionSaved.has(sport.id)) return;
+    try { editionSaved.set(sport.id, (await getJson(sport.scores)).data.games || []); } catch (_) { /* direct feed can fill in */ }
+  }));
+}
+
+async function fetchEditionScores(offset) {
+  const date = editionDate(offset);
+  const key = dayKey(+date);
+  if (editionRequests.has(key)) return editionRequests.get(key);
+  const reqDate = date.getFullYear() + String(date.getMonth() + 1).padStart(2,"0") + String(date.getDate()).padStart(2,"0");
+  const request = Promise.all(EDITION_LEAGUES.map(async (sport) => {
+    const cfg = LIVE[sport.id] || {};
+    const extra = (cfg.extra || (cfg.query ? cfg.query.replace(/^\?/, "&") : ""));
+    try {
+      const payload = await espnGet("/apis/site/v2/sports/" + sport.espn + "/scoreboard?dates=" + reqDate + extra, {signal: AbortSignal.timeout(7000)});
+      if (Array.isArray(payload.events) || Array.isArray(payload.leagues?.[0]?.events)) {
+        editionScores.set(key + ":" + sport.id, parseEspnScoreboard(payload));
+      }
+    } catch (_) { /* keep the last available scoreboard */ }
+  }));
+  editionRequests.set(key, request);
+  try { await request; } finally { editionRequests.delete(key); }
+}
+
+function homeEditionMarkup(loading = false) {
+  const favorites = loadFavorites();
+  const entries = Object.values(favorites);
+  const today = editionGames(0);
+  const own = editionGames(0, true).filter((item) => followsGame(item, favorites));
+  const featured = today.find((item) => item.game.state === "in" && followsGame(item, favorites)) ||
+    today.find((item) => item.game.state === "in") || today.find((item) => followsGame(item, favorites)) || today[0] ||
+    own.find((item) => item.game.state === "pre" && Date.parse(item.game.date) >= Date.now());
+  const quick = today.filter((item) => item !== featured).slice(0, 3);
+  const teamChips = entries.map((saved) => '<button type="button" class="edition-chip" ' +
+    (["nfl", "nba"].includes(saved.sportId) ? 'data-team="' + esc(saved.abbr) + '" data-team-sport="' + esc(saved.sportId) + '"' :
+      'data-league="' + esc(saved.sportId) + '"') + '>' + crestMark(editionCrests(saved.sportId, saved), saved.abbr) + esc(saved.name || saved.abbr) + '</button>').join("");
+  return '<section class="edition-title"><h2>Home</h2><span>Your personal sports hub</span><time>' +
+    esc(new Date().toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"})) + '</time></section>' +
+    '<section class="edition-following"><h2>My Favorites</h2><div>' + (teamChips || '<span>Star a team to see its games here.</span>') +
+    '</div><button type="button" class="edition-text-button" data-open-favorites>' + (entries.length ? 'Manage' : 'Favorites') + ' <span aria-hidden="true">↗</span></button></section>' +
+    '<div class="edition-front"><div>' + (featured ? editionGame(featured, true) :
+    '<div class="edition-feature edition-feature-empty"><span class="edition-feature-label">Sports Hub</span><strong>It’s game day.</strong><button type="button" data-open-today class="edition-feature-link">Open the scoreboard ↗</button></div>') +
+    '</div><section class="edition-preview"><div class="edition-section-head"><h2>Today’s Games</h2><button type="button" class="edition-text-button" data-open-today>Full slate ↗</button></div>' +
+    (quick.length ? quick.map((item) => editionGame(item)).join("") : today.length ?
+      '<p class="edition-note">One matchup on today’s slate, featured here.</p>' :
+      '<p class="edition-note">' + (loading ? 'Loading the scoreboard…' : 'Open the scoreboard to browse game dates and results.') + '</p>') + '</section></div>' +
+    '<details id="edition-your-games" class="edition-your-games"' + (homeGamesOpen ? ' open' : '') + '><summary>Your Games</summary>' +
+    (own.length ? '<div class="edition-own-list">' + own.slice(0,4).map((item) => editionGame(item)).join("") + '</div>' :
+      '<p class="edition-note">' + (entries.length ? 'No favorites are playing in the current schedule window.' : 'Your favorite teams’ live, upcoming and recent games appear here.') + '</p>') +
+    '</details>' + editionShortcuts();
 }
 
 async function renderHome() {
+  const token = ++editionRender;
   updatedEl.textContent = "";
-  const favoriteMap = loadFavorites();
-  const favorites = Object.values(favoriteMap);
-  if (!favorites.length) {
-    view.innerHTML = '<section class="for-you-welcome"><div><p class="eyebrow">FOR YOU</p><h2>Make Sports Hub yours</h2>' +
-      '<p>Star teams from any scores page and their next games will appear here.</p></div><button type="button" data-league="nfl">Find a team</button></section>' + homeExplore();
-    return;
-  }
-
-  view.innerHTML = '<section class="for-you-head"><div><p class="eyebrow">PERSONALIZED</p><h2>For You</h2></div>' +
-    '<span>' + favorites.length + ' favorite' + (favorites.length === 1 ? '' : 's') + '</span></section>' +
-    '<div class="for-you-loading">Updating your teams&hellip;</div>' + homeExplore();
-
-  const leagues = SPORTS.filter((sport) => sport.kind === "league");
-  const results = await Promise.allSettled(leagues.map((sport) => getJson(sport.scores)));
-  if (current !== "home") return;
-  const games = [];
-  const teamUpdates = {};
-  results.forEach((result, index) => {
-    if (result.status !== "fulfilled") return;
-    const sport = leagues[index];
-    ((result.value.data && result.value.data.games) || []).forEach((game) => {
-      const teams = [game.away || {}, game.home || {}];
-      teams.forEach((team) => {
-        const key = favoriteKey(sport.id, team.abbr);
-        if (favoriteMap[key]) teamUpdates[key] = Object.assign({}, favoriteMap[key], team);
-      });
-      if (teams.some((team) => favoriteMap[favoriteKey(sport.id, team.abbr)])) games.push({ sport: sport, game: game });
-    });
-  });
-  const now = Date.now();
-  const priority = (item) => item.game.state === "in" ? 0 : (Date.parse(item.game.date) >= now ? 1 : 2);
-  games.sort((a, b) => {
-    const pa = priority(a), pb = priority(b);
-    if (pa !== pb) return pa - pb;
-    return pa === 2 ? Date.parse(b.game.date) - Date.parse(a.game.date) : Date.parse(a.game.date) - Date.parse(b.game.date);
-  });
-  const featured = games.slice(0, 6);
   gamesById = {};
-  featured.forEach((item) => { gamesById[item.sport.id + ":" + item.game.id] = item.game; });
-  const teamsHtml = favorites.map((saved) => {
-    const team = teamUpdates[favoriteKey(saved.sportId, saved.abbr)] || saved;
-    const opensProfile = ["nfl", "nba"].includes(saved.sportId);
-    return '<button type="button" class="for-you-team" ' + (opensProfile
-      ? 'data-team="' + esc(saved.abbr) + '" data-team-sport="' + esc(saved.sportId) + '"'
-      : 'data-league="' + esc(saved.sportId) + '"') + '>' +
-      (team.logo ? '<img src="' + esc(team.logo) + '" alt="" loading="lazy">' : '<span>' + esc(saved.abbr) + '</span>') +
-      '<strong>' + esc(team.name || saved.name || saved.abbr) + '</strong></button>';
-  }).join("");
-  const gamesHtml = featured.length ? featured.map((item) => '<article class="for-you-game"><div class="league-tag">' +
-    esc(item.sport.side || item.sport.label) + '</div>' + gameCard(item.game, !!item.game.id, item.sport.id) + '</article>').join("") :
-    '<div class="for-you-no-games"><strong>No games in the current schedule window</strong><span>Your teams are still saved and will appear here when new games are posted.</span></div>';
-  view.innerHTML = '<section class="for-you-head"><div><p class="eyebrow">PERSONALIZED</p><h2>For You</h2></div>' +
-    '<button type="button" data-open-favorites>Manage favorites</button></section><section class="for-you-teams" aria-label="Favorite teams">' + teamsHtml + '</section>' +
-    '<section class="for-you-section"><div class="for-you-section-title"><h3>Your games</h3><span>Live and coming up</span></div>' +
-    '<div class="for-you-games">' + gamesHtml + '</div></section>' + homeExplore();
+  view.innerHTML = homeEditionMarkup(!editionSaved.size);
+  const draw = () => {
+    if (current !== "home" || token !== editionRender) return;
+    homeGamesOpen = view.querySelector("#edition-your-games")?.open ?? homeGamesOpen;
+    // Keep the first interactive render stable if it already has game cards in focus.
+    if (view.contains(document.activeElement)) return;
+    gamesById = {};
+    view.innerHTML = homeEditionMarkup(false);
+  };
+  await Promise.all([readEditionSaved().then(draw), fetchEditionScores(0).then(draw)]);
 }
 
-async function renderLive() {
-  updatedEl.textContent = "";
-  view.innerHTML = '<div class="message">Finding live games&hellip;</div>';
-  const leagues = SPORTS.filter((s) => s.kind === "league");
-  const results = await Promise.allSettled(leagues.map((s) => getJson(s.scores)));
-  if (current !== "live") return;
-  const live = [];
-  results.forEach((r, i) => {
-    if (r.status !== "fulfilled") return;
-    const games = (r.value.data && r.value.data.games) || [];
-    games.filter((g) => g.state === "in").forEach((g) => live.push({ sport: leagues[i], game: g }));
-  });
-  if (!live.length) {
-    view.innerHTML = '<section class="empty-state"><h2>No games are live right now</h2>' +
-      '<p>Check back when play begins, or choose a league from Home to see recent and upcoming games.</p>' +
-      '<button type="button" data-go-home>Browse leagues</button></section>';
-    refreshLiveScreen();
-    return;
-  }
-  renderLiveCards(live);
-  refreshLiveScreen();
+function todayControls() {
+  const options = [[-1,"Yesterday"],[0,"Today"],[1,"Tomorrow"],[2,editionDate(2).toLocaleDateString([], {weekday:"short",day:"numeric"})]];
+  return '<div class="edition-toolbar"><div class="edition-date-tabs" role="group" aria-label="Game day">' +
+    options.map(([offset,label]) => '<button type="button" data-edition-day="' + offset + '" aria-pressed="' + (offset === slateOffset) + '">' + esc(label) + '</button>').join("") +
+    '</div><div class="edition-filter-line"><div class="edition-filters" role="group" aria-label="Game status">' +
+    [["all","All"],["in","Live"],["pre","Upcoming"],["post","Final"]].map(([state,label]) => '<button type="button" data-edition-state="' +
+      state + '" aria-pressed="' + (state === slateState) + '">' + label + '</button>').join("") +
+    '</div><label class="sr-only" for="edition-league">League</label><select id="edition-league"><option value="all">All leagues</option>' +
+    EDITION_LEAGUES.map((sport) => '<option value="' + esc(sport.id) + '"' + (sport.id === slateLeague ? ' selected' : '') + '>' +
+      esc(editionLabel(sport)) + '</option>').join("") + '</select></div></div>';
 }
 
-function renderLiveCards(live) {
+function paintToday(loading = false) {
+  const board = document.getElementById("edition-results");
+  if (!board) return;
+  const games = editionGames(slateOffset).filter(({sport,game}) => (slateLeague === "all" || slateLeague === sport.id) &&
+    (slateState === "all" || (slateState === game.state && !/postponed|cancell?ed|suspended/i.test(game.detail || ""))));
   gamesById = {};
-  live.forEach((x) => { gamesById[x.sport.id + ":" + x.game.id] = x.game; });
-  view.innerHTML = '<div class="section-title"><h2><span class="live-dot"></span>Live now</h2>' +
-    '<span class="live-count">' + live.length + (live.length === 1 ? ' game' : ' games') + '</span></div>' +
-    '<section class="live-grid">' + live.map((x) =>
-      '<article class="live-league-card"><div class="league-tag">' + esc(x.sport.side || x.sport.label) + '</div>' +
-      gameCard(x.game, true, x.sport.id) + '</article>').join("") + '</section>';
+  const groups = new Map();
+  games.forEach((item) => {
+    const label = editionLabel(item.sport);
+    if (!groups.has(label)) groups.set(label, []);
+    groups.get(label).push(item);
+  });
+  const key = dayKey(+editionDate(slateOffset));
+  const coverage = EDITION_LEAGUES.some((sport) => (slateLeague === "all" || sport.id === slateLeague) && editionScores.has(key + ":" + sport.id));
+  const count = document.getElementById("edition-count");
+  if (count) count.textContent = games.length ? games.length + (games.length === 1 ? " game" : " games") : "";
+  board.innerHTML = groups.size ? Array.from(groups, ([label, items]) => '<section class="edition-lane"><h3>' + esc(label) +
+    '<small>' + items.length + '</small></h3>' + items.map((item) => editionGame(item)).join("") + '</section>').join("") :
+    '<p class="edition-note">' + (loading ? 'Loading games…' : !coverage ? 'No matching games in the saved scoreboard. Live schedule data is unavailable right now.' : 'No games match this day and filter.') + '</p>';
+}
+
+async function refreshToday() {
+  const offset = slateOffset;
+  await fetchEditionScores(offset);
+  if (current !== "today" || offset !== slateOffset || document.getElementById("edition-results")?.contains(document.activeElement)) return;
+  paintToday();
+}
+
+async function renderToday() {
+  const token = ++editionRender;
+  updatedEl.textContent = "";
+  view.innerHTML = '<section class="edition-title"><h2>Today’s Games</h2><span>Scores & schedules</span><time id="edition-slate-date">' +
+    esc(editionDate(slateOffset).toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"})) + '</time></section>' +
+    todayControls() + '<p id="edition-count" class="edition-count" role="status"></p><div id="edition-results" class="edition-results"></div>';
+  paintToday(true);
+  await Promise.all([readEditionSaved().then(() => {
+    if (current === "today" && token === editionRender && !document.getElementById("edition-results")?.contains(document.activeElement)) paintToday(true);
+  }), fetchEditionScores(slateOffset)]);
+  if (current === "today" && token === editionRender && !document.getElementById("edition-results")?.contains(document.activeElement)) paintToday();
 }
 
 async function renderFavorites() {
@@ -878,9 +991,7 @@ function teamRow(t, state, isWinner, sportId) {
   const rank = t.rank > 0 ? '<span class="rank">' + esc(t.rank) + "</span> " : "";
   const rec = t.record ? "<small>" + esc(t.record) + "</small>" : "";
   const score = state === "pre" ? "" : esc(t.score);
-  const mark = t.logo
-    ? '<img class="team-logo" src="' + esc(t.logo) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
-    : '<span class="team-fallback">' + esc(t.abbr || "") + '</span>';
+  const mark = crestMark(editionCrests(sportId, t), t.abbr);
   const name = '<span class="team-name">' + esc(t.name || t.abbr) + '</span>';
   const linkedName = ["nfl", "nba"].includes(sportId) && t.abbr
     ? '<button type="button" class="team-link" data-team="' + esc(t.abbr) + '" data-team-sport="' + esc(sportId) + '" aria-label="View ' +
@@ -955,10 +1066,15 @@ function renderGames(games, sport) {
   }).join("");
 }
 
-function standingLogoFallback(sportId, teamId, abbr) {
-  const league = { nfl: "nfl", nba: "nba", mlb: "mlb" }[sportId];
-  const key = teamId || String(abbr || "").toLowerCase();
-  return league && key ? "https://a.espncdn.com/i/teamlogos/" + league + "/500/" + encodeURIComponent(key) + ".png" : "";
+function teamCrestFallbacks(sportId, team) {
+  const abbr = String(team.abbr || "").toLowerCase();
+  const pro = ["nfl", "nba", "mlb", "nhl"].includes(sportId);
+  const college = ["cfb", "cbb", "wcbb"].includes(sportId);
+  const soccer = ["epl", "ucl", "laliga"].includes(sportId);
+  const id = /^\d+$/.test(String(team.id || "")) ? team.id : "";
+  const folder = pro ? sportId : college ? "ncaa" : soccer ? "soccer" : "";
+  const key = pro ? (/^[a-z0-9]+$/.test(abbr) ? abbr : "") : id;
+  return folder && key ? ["https://a.espncdn.com/i/teamlogos/" + folder + "/500/" + key + ".png"] : [];
 }
 
 function renderStandings(data, sportId, scoreLogos) {
@@ -971,22 +1087,25 @@ function renderStandings(data, sportId, scoreLogos) {
     const hasGb = teams.some((t) => t.gb && t.gb !== "-" && t.gb !== "0");
     const hasStreak = teams.some((t) => t.streak);
     const hasLastTen = teams.some((t) => t.lastTen);
+    const hasPoints = sportId === "nhl" && teams.some((t) => t.points != null && t.points !== "");
 
     const headers = [{ label: "#" }, { label: "Team" }, { label: "Record", num: true }];
+    if (hasPoints) headers.push({ label: "Pts", num: true });
     if (hasGb) headers.push({ label: "GB", num: true });
     if (hasLastTen) headers.push({ label: "L10", num: true });
     if (hasStreak) headers.push({ label: "Strk", num: true });
 
     const rows = teams.map((t, index) => {
-      const crest = t.logo || (scoreLogos && scoreLogos[String(t.abbr || "").toUpperCase()]) || standingLogoFallback(sportId, t.id, t.abbr);
-      const displayTeam = Object.assign({}, t, { logo: crest });
+      const crests = editionCrests(sportId, t, scoreLogos?.[String(t.abbr || "").toUpperCase()]);
+      const displayTeam = Object.assign({}, t, { logo: crests[0] || "" });
       const name = '<span class="standings-team-name">' + esc(t.name || t.abbr) + '</span>';
       const linked = ["nfl", "nba"].includes(sportId) && t.abbr
         ? '<button type="button" class="team-link" data-team="' + esc(t.abbr) + '" data-team-sport="' + esc(sportId) + '">' + name + '</button>' : name;
       let cells = '<td class="pos">' + (index + 1) + '</td><td><span class="standings-team">' +
-        (crest ? '<img src="' + esc(crest) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '<span class="standings-abbr">' + esc(t.abbr || "") + '</span>') +
+        crestMark(crests, t.abbr) +
         '<span>' + linked + (t.note ? '<small>' + esc(t.note) + '</small>' : '') + '</span>' + favoriteButton(sportId, displayTeam, "standings-favorite") +
         '</span></td><td class="num">' + esc(t.record) + "</td>";
+      if (hasPoints) cells += '<td class="num">' + esc(t.points) + "</td>";
       if (hasGb) cells += '<td class="num">' + esc(t.gb) + "</td>";
       if (hasLastTen) cells += '<td class="num standings-form">' + esc(t.lastTen) + "</td>";
       if (hasStreak) cells += '<td class="num">' + esc(t.streak) + "</td>";
@@ -1086,7 +1205,7 @@ function renderNFLSeasonLeaders(cache) {
     '<p class="muted small">NFL regular-season totals. Yards allowed ranks the lowest total first.</p></details></section>';
 }
 
-function renderRankings(data) {
+function renderRankings(data, sportId, scoreLogos) {
   const teams = (data && data.teams) || [];
   if (!teams.length) return "";
 
@@ -1097,7 +1216,8 @@ function renderRankings(data) {
         ? '<span class="up">&#9650;' + (t.previous - t.rank) + "</span>"
         : '<span class="down">&#9660;' + (t.rank - t.previous) + "</span>";
     }
-    return '<tr><td class="pos">' + esc(t.rank) + "</td><td>" + esc(t.name) +
+    return '<tr><td class="pos">' + esc(t.rank) + '</td><td><span class="table-team">' +
+      crestMark(editionCrests(sportId, t, scoreLogos?.[String(t.abbr || "").toUpperCase()]), t.abbr) + '<span>' + esc(t.name || t.abbr) + '</span></span>' +
       (t.record ? '<span class="sub">' + esc(t.record) + "</span>" : "") + "</td>" +
       '<td class="num">' + trend + "</td></tr>";
   });
@@ -1301,7 +1421,7 @@ function renderGolf(payload) {
 }
 
 // League table for soccer: position, team, played, won, drawn, lost, goal difference, points.
-function renderSoccerTable(data) {
+function renderSoccerTable(data, sportId, scoreLogos) {
   const groups = (data && data.groups) || [];
   if (!groups.length) return "";
   const season = data.season ? ' <small class="muted">' + esc(data.season) + "</small>" : "";
@@ -1313,11 +1433,11 @@ function renderSoccerTable(data) {
       { label: "D", num: true }, { label: "L", num: true }, { label: "GD", num: true }, { label: "Pts", num: true }
     ];
     const rows = teams.map((t) => {
-      const crest = t.logo || (t.id ? "https://a.espncdn.com/i/teamlogos/soccer/500/" + encodeURIComponent(t.id) + ".png" : "");
+      const crests = editionCrests(sportId, t, scoreLogos?.[String(t.abbr || "").toUpperCase()]);
       const noteClass = /relegat/i.test(t.note || "") ? " relegation-zone" : (/champion|qualif|playoff/i.test(t.note || "") ? " qualification-zone" : "");
       return (
       '<tr class="soccer-standing-row' + noteClass + '"><td class="pos">' + esc(t.rank || "") + '</td><td><span class="table-team">' +
-      (crest ? '<img src="' + esc(crest) + '" alt="" loading="lazy" onerror="this.style.display=\'none\'">' : '') + '<span>' + esc(t.name || t.abbr) + '</span></span>' +
+      crestMark(crests, t.abbr) + '<span>' + esc(t.name || t.abbr) + '</span></span>' +
       (t.note ? '<span class="sub">' + esc(t.note) + "</span>" : "") + "</td>" +
       '<td class="num">' + esc(t.played) + '</td><td class="num">' + esc(t.won) +
       '</td><td class="num">' + esc(t.drawn) + '</td><td class="num">' + esc(t.lost) +
@@ -1348,8 +1468,8 @@ function renderLeague(sport, scores, extra, nflTeams) {
     (((scores || {}).data || {}).games || []).forEach((game) => [game.away || {}, game.home || {}].forEach((team) => {
       if (team.abbr && team.logo) scoreLogos[String(team.abbr).toUpperCase()] = team.logo;
     }));
-    if (sport.extraType === "rankings") html += renderRankings(extra.data);
-    else if (sport.extraType === "table") html += renderSoccerTable(extra.data);
+    if (sport.extraType === "rankings") html += renderRankings(extra.data, sport.id, scoreLogos);
+    else if (sport.extraType === "table") html += renderSoccerTable(extra.data, sport.id, scoreLogos);
     else html += renderStandings(extra.data, sport.id, scoreLogos);
   }
   if (sport.id === "nfl" && nflTeams) html += renderNFLSeasonLeaders(nflTeams);
@@ -1360,12 +1480,12 @@ function renderLeague(sport, scores, extra, nflTeams) {
 // ---- box score (tap a game) -------------------------------------------------
 
 // Asks ESPN directly from the browser (box scores and live scores both use this).
-async function espnGet(path) {
+async function espnGet(path, options = {}) {
   const urls = ["https://site.api.espn.com" + path, "https://site.web.api.espn.com" + path];
   let lastErr = new Error("no response");
   for (const url of urls) {
     try {
-      const res = await fetch(url, { cache: "no-store" });
+      const res = await fetch(url, { cache: "no-store", ...options });
       if (!res.ok) throw new Error("HTTP " + res.status);
       return await res.json();
     } catch (err) {
@@ -1957,6 +2077,7 @@ function gameCenterTeams(data, game) {
     const fallback = game[homeAway] || {};
     const records = raw.records || [];
     return {
+      id: String(team.id || raw.id || fallback.id || ""),
       name: team.displayName || team.shortDisplayName || fallback.name || fallback.abbr || "Team",
       abbr: team.abbreviation || fallback.abbr || "",
       logo: team.logo || (team.logos && team.logos[0] && team.logos[0].href) || fallback.logo || "",
@@ -1982,7 +2103,7 @@ function renderGameCenterHeader(data, game, sport) {
       ? '<button type="button" class="game-center-team-link" data-team="' + esc(item.abbr) + '" data-team-sport="' + esc(sport.id) + '">' + esc(item.name) + '</button>'
       : '<strong>' + esc(item.name) + '</strong>';
     return '<div class="game-center-team ' + side + '">' +
-      '<div class="game-center-logo">' + (item.logo ? '<img src="' + esc(item.logo) + '" alt="" loading="eager">' : '<span>' + esc(item.abbr) + '</span>') + '</div>' +
+      '<div class="game-center-logo">' + crestMark(editionCrests(sport.id, item), item.abbr) + '</div>' +
       '<div class="game-center-team-copy">' + linked + (item.record ? '<small>' + esc(item.record) + '</small>' : '') + '</div>' +
       favoriteButton(sport.id, item, "game-center-favorite") +
       (game.state === "pre" ? '' : '<b class="game-center-score">' + esc(item.score) + '</b>') + '</div>';
@@ -2035,7 +2156,7 @@ async function showDetail() {
   if (results[0].status === "fulfilled") {
     const games = (results[0].value.data && results[0].value.data.games) || [];
     const fresh = games.find((x) => x.id === d.id);
-    if (fresh) d.game = fresh;
+    if (fresh && (d.returnTo !== "today" && d.returnTo !== "home")) d.game = fresh;
   }
   const standardHeader = '<section class="card">' + gameCard(d.game, false) + "</section>";
 
@@ -2489,7 +2610,7 @@ async function showNBATeam() {
 function openNBATeam(abbr) {
   const returnTo = current;
   detail = { sportId: "nba", kind: "nba-team", teamAbbr: abbr, returnTo: returnTo };
-  if (["home", "live", "favorites"].includes(current)) current = "nba";
+  if (["home", "today", "favorites"].includes(current)) current = "nba";
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
@@ -2691,7 +2812,7 @@ async function showNFLTeam() {
 function openNFLTeam(abbr) {
   const returnTo = current;
   detail = { sportId: "nfl", kind: "team", teamAbbr: abbr, returnTo: returnTo };
-  if (["home", "live", "favorites"].includes(current)) current = "nfl";
+  if (["home", "today", "favorites"].includes(current)) current = "nfl";
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
@@ -2704,7 +2825,7 @@ function openGame(id, sportId) {
   if (!sport || !game) return;
   const returnTo = current;
   detail = { sportId: sport.id, id: id, game: game, returnTo: returnTo };
-  if (["home", "live", "favorites"].includes(current)) current = sport.id;
+  if (["home", "today", "favorites"].includes(current)) current = sport.id;
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
@@ -2769,6 +2890,28 @@ function goBack() {
 window.addEventListener("popstate", () => { if (detail) leaveDetail(); });
 
 view.addEventListener("click", (event) => {
+  const editionGameButton = event.target.closest("[data-edition-game]");
+  if (editionGameButton) { openGame(editionGameButton.dataset.editionGame, editionGameButton.dataset.sport); return; }
+  if (event.target.closest("[data-open-today]")) {
+    slateOffset = 0; slateState = "all"; slateLeague = "all";
+    selectSport("today"); return;
+  }
+  const dateButton = event.target.closest("[data-edition-day]");
+  if (dateButton) {
+    slateOffset = Number(dateButton.dataset.editionDay);
+    view.querySelectorAll("[data-edition-day]").forEach((button) => button.setAttribute("aria-pressed", String(button === dateButton)));
+    document.getElementById("edition-slate-date").textContent = editionDate(slateOffset).toLocaleDateString([], {weekday:"long",month:"short",day:"numeric"});
+    paintToday(true);
+    refreshToday();
+    return;
+  }
+  const stateButton = event.target.closest("[data-edition-state]");
+  if (stateButton) {
+    slateState = stateButton.dataset.editionState;
+    view.querySelectorAll("[data-edition-state]").forEach((button) => button.setAttribute("aria-pressed", String(button === stateButton)));
+    paintToday(editionRequests.has(dayKey(+editionDate(slateOffset))));
+    return;
+  }
   const favorite = event.target.closest("button[data-favorite-sport]");
   if (favorite) { event.preventDefault(); event.stopPropagation(); toggleFavorite(favorite); return; }
   if (event.target.closest("[data-open-favorites]")) { selectSport("favorites"); return; }
@@ -2844,6 +2987,10 @@ view.addEventListener("change", (event) => {
   }
 });
 
+view.addEventListener("toggle", (event) => {
+  if (event.target.id === "edition-your-games") homeGamesOpen = event.target.open;
+}, true);
+
 view.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" && event.key !== " ") return;
   if (event.target.closest && event.target.closest("button[data-team]")) return;
@@ -2855,6 +3002,27 @@ view.addEventListener("keydown", (event) => {
 
 // ---- tabs and loading -------------------------------------------------------
 
+view.addEventListener("change", (event) => {
+  if (event.target.id !== "edition-league") return;
+  slateLeague = event.target.value;
+  paintToday(editionRequests.has(dayKey(+editionDate(slateOffset))));
+});
+
+view.addEventListener("error", (event) => {
+  const img = event.target;
+  if (!img.matches?.("img[data-crest]")) return;
+  const remaining = JSON.parse(img.dataset.crest);
+  const next = remaining.shift();
+  if (next) {
+    img.dataset.crest = JSON.stringify(remaining);
+    img.src = next;
+  } else {
+    const fallback = img.previousElementSibling;
+    if (fallback) fallback.hidden = false;
+    img.remove();
+  }
+}, true);
+
 function selectSport(id) {
   current = id;
   detail = null;
@@ -2862,6 +3030,7 @@ function selectSport(id) {
   saveTab(current);
   history.replaceState(null, "", "#" + current);
   syncPageMenu();
+  window.scrollTo(0, 0);
   show();
 }
 
@@ -2873,8 +3042,9 @@ const NO_DATA =
   'choose "Update sports data", and click "Run workflow". Refresh this page after it finishes.</div>';
 
 async function show() {
+  syncPageMenu();
   if (current === "home") { await renderHome(); return; }
-  if (current === "live") { await renderLive(); return; }
+  if (current === "today") { await renderToday(); return; }
   if (current === "favorites") { await renderFavorites(); return; }
   const sport = SPORTS.find((s) => s.id === current);
 
@@ -2927,7 +3097,6 @@ async function show() {
 const loaded = {};   // sport id -> { scores, extra } as last read from the data files
 const overlay = {};  // sport id -> { at, games: { id: game } } fresher copies fetched from ESPN
 let liveBusy = false;
-let liveScreenBusy = false;
 let detailRefreshBusy = false;
 
 function parseEspnEvent(e) {
@@ -2939,6 +3108,7 @@ function parseEspnEvent(e) {
     let rank = parseInt(x.curatedRank && x.curatedRank.current, 10);
     if (isNaN(rank) || rank < 1 || rank > 25) rank = 0;
     return {
+      id: String(t.id || x.id || ""),
       name: t.displayName || t.name || "",
       abbr: t.abbreviation || "",
       logo: t.logo || (t.logos && t.logos[0] && t.logos[0].href) || "",
@@ -2977,34 +3147,6 @@ function liveRequests(sport) {
   return [base + (cfg.query || "")];
 }
 
-function liveScreenRequest(sport) {
-  const base = "/apis/site/v2/sports/" + sport.espn + "/scoreboard";
-  const cfg = LIVE[sport.id] || { query: "" };
-  return base + (cfg.days ? "?dates=" + ymd(0) + (cfg.extra || "") : (cfg.query || ""));
-}
-
-async function refreshLiveScreen() {
-  if (current !== "live" || liveScreenBusy || document.hidden) return;
-  liveScreenBusy = true;
-  const leagues = SPORTS.filter((s) => s.kind === "league");
-  try {
-    const results = await Promise.allSettled(leagues.map((s) => espnGet(liveScreenRequest(s))));
-    if (current !== "live") return;
-    const live = [];
-    results.forEach((r, i) => {
-      if (r.status !== "fulfilled") return;
-      parseEspnScoreboard(r.value).filter((g) => g.state === "in")
-        .forEach((g) => live.push({ sport: leagues[i], game: g }));
-    });
-    if (live.length) {
-      renderLiveCards(live);
-      updatedEl.textContent = "Live · " + new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" });
-    }
-  } finally {
-    liveScreenBusy = false;
-  }
-}
-
 // Data-file games, with any fresher copies from ESPN laid over them.
 function mergedGames(sportId, scores) {
   const base = (scores && scores.data && scores.data.games) || [];
@@ -3038,7 +3180,7 @@ async function refreshLive() {
     }
     return;
   }
-  if (current === "live") { refreshLiveScreen(); return; }
+  if (current === "today") { refreshToday(); return; }
   const sport = SPORTS.find((s) => s.id === current);
   if (!sport || sport.kind !== "league" || detail || liveBusy || document.hidden) return;
   const L = loaded[sport.id];
