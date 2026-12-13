@@ -2278,7 +2278,8 @@ function renderGameCenter(data, game, sport, controls = {}) {
 }
 
 function backButton() {
-  return '<button type="button" class="back" id="back">&lsaquo; Back to scores</button>';
+  return '<button type="button" class="back" id="back">&lsaquo; ' +
+    (detail?.programParent ? 'Back to team' : 'Back to scores') + '</button>';
 }
 
 async function showDetail() {
@@ -2474,49 +2475,6 @@ function renderNFLStats(team, data, schedule) {
     '<p class="muted small">Missing averages are calculated from completed games or season totals when the required inputs are available.</p></section>';
 }
 
-function renderNFLSchedule(data, teamId) {
-  const events = data.events || [];
-  if (!events.length) return '<section class="card team-section"><h2>Season schedule</h2><div class="muted">Schedule unavailable.</div></section>';
-  return '<section class="card team-section"><details open><summary>Season schedule</summary><div class="schedule-list">' +
-    events.map((event) => {
-      const comp = (event.competitions || [])[0] || {};
-      const sides = comp.competitors || [];
-      const mine = sides.find((x) => String(x.id || (x.team && x.team.id)) === String(teamId));
-      const opp = sides.find((x) => x !== mine) || {};
-      const ot = opp.team || {};
-      const state = ((comp.status || event.status || {}).type || {}).state || "pre";
-      const date = Date.parse(event.date);
-      const when = isNaN(date) ? "TBD" : new Date(date).toLocaleDateString([], { month: "short", day: "numeric" });
-      let result = "";
-      if (state === "post" && mine) {
-        const a = Number(mine.score && (mine.score.displayValue || mine.score.value != null ? (mine.score.displayValue || mine.score.value) : mine.score));
-        const b = Number(opp.score && (opp.score.displayValue || opp.score.value != null ? (opp.score.displayValue || opp.score.value) : opp.score));
-        if (!isNaN(a) && !isNaN(b)) result = (mine.winner ? "W" : "L") + " " + a + "–" + b;
-      } else {
-        result = ((comp.status || event.status || {}).type || {}).shortDetail || "Scheduled";
-      }
-      if (state === "post" && event.id) {
-        const scheduleTeam = (side) => {
-          const rawTeam = side.team || {};
-          const score = scoreValue(side);
-          return { name: rawTeam.displayName || rawTeam.shortDisplayName || rawTeam.name || "Team",
-            abbr: rawTeam.abbreviation || "", logo: rawTeam.logo || ((rawTeam.logos || [])[0] || {}).href || "",
-            score: Number.isFinite(score) ? String(score) : "", record: ((side.records || [])[0] || {}).summary || "", winner: !!side.winner };
-        };
-        const awaySide = sides.find((x) => x.homeAway === "away") || {};
-        const homeSide = sides.find((x) => x.homeAway === "home") || {};
-        gamesById["nfl:" + event.id] = { id: String(event.id), date: event.date || "", state: "post",
-          detail: ((comp.status || event.status || {}).type || {}).shortDetail || "Final",
-          away: scheduleTeam(awaySide), home: scheduleTeam(homeSide) };
-      }
-      const rowAttrs = state === "post" && event.id
-        ? ' class="schedule-row schedule-result-link" role="button" tabindex="0" data-schedule-game="' + esc(event.id) + '" aria-label="View game result"'
-        : ' class="schedule-row"';
-      return '<div' + rowAttrs + '><span><b>' + esc((event.week && event.week.text) || when) + '</b><small>' + esc(when) + '</small></span>' +
-        '<span class="schedule-opponent">' + esc(mine && mine.homeAway === "away" ? "at " : "vs ") + esc(ot.displayName || ot.shortDisplayName || "Opponent") +
-        '</span><strong>' + esc(result) + (state === "post" && event.id ? ' <span aria-hidden="true">&rsaquo;</span>' : '') + '</strong></div>';
-    }).join("") + '</div></details></section>';
-}
 
 function scoreValue(side) {
   const score = side && side.score;
@@ -2562,105 +2520,6 @@ function renderNBAStats(team, data, schedule) {
     '<p class="muted small">Missing averages and percentages are calculated from completed games or season totals when the required inputs are available.</p></section>';
 }
 
-function renderNBASchedule(data, teamId) {
-  const events = (data.events || []).slice().sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
-  if (!events.length) return '<section class="card team-section"><h2>Season schedule</h2><div class="muted">Schedule unavailable.</div></section>';
-  const months = [];
-  const indexed = {};
-  events.forEach((event) => {
-    const date = Date.parse(event.date);
-    const key = isNaN(date) ? "tbd" : new Date(date).getFullYear() + "-" + new Date(date).getMonth();
-    if (!indexed[key]) {
-      indexed[key] = { label: isNaN(date) ? "Date TBD" : new Date(date).toLocaleDateString([], { month: "long" }), events: [] };
-      months.push(indexed[key]);
-    }
-    indexed[key].events.push(event);
-  });
-  const monthHtml = months.map((month, index) => '<details class="schedule-month"' + (index === 0 ? " open" : "") + '><summary>' +
-    esc(month.label) + ' <span>' + month.events.length + ' game' + (month.events.length === 1 ? "" : "s") + '</span></summary><div class="schedule-list">' +
-    month.events.map((event) => {
-      const comp = (event.competitions || [])[0] || {};
-      const sides = comp.competitors || [];
-      const mine = sides.find((x) => String(x.id || (x.team && x.team.id)) === String(teamId));
-      const opp = sides.find((x) => x !== mine) || {};
-      const ot = opp.team || {};
-      const state = ((comp.status || event.status || {}).type || {}).state || "pre";
-      const date = Date.parse(event.date);
-      const when = isNaN(date) ? "TBD" : new Date(date).toLocaleDateString([], { weekday: "short", month: "short", day: "numeric" });
-      let result;
-      if (state === "post" && mine) {
-        const a = scoreValue(mine);
-        const b = scoreValue(opp);
-        result = !isNaN(a) && !isNaN(b) ? (mine.winner ? "W" : "L") + " " + a + "–" + b : "Final";
-      } else {
-        result = ((comp.status || event.status || {}).type || {}).shortDetail || "Scheduled";
-      }
-      return '<div class="schedule-row"><span><b>' + esc(when) + '</b></span><span class="schedule-opponent">' +
-        esc(mine && mine.homeAway === "away" ? "at " : "vs ") + esc(ot.displayName || ot.shortDisplayName || "Opponent") +
-        '</span><strong>' + esc(result) + '</strong></div>';
-    }).join("") + '</div></details>').join("");
-  return '<section class="card team-section"><h2>Season schedule</h2><div class="month-schedule">' + monthHtml + '</div></section>';
-}
-
-function renderNBADepth(depth, roster, teamAbbr) {
-  const playersById = rosterAthletes(roster || {});
-  const positions = {};
-  let hasPublishedDepth = false;
-  const positionOrder = ["PG", "SG", "SF", "PF", "C", "G", "F"];
-  const addPlayer = (position, slot, order) => {
-    const ref = slot.athlete || slot.player || slot;
-    const id = athleteId(ref);
-    const player = playersById[id] || ref || {};
-    const name = player.displayName || player.fullName || player.shortName || slot.displayName;
-    if (!name) return;
-    const pos = String(position || (player.position && player.position.abbreviation) || "ROT").toUpperCase();
-    if (!positions[pos]) positions[pos] = [];
-    if (!positions[pos].some((x) => x.id === id && id)) {
-      positions[pos].push({ id: id, name: name, jersey: player.jersey || slot.jersey || "", order: Number(order) || positions[pos].length + 1 });
-    }
-  };
-
-  const containers = [depth || {}].concat((depth && depth.items) || []);
-  containers.forEach((chart) => {
-    const chartPositions = chart.positions || {};
-    Object.keys(chartPositions).forEach((key) => {
-      const position = chartPositions[key] || {};
-      const label = (position.position && position.position.abbreviation) || position.abbreviation || key;
-      const slots = position.athletes || position.items || [];
-      if (slots.length) hasPublishedDepth = true;
-      slots.forEach((slot, index) => addPlayer(label, slot, slot.rank || slot.order || index + 1));
-    });
-  });
-
-  // ESPN occasionally publishes the roster before its formal depth chart.
-  // In that case, still show a useful position-by-position rotation.
-  if (!Object.keys(positions).length) {
-    Object.keys(playersById).forEach((id) => {
-      const player = playersById[id];
-      addPlayer((player.position || {}).abbreviation, player, 99);
-    });
-  }
-
-  const keys = Object.keys(positions).sort((a, b) => {
-    const ai = positionOrder.indexOf(a);
-    const bi = positionOrder.indexOf(b);
-    return (ai < 0 ? 99 : ai) - (bi < 0 ? 99 : bi) || a.localeCompare(b);
-  });
-  if (!keys.length) return '<section class="card team-section"><h2>Depth chart</h2><div class="muted">Depth chart unavailable.</div></section>';
-
-  const cards = keys.map((position) => {
-    const players = positions[position].sort((a, b) => a.order - b.order);
-    return '<div class="nba-depth-position"><h3>' + esc(position) + '</h3>' + players.map((player, index) =>
-      '<div class="nba-depth-player"><span class="depth-rank">' + (hasPublishedDepth ? (index === 0 ? "Starter" : "Bench " + index) : "Rotation " + (index + 1)) + '</span>' +
-      '<strong>' + (player.id ? '<button type="button" class="nba-player-link" data-nba-player="' + esc(player.id) +
-        '" data-player-team="' + esc(teamAbbr || "") + '">' + esc(player.name) + '</button>' : esc(player.name)) + '</strong>' +
-      (player.jersey ? '<small>#' + esc(player.jersey) + '</small>' : '') + '</div>'
-    ).join("") + '</div>';
-  }).join("");
-  return '<section class="card team-section"><details open><summary>Depth chart</summary><p class="muted small">' +
-    (hasPublishedDepth ? "Current starters and rotation by position." : "Current roster grouped by position; official starter order is not available.") + '</p>' +
-    '<div class="nba-depth-grid">' + cards + '</div></details></section>';
-}
 
 function nbaPlayerStatSet(statsPayload) {
   const stats = flattenTeamStats(statsPayload || {}, "", []);
@@ -2743,22 +2602,285 @@ async function showNBAPlayer() {
 }
 
 function openNBAPlayer(playerId, teamAbbr) {
-  detail = { sportId: "nba", kind: "nba-player", playerId: playerId, teamAbbr: teamAbbr, returnTo: current };
+  const programParent = detail?.program?.sport === "nba" ? detail : null;
+  detail = { sportId: "nba", kind: "nba-player", playerId: playerId, teamAbbr: teamAbbr, returnTo: current, programParent };
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
 }
 
-function paintNBATeam(d, abbr, team, schedule, stats, depth, roster) {
+const TEAM_PROGRAM_TABS = {overview: "Overview", schedule: "Schedule", roster: "Roster", stats: "Stats"};
+
+function teamProgramGames(schedule, teamId) {
+  return (schedule.events || []).flatMap((event) => {
+    const comp = event.competitions?.[0] || {};
+    const sides = comp.competitors || [];
+    const mine = sides.find((side) => String(side.team?.id || side.id) === String(teamId));
+    const other = sides.find((side) => side !== mine);
+    if (!mine || !other?.team) return [];
+    const status = comp.status?.type || event.status?.type || {};
+    const date = event.date || comp.date || "";
+    const state = status.state || "pre";
+    const readScore = (side) => {
+      const raw = side.score?.displayValue ?? side.score?.value ?? side.score;
+      return raw == null || String(raw).trim() === "" ? NaN : Number(raw);
+    };
+    const a = readScore(mine), b = readScore(other);
+    const unavailable = /postpon|cancel|suspend|abandon/i.test([status.name, status.description, status.shortDetail].join(" "));
+    const hasResult = state === "post" && !unavailable &&
+      Number.isFinite(a) && Number.isFinite(b);
+    const outcome = hasResult ? (a === b ? "T" : a > b ? "W" : "L") : "";
+    const normalize = (side) => ({
+      id: String(side.team?.id || side.id || ""), name: side.team?.displayName || side.team?.name || "Team",
+      abbr: side.team?.abbreviation || "", logo: teamLogo(side.team || {}),
+      score: state !== "pre" && Number.isFinite(readScore(side)) ? String(readScore(side)) : "",
+      winner: !!side.winner, record: (side.records || side.record || [])[0]?.summary || ""
+    });
+    return [{ id: String(event.id || comp.id || ""), date, time: Date.parse(date), state, outcome,
+      venue: comp.venue?.fullName || "", neutral: !!comp.neutralSite,
+      detail: status.shortDetail || status.detail || "", unavailable,
+      timeValid: event.timeValid !== false && comp.timeValid !== false,
+      week: event.week?.number, weekLabel: event.week?.text || "", seasonType: String(event.seasonType?.id || event.seasonType?.type || ""),
+      awayGame: mine.homeAway === "away",
+      opponent: normalize(other), scoreline: hasResult ? a + "–" + b : "",
+      away: normalize(sides.find((side) => side.homeAway === "away") || other),
+      home: normalize(sides.find((side) => side.homeAway === "home") || mine) }];
+  }).sort((a, b) => (Number.isFinite(a.time) ? a.time : Infinity) - (Number.isFinite(b.time) ? b.time : Infinity));
+}
+
+function teamProgramDate(game, includeTime = false) {
+  if (!Number.isFinite(game.time)) return "Date TBD";
+  const opts = {weekday: "short", month: "short", day: "numeric"};
+  if (!game.timeValid) {
+    // The provider sends midnight UTC for date-only fixtures.
+    return new Date(game.time).toLocaleDateString([], {...opts, timeZone: "UTC"}) + (includeTime ? " · Time TBD" : "");
+  }
+  if (includeTime) Object.assign(opts, {hour: "numeric", minute: "2-digit", timeZoneName: "short"});
+  return new Date(game.time).toLocaleString([], opts);
+}
+
+function teamProgramDepth(sport, depth, roster) {
+  const players = rosterAthletes(roster);
+  const groups = sport === "nba" ? {rotation: {}} : {offense: {}, defense: {}, special: {}};
+  const unitFor = (position) => /^(PK|K|P|H|PR|KR|LS)$/.test(position) ? "special" :
+    /^(QB|RB|FB|HB|WR|TE|OL|LT|LG|C|RG|RT|OT|OG|T|G)$/.test(position) ? "offense" : "defense";
+  const add = (group, position, label, player, id, rank) => {
+    const name = player?.displayName || player?.fullName || player?.shortName;
+    if (!name || !position) return;
+    const row = groups[group][position] ||= { label, players: [] };
+    if (!row.players.some((x) => id ? x.id === id : x.name === name)) {
+      row.players.push({id, name, rank, jersey: player.jersey, image: nflPlayerImage(player)});
+    }
+  };
+  [depth, ...(depth.items || [])].forEach((chart) => {
+    Object.entries(chart.positions || {}).forEach(([key, position]) => {
+      const pos = String(position.position?.abbreviation || position.abbreviation || key).toUpperCase();
+      if (!/^[A-Z0-9-]{1,8}$/.test(pos)) return;
+      const unit = sport === "nba" ? "rotation" : unitFor(pos);
+      const label = position.position?.displayName || position.position?.name || pos;
+      (position.athletes || position.items || []).forEach((slot, i) => {
+        const ref = slot.athlete || slot.player || slot;
+        const id = athleteId(ref);
+        add(unit, pos, label, players[id] || ref, id, Number(slot.rank || slot.order || i + 1));
+      });
+    });
+  });
+  const published = Object.fromEntries(Object.entries(groups).map(([key, rows]) => [key, !!Object.keys(rows).length]));
+  Object.entries(players).forEach(([id, player]) => {
+    const pos = nflPlayerPosition(player).toUpperCase();
+    if (!/^[A-Z0-9-]{1,8}$/.test(pos)) return;
+    const group = sport === "nba" ? "rotation" : unitFor(pos);
+    if (!published[group]) add(group, pos, player.position?.displayName || player.position?.name || pos, player, id, 99);
+  });
+  return Object.fromEntries(Object.entries(groups).filter(([, positions]) => Object.keys(positions).length)
+    .map(([key, positions]) => [key, {published: published[key], positions}]));
+}
+
+function teamProgramPlayerLink(player, sport, abbr, text, className = "program-action") {
+  return player.id ? '<button type="button" class="' + className + '" data-' + sport + '-player="' + esc(player.id) +
+    '" data-player-team="' + esc(abbr) + '">' + text + '</button>' : '<span>' + text + '</span>';
+}
+
+const FILM_UNITS = {offense: "Offense", defense: "Defense", special: "Special teams", rotation: "Rotation"};
+const FILM_POSITIONS = {
+  rotation: {PG:[50,82], SG:[82,60], SF:[18,60], PF:[28,31], C:[62,35]},
+  offense: {QB:[50,64], RB:[50,84], FB:[67,75], HB:[50,84], WR:[13,47], TE:[84,47],
+    LT:[27,34], LG:[38,34], C:[50,34], RG:[62,34], RT:[73,34]},
+  defense: {LDE:[19,68], LE:[19,68], LDT:[39,68], DT:[39,68], NT:[50,68], RDT:[61,68],
+    RDE:[81,68], RE:[81,68], DE:[81,68], LOLB:[20,45], WLB:[20,45], LLB:[20,45],
+    LILB:[38,45], MLB:[50,48], ILB:[50,48], RILB:[62,45], ROLB:[81,45], SLB:[81,45], RLB:[81,45],
+    LCB:[12,24], CB:[12,24], RCB:[88,24], NB:[68,27], FS:[38,13], SS:[62,13], S:[50,13]},
+  special: {PK:[34,58], K:[34,58], P:[66,58], H:[51,73], PR:[25,26], KR:[75,26], LS:[50,39]}
+};
+
+function renderTeamFilm(program, controls) {
+  const {sport, abbr, units} = program;
+  const keys = Object.keys(units);
+  const key = keys.includes(controls.unit) ? controls.unit : keys[0];
+  if (!key) return '<section class="program-card"><h3>Film Room</h3><p class="muted">Roster data hasn’t been posted yet.</p></section>';
+  const {positions, published} = units[key];
+  const map = FILM_POSITIONS[key];
+  const codes = Object.keys(positions).sort((a, b) => {
+    const order = Object.keys(map);
+    return (order.indexOf(a) + 1 || 99) - (order.indexOf(b) + 1 || 99);
+  });
+  const selected = codes.includes(controls.position) ? controls.position : codes[0];
+  const position = positions[selected];
+  const players = position.players.slice().sort((a, b) => a.rank - b.rank);
+  const featured = players[0];
+  const picker = (code, point) => '<button type="button" data-program-position="' + esc(code) + '" aria-label="' +
+    esc(positions[code].label) + '" aria-pressed="' + (code === selected) + '"' +
+    (point ? ' style="--x:' + point[0] + '%;--y:' + point[1] + '%"' : '') + '>' + esc(code) + '</button>';
+  const occupied = new Set();
+  const markers = codes.filter((code) => {
+    if (!map[code] || occupied.has(String(map[code]))) return false;
+    occupied.add(String(map[code]));
+    return true;
+  });
+  const lines = sport === "nba"
+    ? '<path d="M10 12H490V348H10Z M174 12V163H326V12 M174 163A76 60 0 0 0 326 163 M43 12V55C43 255 457 255 457 55V12 M219 32H281"/><circle cx="250" cy="49" r="12"/>'
+    : '<path d="M12 12H488V348H12Z M12 64H488 M12 122H488 M12 180H488 M12 238H488 M12 296H488 M173 24V335 M327 24V335"/>';
+  return '<section class="program-card program-film"><h3>Film Room</h3><p class="muted">Tap a position to explore the ' +
+    (published ? 'published depth chart. This isn’t a confirmed game-day lineup.' : 'roster. Published depth order is unavailable.') +
+    '</p>' + (keys.length > 1 ? '<div class="program-controls" role="group" aria-label="Unit">' + keys.map((unit) =>
+      '<button type="button" data-program-unit="' + unit + '" aria-pressed="' + (unit === key) + '">' + FILM_UNITS[unit] + '</button>').join("") + '</div>' : '') +
+    '<div class="program-film-grid"><div class="program-surface ' + sport + '" role="group" aria-label="Position diagram">' +
+    '<svg viewBox="0 0 500 360" preserveAspectRatio="none" aria-hidden="true">' + lines + '</svg>' +
+    markers.map((code) => picker(code, map[code])).join("") + '</div>' +
+    '<div class="program-scout" aria-live="polite"><span class="program-kicker">' + esc(selected) + ' · ' + esc(position.label) + '</span>' +
+    (featured.image ? '<img alt="" loading="lazy" src="' + esc(featured.image) + '">' : '') +
+    '<h4>' + esc(featured.name) + '</h4>' + (featured.jersey != null ? '<p>#' + esc(featured.jersey) + '</p>' : '') +
+    (featured.id ? teamProgramPlayerLink(featured, sport, abbr, 'View player <span aria-hidden="true">→</span>') : '') +
+    '<h5>Position depth</h5><ol>' + players.map((player) => '<li>' + teamProgramPlayerLink(player, sport, abbr, esc(player.name), sport + '-player-link') +
+      (player.jersey != null ? '<small>#' + esc(player.jersey) + '</small>' : '') + '</li>').join("") + '</ol></div></div>' +
+    '<div class="program-controls program-position-list" role="group" aria-label="All positions">' +
+    codes.map((code) => picker(code)).join("") + '</div></section>';
+}
+
+function renderTeamProgramOverview(program) {
+  const {sport, abbr, games, logo, units, leaders} = program;
+  const live = games.find((game) => game.state === "in" && !game.unavailable);
+  const now = Date.now();
+  const next = live || games.find((game) => game.state === "pre" && !game.unavailable && Number.isFinite(game.time) &&
+    (game.timeValid ? game.time >= now : game.date.slice(0,10) >= new Date(now - new Date(now).getTimezoneOffset() * 60000).toISOString().slice(0,10)));
+  const recent = games.filter((game) => game.outcome).slice(-5).reverse();
+  const picks = [], seen = new Set();
+  const add = (player, label) => {
+    const id = player?.id;
+    if (!id || seen.has(id) || picks.length >= 3) return;
+    seen.add(id);
+    picks.push({player, label});
+  };
+  if (sport === "nfl") [["Passing", /passing.*yard/i], ["Rushing", /rushing.*yard/i], ["Receiving", /receiving.*yard/i]].forEach(([label, pattern]) => {
+    const athlete = nflTeamPlayerLeader({leaders}, pattern)?.athlete;
+    const id = athlete && athleteId(athlete);
+    const name = athlete?.displayName || athlete?.fullName || athlete?.shortName;
+    if (id && name) add({id, name, image: nflPlayerImage(athlete)}, label);
+  });
+  const highlights = sport === "nfl" ? ["QB", "RB", "WR", "TE"] : ["PG", "SG", "SF", "PF", "C"];
+  const positions = (units.offense || units.rotation)?.positions || {};
+  highlights.forEach((key) => add(positions[key]?.players.slice().sort((a,b) => a.rank - b.rank)[0], key));
+  Object.values(positions).forEach((position) => add(position.players[0], position.label));
+  const crest = (src) => src ? '<img src="' + esc(src) + '" alt="">' : '';
+  return '<div class="program-overview"><section class="program-ticket"><div class="program-kicker">' +
+    (live ? 'In progress' : 'Next game') + '</div>' + (next ? '<div class="program-matchup">' + crest(logo) +
+      '<h3>' + (next.neutral ? 'vs ' : next.awayGame ? 'at ' : 'vs ') + esc(next.opponent.name) + '</h3>' + crest(next.opponent.logo) + '</div>' +
+      '<p>' + esc([live ? next.detail : teamProgramDate(next, true), next.venue].filter(Boolean).join(' · ')) + '</p>' +
+      (next.id ? '<button class="program-action" type="button" data-program-game="' + esc(next.id) + '">Game Center <span aria-hidden="true">→</span></button>' : '') :
+      '<h3>No game scheduled</h3><p>Check the schedule for updates.</p>') + '</section>' +
+    '<section class="program-card"><h3>Last five</h3><p class="muted">' + (recent.length ? 'Most recent first' : 'No completed games yet.') + '</p>' +
+    '<div class="program-results">' + recent.map((game) => {
+      const content = '<b class="program-outcome" data-result="' + game.outcome + '">' + game.outcome + '</b><strong>' +
+        esc(game.opponent.abbr || game.opponent.name) + '</strong><small>' + esc(game.scoreline) + '</small>';
+      const label = esc((game.outcome === "W" ? "Win" : game.outcome === "L" ? "Loss" : "Tie") + " against " + game.opponent.name + ", " + game.scoreline);
+      return game.id ? '<button type="button" data-program-game="' + esc(game.id) + '" aria-label="' + label + '">' + content + '</button>' : '<span>' + content + '</span>';
+    }).join("") + '</div></section></div>' +
+    (picks.length ? '<section class="program-card program-players"><h3>Players to know</h3><div>' + picks.map(({player,label}) =>
+      teamProgramPlayerLink(player, sport, abbr, (player.image ? '<img alt="" loading="lazy" src="' + esc(player.image) + '">' :
+        '<span class="program-jersey" aria-hidden="true">' + esc(player.jersey != null ? '#' + player.jersey : label) + '</span>') +
+        '<span><strong>' + esc(player.name) + '</strong><small>' + esc(label) + '</small></span><span aria-hidden="true">↗</span>', "program-player-card")).join("") +
+      '</div></section>' : '');
+}
+
+function renderTeamProgramSchedule(program) {
+  const {sport, games, schedule} = program;
+  if (!games.length) return '<section class="program-card"><h3>Season schedule</h3><p class="muted">Schedule unavailable.</p></section>';
+  const row = (game) => {
+    const link = game.id && !game.unavailable;
+    const tag = link ? 'button' : 'div';
+    return '<' + tag + ' class="program-schedule-row"' + (link ? ' type="button" data-program-game="' + esc(game.id) + '"' : '') +
+      '><span><strong>' + esc(sport === "nfl" ? game.weekLabel || teamProgramDate(game) : teamProgramDate(game)) + '</strong>' +
+      (sport === "nfl" && game.weekLabel ? '<small>' + esc(teamProgramDate(game)) + '</small>' : '') + '</span><span>' +
+      (game.opponent.logo ? '<img src="' + esc(game.opponent.logo) + '" loading="lazy" alt="">' : '') +
+      esc((game.awayGame && !game.neutral ? "at " : "vs ") + game.opponent.name) + '</span><b>' +
+      esc(game.outcome ? game.outcome + " " + game.scoreline : game.state === "pre" && !game.unavailable ?
+        game.timeValid && Number.isFinite(game.time) ? new Date(game.time).toLocaleTimeString([], {hour:"numeric", minute:"2-digit"}) : "TBD" :
+        game.detail || (game.state === "post" ? "Final" : "In progress")) + '</b></' + tag + '>';
+  };
+  let content = "";
+  if (sport === "nfl") {
+    const regularWeeks = new Set(games.filter((game) => !game.seasonType || game.seasonType === "2").map((game) => Number(game.week)));
+    const missing = Array.from({length:18}, (_, i) => i + 1).filter((week) => !regularWeeks.has(week));
+    const suppliedBye = Number(schedule.byeWeek);
+    const bye = missing.length === 1 ? missing[0] : suppliedBye;
+    const after = bye >= 1 && bye <= 18 && !regularWeeks.has(bye) ?
+      games.findIndex((game) => (!game.seasonType || game.seasonType === "2") && Number(game.week) > bye) : -1;
+    content = games.map((game, i) => (i === after ? '<div class="program-schedule-row program-bye"><strong>Week ' + bye +
+      '</strong><span>Bye week</span></div>' : '') + row(game)).join("");
+  } else {
+    const months = new Map();
+    const monthOf = (time) => new Date(time).getFullYear() + '-' + new Date(time).getMonth();
+    games.forEach((game) => {
+      const key = Number.isFinite(game.time) ? monthOf(game.time) : "tbd";
+      if (!months.has(key)) months.set(key, {label: key === "tbd" ? "Date TBD" :
+        new Date(game.time).toLocaleDateString([], {month:"long", year:"numeric"}), games: []});
+      months.get(key).games.push(game);
+    });
+    const next = games.find((game) => game.state !== "post" && game.time >= Date.now() && !game.unavailable);
+    const active = months.has(monthOf(Date.now())) ? monthOf(Date.now()) : next ? monthOf(next.time) : [...months.keys()].at(-1);
+    content = [...months].map(([key, month]) => '<details class="schedule-month"' + (key === active ? ' open' : '') +
+      '><summary>' + esc(month.label) + ' <span>' + month.games.length + ' games</span></summary>' +
+      month.games.map(row).join("") + '</details>').join("");
+  }
+  return '<section class="program-card program-schedule"><h3>Season schedule</h3>' + content + '</section>';
+}
+
+function paintTeamProgramPanel(d) {
+  const panel = view.querySelector("#team-program-panel");
+  if (!panel || !d.program) return;
+  const program = d.program;
+  const tab = d.programControls.tab;
+  panel.innerHTML = tab === "roster" ? renderTeamFilm(program, d.programControls) :
+    tab === "schedule" ? renderTeamProgramSchedule(program) :
+    tab === "stats" ? (program.sport === "nfl" ? renderNFLStats : renderNBAStats)(program.team, program.stats, program.schedule) :
+    renderTeamProgramOverview(program);
+}
+
+function paintTeamProgram(d, abbr, team, schedule, stats, depth, roster, leaders) {
   if (detail !== d) return;
-  const logo = teamLogo(team);
-  const record = team.recordSummary || (team.record && team.record.items && team.record.items[0] && team.record.items[0].summary) || "";
-  view.innerHTML = backButton() + '<section class="team-hero" style="--team-color:#' + esc(team.color || "263444") + '">' +
-    (logo ? '<img src="' + esc(logo) + '" alt="' + esc(team.displayName || abbr) + ' logo">' : '') +
-    '<div><div class="team-hero-heading"><div><div class="eyebrow">NBA TEAM</div><h2>' + esc(team.displayName || abbr) + '</h2></div>' +
-    favoriteButton("nba", { abbr: abbr, name: team.displayName || abbr, logo: logo }, "hero-favorite") + '</div><p>' +
-    esc([record, team.standingSummary].filter(Boolean).join(" · ")) + '</p></div></section>' +
-    renderNBAStats(team, stats, schedule || {}) + renderNBADepth(depth || {}, roster || {}, abbr) + renderNBASchedule(schedule || {}, team.id);
+  const sport = d.sportId, logo = teamLogo(team), name = team.displayName || abbr;
+  const color = (raw, fallback) => /^[0-9a-f]{6}$/i.test(String(raw || "")) ? '#' + raw : fallback;
+  const record = team.recordSummary || team.record?.items?.[0]?.summary;
+  const games = teamProgramGames(schedule || {}, team.id);
+  const homeVenue = games.find((game) => !game.awayGame && !game.neutral && game.venue)?.venue;
+  d.program = {sport, abbr, team, logo, games, schedule: schedule || {}, stats, leaders: leaders || {},
+    units: teamProgramDepth(sport, depth || {}, roster || {})};
+  const controls = d.programControls ||= {tab: "overview"};
+  view.innerHTML = backButton() + '<article class="team-program" style="--club:' + color(team.color, '#69263d') +
+    ';--club-trim:' + color(team.alternateColor, '#e9ba82') + '"><header class="program-cover ' + sport + '">' +
+    (logo ? '<img class="program-watermark" src="' + esc(logo) + '" alt="">' : '') +
+    '<div class="program-cover-copy"><span class="program-kicker">' + esc(sport.toUpperCase()) + ' · THE TEAM PROGRAM</span>' +
+    '<h2>' + esc(name) + '</h2><p>' + esc([record, team.standingSummary, homeVenue].filter(Boolean).join(' · ')) + '</p>' +
+    favoriteButton(sport, {abbr, name, logo}, "program-follow") + '</div></header>' +
+    '<div class="program-nav" role="group" aria-label="Team profile sections">' + Object.entries(TEAM_PROGRAM_TABS).map(([key, label]) =>
+      '<button type="button" data-program-tab="' + key + '" aria-controls="team-program-panel" aria-pressed="' +
+      (key === controls.tab) + '">' + label + '</button>').join("") + '</div>' +
+    '<div id="team-program-panel"></div></article>';
+  paintTeamProgramPanel(d);
+}
+
+function paintNBATeam(d, abbr, team, schedule, stats, depth, roster) {
+  paintTeamProgram(d, abbr, team, schedule, stats, depth, roster);
 }
 
 async function showNBATeam() {
@@ -2802,28 +2924,6 @@ function rosterAthletes(team) {
   return found;
 }
 
-function renderNFLDepth(depth, team, teamAbbr) {
-  const roster = rosterAthletes(team);
-  const charts = depth.items || [];
-  if (!charts.length) return '<section class="card team-section"><h2>Depth chart</h2><div class="muted">Depth chart unavailable.</div></section>';
-  const blocks = charts.map((chart) => {
-    const positions = chart.positions || {};
-    const rows = Object.keys(positions).map((key) => {
-      const pos = positions[key] || {};
-      const players = (pos.athletes || []).slice(0, 3).map((slot) => {
-        const id = athleteId(slot.athlete || slot);
-        const player = roster[id] || slot.athlete || {};
-        const name = player.displayName || player.fullName || player.shortName || "Player unavailable";
-        return id ? '<button type="button" class="nfl-player-link" data-nfl-player="' + esc(id) + '" data-player-team="' +
-          esc(teamAbbr || "") + '">' + esc(name) + '</button>' : '<span>' + esc(name) + '</span>';
-      });
-      return '<div class="depth-row"><strong>' + esc((pos.position && pos.position.abbreviation) || key.toUpperCase()) + '</strong><span class="depth-players">' +
-        (players.join('<i aria-hidden="true">·</i>') || "Not listed") + '</span></div>';
-    }).join("");
-    return '<div class="depth-unit"><h3>' + esc(chart.displayName || chart.name || "Unit") + '</h3>' + rows + '</div>';
-  }).join("");
-  return '<section class="card team-section"><details open><summary>Depth chart</summary><div class="depth-grid">' + blocks + '</div></details></section>';
-}
 
 function nflPlayerImage(player) {
   const image = player && (player.headshot || player.image);
@@ -2932,33 +3032,15 @@ async function showNFLPlayer() {
 }
 
 function openNFLPlayer(playerId, teamAbbr) {
-  detail = { sportId: "nfl", kind: "nfl-player", playerId: playerId, teamAbbr: teamAbbr, returnTo: current };
+  const programParent = detail?.program?.sport === "nfl" ? detail : null;
+  detail = { sportId: "nfl", kind: "nfl-player", playerId: playerId, teamAbbr: teamAbbr, returnTo: current, programParent };
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
 }
 
-function paintNFLTeam(d, abbr, team, schedule, stats, depth, roster) {
-    if (detail !== d) return;
-    const id = team.id;
-    const logo = teamLogo(team);
-    const record = team.record && team.record.items && team.record.items[0]
-      ? team.record.items[0].summary : (team.recordSummary || "");
-    const header = backButton() + '<section class="team-hero" style="--team-color:#' + esc(team.color || "263444") + '">' +
-      (logo ? '<img src="' + esc(logo) + '" alt="' + esc(team.displayName || abbr) + ' logo">' : '') +
-      '<div><div class="team-hero-heading"><div><div class="eyebrow">NFL TEAM</div><h2>' + esc(team.displayName || abbr) + '</h2></div>' +
-      favoriteButton("nfl", { abbr: abbr, name: team.displayName || abbr, logo: logo }, "hero-favorite") + '</div><p>' +
-      esc([record, team.standingSummary].filter(Boolean).join(" · ")) + '</p></div></section>';
-    const section = (render, fallback) => {
-      try { return render(); } catch (err) { return fallback; }
-    };
-    view.innerHTML = header +
-      section(() => renderNFLStats(team, stats, schedule || {}),
-        '<section class="card team-section"><h2>Team stats</h2><div class="muted">Stats are temporarily unavailable.</div></section>') +
-      section(() => renderNFLDepth(depth || {}, roster || {}, abbr),
-        '<section class="card team-section"><h2>Depth chart</h2><div class="muted">Depth chart is temporarily unavailable.</div></section>') +
-      section(() => renderNFLSchedule(schedule || {}, id),
-        '<section class="card team-section"><h2>Season schedule</h2><div class="muted">Schedule is temporarily unavailable.</div></section>');
+function paintNFLTeam(d, abbr, team, schedule, stats, depth, roster, leaders) {
+  paintTeamProgram(d, abbr, team, schedule, stats, depth, roster, leaders);
 }
 
 async function showNFLTeam() {
@@ -2972,7 +3054,7 @@ async function showNFLTeam() {
     const cache = await getJson("data/nfl_teams.json");
     const entry = cache && cache.data && cache.data.teams && cache.data.teams[String(abbr).toUpperCase()];
     if (!entry || !entry.team || !entry.team.id) throw new Error("Team cache unavailable");
-    paintNFLTeam(d, abbr, entry.team, entry.schedule, entry.stats, entry.depth, entry.roster);
+    paintNFLTeam(d, abbr, entry.team, entry.schedule, entry.stats, entry.depth, entry.roster, entry.leaders);
   } catch (err) {
     if (detail !== d) return;
     view.innerHTML = backButton() + '<div class="message"><b>Team profiles have not been downloaded yet.</b><br>' +
@@ -3002,18 +3084,25 @@ function openGame(id, sportId) {
   show();
 }
 
-function openNFLScheduleGame(id) {
-  const game = gamesById["nfl:" + id] || gamesById[id];
+function openProgramGame(id) {
+  const parent = detail;
+  const program = parent?.program;
+  const game = program?.games.find((item) => item.id === id);
   if (!game) return;
-  const parentTeamAbbr = detail && detail.teamAbbr;
-  detail = { sportId: "nfl", id: id, game: game, returnTo: "nfl", parentTeamAbbr: parentTeamAbbr };
-  history.pushState({ detail: true }, "", location.href);
+  detail = {sportId: program.sport, id, game, returnTo: parent.returnTo, programParent: parent};
+  history.pushState({detail: true}, "", location.href);
   window.scrollTo(0, 0);
   show();
 }
 
 function leaveDetail() {
   const returnTo = detail && detail.returnTo;
+  if (detail?.programParent) {
+    detail = detail.programParent;
+    view.removeAttribute("data-detail");
+    show();
+    return;
+  }
   if (detail && detail.kind === "f1-session" && detail.round) {
     detail = { sportId: "f1", kind: "race", round: detail.round, returnTo: "f1" };
     current = "f1";
@@ -3037,14 +3126,6 @@ function leaveDetail() {
     show();
     return;
   }
-  if (detail && detail.parentTeamAbbr) {
-    detail = { sportId: "nfl", kind: "team", teamAbbr: detail.parentTeamAbbr, returnTo: "nfl" };
-    current = "nfl";
-    view.removeAttribute("data-detail");
-    syncPageMenu();
-    show();
-    return;
-  }
   detail = null;
   if (returnTo) current = returnTo;
   view.removeAttribute("data-detail");
@@ -3061,6 +3142,34 @@ function goBack() {
 window.addEventListener("popstate", () => { if (detail) leaveDetail(); });
 
 view.addEventListener("click", (event) => {
+  const programControl = event.target.closest("button[data-program-tab], button[data-program-unit], button[data-program-position], button[data-program-game]");
+  if (programControl && detail?.program) {
+    const {programTab, programUnit, programPosition, programGame} = programControl.dataset;
+    const controls = detail.programControls;
+    if (programGame) { openProgramGame(programGame); return; }
+    if (programTab) {
+      controls.tab = programTab;
+      view.querySelectorAll("[data-program-tab]").forEach((button) =>
+        button.setAttribute("aria-pressed", String(button === programControl)));
+    } else if (programUnit) {
+      controls.unit = programUnit;
+      controls.position = "";
+    } else if (programPosition) controls.position = programPosition;
+    if (programUnit || programPosition) {
+      const film = programControl.closest(".program-film");
+      const fromDiagram = !!programControl.closest(".program-surface");
+      const fromList = !!programControl.closest(".program-position-list");
+      const replacement = document.createElement("template");
+      replacement.innerHTML = renderTeamFilm(detail.program, controls);
+      const next = replacement.content.firstElementChild;
+      film.replaceWith(next);
+      const container = fromDiagram ? next.querySelector(".program-surface") :
+        fromList ? next.querySelector(".program-position-list") : next;
+      [...(container || next).querySelectorAll("[data-program-unit], [data-program-position]")].find((el) =>
+        programUnit ? el.dataset.programUnit === programUnit : el.dataset.programPosition === programPosition)?.focus({preventScroll: true});
+    } else paintTeamProgramPanel(detail);
+    return;
+  }
   const f1Jump = event.target.closest("[data-f1-jump]");
   if (f1Jump) {
     event.preventDefault();
@@ -3154,8 +3263,6 @@ view.addEventListener("click", (event) => {
     openNBAPlayer(nbaPlayerEl.getAttribute("data-nba-player"), nbaPlayerEl.getAttribute("data-player-team"));
     return;
   }
-  const scheduleGame = event.target.closest("[data-schedule-game]");
-  if (scheduleGame) { openNFLScheduleGame(scheduleGame.getAttribute("data-schedule-game")); return; }
   const raceEl = event.target.closest("[data-round]");
   if (raceEl) { openRace(Number(raceEl.getAttribute("data-round"))); return; }
   const teamEl = event.target.closest("button[data-team]");
@@ -3201,8 +3308,6 @@ view.addEventListener("toggle", (event) => {
 view.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" && event.key !== " ") return;
   if (event.target.closest && event.target.closest("button[data-team]")) return;
-  const scheduleGame = event.target.closest && event.target.closest("[data-schedule-game]");
-  if (scheduleGame) { event.preventDefault(); openNFLScheduleGame(scheduleGame.getAttribute("data-schedule-game")); return; }
   const el = event.target.closest && event.target.closest(".game[data-id]");
   if (el) { event.preventDefault(); openGame(el.getAttribute("data-id"), el.getAttribute("data-sport")); }
 });
