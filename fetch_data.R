@@ -738,6 +738,77 @@ fetch_standings <- function(sport_path, level = NULL) {
   list(season = season %||% "", groups = collect_groups(d, skip_parents = !is.null(level)))
 }
 
+nfl_regular_season <- function() {
+  now <- as.POSIXlt(Sys.time(), tz = "America/Los_Angeles")
+  now$year + 1900L - as.integer(now$mon < 2)
+}
+
+fetch_nfl_standings <- function() {
+  season <- nfl_regular_season()
+  base <- paste0(espn_v2, "football/nfl/standings?season=", season)
+  for (query in c("&type=by-division", "&level=3")) {
+    result <- tryCatch(get_json(paste0(base, query)), error = function(e) NULL)
+    if (is.null(result)) next
+    # Keep ESPN's division order (including its tiebreakers).
+    groups <- list()
+    walk <- function(node) {
+      name <- node$name %||% ""
+      entries <- node$standings$entries %||% list()
+      if (grepl("^(AFC|NFC) (East|North|South|West)$", name) && length(entries) == 4L) {
+        groups[[name]] <<- list(name = name, teams = lapply(entries, function(entry) {
+          team <- parse_entry(entry)
+          team$sort <- NULL
+          team
+        }))
+      }
+      for (child in node$children %||% list()) walk(child)
+    }
+    walk(result)
+    ids <- unlist(lapply(groups, function(group) lapply(group$teams, function(team) team$abbr)), use.names = FALSE)
+    if (length(groups) == 8L && length(unique(ids[nzchar(ids)])) == 32L) {
+      return(list(season = as.character(season), groups = unname(groups[order(names(groups))])))
+    }
+  }
+  stop("No complete 32-team division standings returned; keeping previous standings")
+}
+
+fetch_nfl_player_leaders <- function() {
+  season <- nfl_regular_season()
+  core <- "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl"
+  payload <- get_json(paste0(core, "/seasons/", season, "/types/2/leaders"))
+  index <- get_json(paste0(espn_site, "football/nfl/teams?limit=50"))
+  teams <- lapply(index$sports[[1]]$leagues[[1]]$teams, function(wrapper) wrapper$team)
+  abbr <- setNames(vapply(teams, function(team) team$abbreviation %||% "", ""), vapply(teams, function(team) as.character(team$id %||% ""), ""))
+  ids <- c("passingYards", "rushingYards", "receivingYards")
+  out <- setNames(vector("list", length(ids)), ids)
+  athletes <- new.env(parent = emptyenv())
+  for (category in payload$categories %||% list()) {
+    key <- category$name %||% ""
+    if (!key %in% ids) next
+    rows <- lapply(head(category$leaders %||% list(), 5L), function(row) {
+      ref <- row$athlete[["$ref"]] %||% ""
+      teamRef <- row$team[["$ref"]] %||% ""
+      id <- sub("^.*/athletes/([0-9]+).*$", "\\1", ref)
+      teamId <- sub("^.*/teams/([0-9]+).*$", "\\1", teamRef)
+      if (!grepl("^[0-9]+$", id) || !teamId %in% names(abbr) || !nzchar(abbr[[teamId]])) return(NULL)
+      if (!exists(id, envir = athletes, inherits = FALSE)) {
+        athlete <- get_json(paste0(core, "/seasons/", season, "/athletes/", id))
+        assign(id, athlete, envir = athletes)
+      }
+      athlete <- get(id, envir = athletes, inherits = FALSE)
+      name <- athlete$displayName %||% athlete$fullName %||% athlete$shortName %||% ""
+      value <- suppressWarnings(as.numeric(row$value %||% NA))
+      if (!nzchar(name) || !is.finite(value)) return(NULL)
+      list(id = id, name = name, abbr = unname(abbr[[teamId]]), value = value,
+           displayValue = row$displayValue %||% as.character(value),
+           headshot = paste0("https://a.espncdn.com/i/headshots/nfl/players/full/", id, ".png"))
+    })
+    out[[key]] <- Filter(Negate(is.null), rows)
+  }
+  if (any(lengths(out) < 5L)) stop("NFL player leader feed is incomplete; keeping previous leaderboards")
+  list(season = season, categories = out)
+}
+
 # College football and basketball: the AP Top 25 poll.
 fetch_rankings <- function(sport_path) {
   d <- get_json(paste0(espn_site, sport_path, "/rankings"))
@@ -808,7 +879,8 @@ refresh_college_team_catalog <- function(file_name, sport_path, hours = 24) {
 day_offsets <- c(-1, 0, 1, 2)
 
 run_section("nfl",           function() fetch_scores("football/nfl"))
-run_section("nfl_standings", function() fetch_standings("football/nfl", level = 3))
+run_section("nfl_standings", fetch_nfl_standings)
+run_section("nfl_leaders", fetch_nfl_player_leaders)
 
 run_section("nba",           function() fetch_scores("basketball/nba", offsets = day_offsets))
 run_section("nba_standings", function() fetch_standings("basketball/nba"))
@@ -997,18 +1069,19 @@ run_section("golf", fetch_golf)
 
 # ---- NFL team pages --------------------------------------------------------
 # Browsers can be blocked from reading some ESPN team endpoints directly.
-# Build one local cache for all 32 teams instead. It refreshes twice per day,
-# rather than on every five-minute score update, to keep requests reasonable.
+# Build one local cache for all 32 teams instead. Refresh at most every three hours
+# rather than on every score update, to keep requests reasonable.
 
-nfl_team_cache_is_fresh <- function(hours = 12) {
+nfl_team_cache_is_fresh <- function(hours = 3) {
   path <- file.path("data", "nfl_teams.json")
   if (!file.exists(path)) return(FALSE)
   cached <- tryCatch(fromJSON(path, simplifyVector = FALSE), error = function(e) NULL)
   stamp <- cached$updated %||% NULL
   if (is.null(stamp)) return(FALSE)
   entries <- cached$data$teams %||% list()
-  # Refresh older caches once so the league page receives team player leaders.
-  if (!length(entries) || !any(vapply(entries, function(x) !is.null(x$leaders), logical(1)))) return(FALSE)
+  if (length(entries) != 32L ||
+      as.integer(cached$data$season %||% 0) != nfl_regular_season() ||
+      !all(vapply(entries, function(x) length(x$stats$splits$categories %||% list()) > 0L, logical(1)))) return(FALSE)
   then <- as.POSIXct(stamp, format = "%Y-%m-%dT%H:%M:%SZ", tz = "UTC")
   !is.na(then) && as.numeric(difftime(Sys.time(), then, units = "hours")) < hours
 }
@@ -1028,8 +1101,9 @@ fetch_nfl_team_cache <- function() {
 
   index <- get_json(paste0(espn_site, "football/nfl/teams?limit=50"))
   wrappers <- index$sports[[1]]$leagues[[1]]$teams %||% list()
-  season <- as.integer(format(Sys.Date(), "%Y"))
-  if (as.integer(format(Sys.Date(), "%m")) < 3) season <- season - 1L
+  season <- nfl_regular_season()
+  previous <- tryCatch(fromJSON("data/nfl_teams.json", simplifyVector = FALSE)$data,
+                       error = function(e) NULL)
   teams_out <- list()
 
   for (wrapper in wrappers) {
@@ -1046,18 +1120,22 @@ fetch_nfl_team_cache <- function() {
     depth <- safe_json(paste0("https://sports.core.api.espn.com/v2/sports/football/leagues/nfl/seasons/",
                               season, "/teams/", id, "/depthcharts"))
     roster <- safe_json(paste0(espn_site, "football/nfl/teams/", id, "/roster"))
-    leaders <- safe_json(paste0(espn_site, "football/nfl/teams/", id, "/leaders"))
+    prior <- if (as.integer(previous$season %||% 0) == season) previous$teams[[abbr]] else NULL
 
     if (!is.null(schedule$team)) {
       team$recordSummary <- schedule$team$recordSummary %||% ""
       team$standingSummary <- schedule$team$standingSummary %||% team$standingSummary %||% ""
       team$logo <- schedule$team$logo %||% team$logo %||% ""
     }
-    teams_out[[abbr]] <- list(team = team, schedule = schedule, stats = stats,
-                              depth = depth, roster = roster, leaders = leaders)
+    if (!length(stats$splits$categories %||% list())) stats <- prior$stats
+    teams_out[[abbr]] <- list(team = team, schedule = schedule %||% prior$schedule, stats = stats,
+                              depth = depth %||% prior$depth, roster = roster %||% prior$roster,
+                              leaders = prior$leaders)
   }
 
-  if (length(teams_out) == 0) stop("ESPN returned no NFL teams")
+  if (length(teams_out) != 32L || !all(vapply(teams_out, function(x) length(x$stats$splits$categories %||% list()) > 0L, logical(1)))) {
+    stop("NFL team statistics incomplete; keeping previous cache")
+  }
   out <- list(
     updated = format(Sys.time(), tz = "UTC", "%Y-%m-%dT%H:%M:%SZ"),
     data = list(season = season, teams = teams_out)

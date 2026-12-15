@@ -1221,21 +1221,47 @@ function nflTeamPlayerLeader(entry, pattern) {
 }
 
 function nflTeamStatNumber(entry, names, pathTest) {
-  return findTeamNumber(flattenTeamStats((entry && entry.stats) || {}, "", []), names, pathTest);
+  const stats = flattenTeamStats(entry?.stats || {}, "", []);
+  const find = (keys, group) => {
+    const norm = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+    for (const key of keys) {
+      const hits = stats.filter((row) => (!group || group.test(row.path)) && norm(row.name) === norm(key));
+      for (const hit of hits) {
+        const raw = hit.rawValue ?? hit.value;
+        if (raw == null || String(raw).trim() === "") continue;
+        const value = Number(String(raw).replace(/,/g, ""));
+        if (Number.isFinite(value)) return value;
+      }
+    }
+    return null;
+  };
+  if (names[0] === "takeaways") {
+    const supplied = find(names, pathTest);
+    if (supplied != null) return supplied;
+    const diff = find(["turnOverDifferential"], /\bmiscellaneous\b/i);
+    const lost = find(["fumblesLost"], /\bgeneral\b/i);
+    const picks = find(["interceptions"], /\bpassing\b/i);
+    // Takeaways minus giveaways equals turnover differential.
+    return [diff, lost, picks].every(Number.isFinite) && diff + lost + picks >= 0 ? diff + lost + picks : null;
+  }
+  const value = find(names, pathTest);
+  // The API can supply a zero placeholder for opponent yardage.
+  return names[0] === "totalYardsAllowed" && !(value > 0) ? null : value;
 }
 
-function renderNFLSeasonLeaders(cache) {
+function renderNFLSeasonLeaders(cache, playerCache) {
   const teams = cache && cache.data && cache.data.teams || {};
   const entries = Object.keys(teams).map((abbr) => ({ abbr: abbr, entry: teams[abbr] }));
-  if (!entries.length) return "";
+  if (!entries.length && !playerCache?.data?.categories) return "";
 
   const playerGroups = [
-    { label: "QB", title: "Passing yards", pattern: /pass[^ ]*yard|passing yards|passing.*yard/i },
-    { label: "RB", title: "Rushing yards", pattern: /rush[^ ]*yard|rushing yards|rushing.*yard/i },
-    { label: "WR", title: "Receiving yards", pattern: /receiv[^ ]*yard|receiving yards|receiving.*yard/i }
+    { key:"passingYards", label: "QB", title: "Passing yards", pattern: /pass[^ ]*yard|passing yards|passing.*yard/i },
+    { key:"rushingYards", label: "RB", title: "Rushing yards", pattern: /rush[^ ]*yard|rushing yards|rushing.*yard/i },
+    { key:"receivingYards", label: "WR", title: "Receiving yards", pattern: /receiv[^ ]*yard|receiving yards|receiving.*yard/i }
   ];
   const playerHtml = playerGroups.map((group) => {
-    const leaders = entries.map(({ abbr, entry }) => {
+    const official = playerCache?.data?.categories?.[group.key];
+    const leaders = Array.isArray(official) && official.length ? official.slice(0, 5) : entries.map(({ abbr, entry }) => {
       const lead = nflTeamPlayerLeader(entry, group.pattern);
       if (!lead) return null;
       const athlete = lead.athlete || {};
@@ -1251,12 +1277,13 @@ function renderNFLSeasonLeaders(cache) {
   }).join("");
 
   const teamMetrics = [
-    { section: "Offensive leaders", label: "Total yards", names: ["totalYards", "totalOffensiveYards", "offensiveYards"], path: /offen|team|general/i, low: false },
+    { section: "Offensive leaders", label: "Total yards", names: ["netTotalYards", "totalYards", "totalOffensiveYards", "offensiveYards"], path: /passing|offen|team|general/i, low: false },
     { section: "Offensive leaders", label: "Passing yards", names: ["passingYards", "netPassingYards"], path: /offen|team|pass/i, low: false },
     { section: "Offensive leaders", label: "Rushing yards", names: ["rushingYards", "totalRushingYards"], path: /offen|team|rush/i, low: false },
     { section: "Defensive leaders", label: "Yards allowed", names: ["totalYardsAllowed", "yardsAllowed", "opponentTotalYards"], path: /defen|opponent/i, low: true },
+    { section: "Defensive leaders", label: "Points allowed", names: ["pointsAllowed"], path: /defen|opponent/i, low: true },
     { section: "Defensive leaders", label: "Sacks", names: ["sacks", "totalSacks"], path: /defen/i, low: false },
-    { section: "Defensive leaders", label: "Turnovers", names: ["takeaways", "totalTakeaways", "turnoversForced"], path: /defen|opponent/i, low: false }
+    { section: "Defensive leaders", label: "Takeaways", names: ["takeaways", "totalTakeaways", "turnoversForced"], path: /defen|opponent/i, low: false }
   ];
   const teamSections = ["Offensive leaders", "Defensive leaders"].map((section) => {
     const metrics = teamMetrics.filter((metric) => metric.section === section).map((metric) => {
@@ -1270,15 +1297,18 @@ function renderNFLSeasonLeaders(cache) {
         return '<div><b>' + (index + 1) + '</b>' + (logo ? '<img src="' + esc(logo) + '" alt="">' : '') +
           '<button type="button" class="team-link" data-team="' + esc(row.abbr) + '" data-team-sport="nfl"><span class="team-name">' +
           esc(team.shortDisplayName || team.name || row.abbr) + '</span></button><strong>' + esc(Number(row.value).toLocaleString()) + '</strong></div>';
-      }).join("") : '<p class="muted small">Updating</p>') + '</div>';
+      }).join("") : '<p class="muted small">Not available from the feed</p>') + '</div>';
     }).join("");
     return '<div class="team-leader-group"><h3>' + esc(section) + '</h3><div class="team-leader-grid">' + metrics + '</div></div>';
   }).join("");
 
   const open = window.matchMedia && window.matchMedia("(min-width: 721px)").matches ? " open" : "";
-  return '<section class="card nfl-season-leaders"><details' + open + '><summary>Season leaders</summary><h3>Player leaders</h3>' +
+  return '<section class="card nfl-season-leaders"><details' + open + '><summary>Season leaders' +
+    (playerCache?.data?.season ? ' · ' + esc(playerCache.data.season) : '') + '</summary><h3>Player leaders</h3>' +
+    (playerCache?.updated ? '<p class="muted small">Player data changed ' + esc(timeAgo(playerCache.updated)) + '</p>' : '') +
     '<div class="player-leader-grid">' + playerHtml + '</div><div class="team-leaders-wrap">' + teamSections + '</div>' +
-    '<p class="muted small">NFL regular-season totals. Yards allowed ranks the lowest total first.</p></details></section>';
+    '<p class="muted small">NFL regular-season totals. Yards and points allowed rank lowest first.' +
+    (cache?.updated ? ' Team data checked ' + esc(timeAgo(cache.updated)) + '.' : '') + '</p></details></section>';
 }
 
 function renderRankings(data, sportId, scoreLogos) {
@@ -1690,7 +1720,7 @@ function renderSoccerTable(data, sportId, scoreLogos) {
   return '<section class="card"><details' + open + '><summary>League table' + season + "</summary>" + body + "</details></section>";
 }
 
-function renderLeague(sport, scores, extra, nflTeams) {
+function renderLeague(sport, scores, extra, nflTeams, nflLeaders) {
   let html = sideSwitch(sport);
   if (isCollegeHoops(sport.id)) html += '<div class="college-league-bar"><span>Campus Hoops</span>' +
     '<button type="button" class="edition-text-button" data-college-directory>Browse teams <span aria-hidden="true">→</span></button></div>';
@@ -1710,9 +1740,10 @@ function renderLeague(sport, scores, extra, nflTeams) {
     }));
     if (sport.extraType === "rankings") html += renderRankings(extra.data, sport.id, scoreLogos);
     else if (sport.extraType === "table") html += renderSoccerTable(extra.data, sport.id, scoreLogos);
-    else html += renderStandings(extra.data, sport.id, scoreLogos);
+    else html += (sport.id === "nfl" && extra.updated ? '<p class="muted small">Standings data changed ' + esc(timeAgo(extra.updated)) + '</p>' : '') +
+      renderStandings(extra.data, sport.id, scoreLogos);
   }
-  if (sport.id === "nfl" && nflTeams) html += renderNFLSeasonLeaders(nflTeams);
+  if (sport.id === "nfl") html += renderNFLSeasonLeaders(nflTeams, nflLeaders);
   html += '</aside></div>';
   return html;
 }
@@ -3873,7 +3904,7 @@ async function show() {
     }
 
     const requests = [getJson(sport.scores), getJson(sport.extra)];
-    if (sport.id === "nfl") requests.push(getJson("data/nfl_teams.json"));
+    if (sport.id === "nfl") requests.push(getJson("data/nfl_teams.json"), getJson("data/nfl_leaders.json"));
     const results = await Promise.allSettled(requests);
     if (current !== sport.id || detail) return;
     const scores = results[0].status === "fulfilled" ? results[0].value : null;
@@ -3882,7 +3913,11 @@ async function show() {
     if (!scores && !extra) throw new Error("no data");
     loaded[sport.id] = { scores: scores, extra: extra };
     const shown = scores ? { updated: scores.updated, data: { games: mergedGames(sport.id, scores) } } : null;
-    view.innerHTML = renderLeague(sport, shown, extra, nflTeams);
+    const nflLeaders = results[3]?.status === "fulfilled" ? results[3].value : null;
+    const nflSeason = sport.id === "nfl" ? String(extra?.data?.season || "").match(/\b20\d\d\b/)?.[0] : null;
+    const sameSeason = (payload) => !nflSeason || !payload?.data?.season || String(payload.data.season) === nflSeason;
+    view.innerHTML = renderLeague(sport, shown, extra,
+      sameSeason(nflTeams) ? nflTeams : null, sameSeason(nflLeaders) ? nflLeaders : null);
     updatedEl.textContent = scores && scores.updated ? "Scores changed " + timeAgo(scores.updated) : "";
     refreshLive(); // if a game is on, grab fresher scores right away
   } catch (err) {
