@@ -1156,7 +1156,7 @@ function teamCrestFallbacks(sportId, team) {
   return folder && key ? ["https://a.espncdn.com/i/teamlogos/" + folder + "/500/" + key + ".png"] : [];
 }
 
-function renderStandings(data, sportId, scoreLogos) {
+function renderStandings(data, sportId, scoreLogos, alwaysVisible = false) {
   const groups = (data && data.groups) || [];
   if (!groups.length) return "";
   const season = data.season ? " &middot; " + esc(data.season) : "";
@@ -1192,6 +1192,7 @@ function renderStandings(data, sportId, scoreLogos) {
       '<div class="standings-scroll">' + table(headers, rows).replace('<table>', '<table class="standings-table">') + '</div>';
   }).join("");
 
+  if (alwaysVisible) return body;
   const open = window.matchMedia && window.matchMedia("(min-width: 721px)").matches ? " open" : "";
   return '<section class="card"><details' + open + '><summary>Standings' + season + "</summary>" + body + "</details></section>";
 }
@@ -1720,7 +1721,82 @@ function renderSoccerTable(data, sportId, scoreLogos) {
   return '<section class="card"><details' + open + '><summary>League table' + season + "</summary>" + body + "</details></section>";
 }
 
+const kickoffDesk = { day: null, division: null };
+
+function kickoffStatus(game) {
+  if (game.state === "in") return "Live · " + (game.detail || "In progress");
+  if (game.state === "post") return game.detail || "Final";
+  const start = new Date(game.date);
+  return Number.isFinite(+start) ? start.toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit", timeZoneName:"short"}) : "Time TBD";
+}
+
+function renderKickoffGames(games) {
+  gamesById = Object.fromEntries(games.filter((game) => game.id).map((game) => [game.id, game]));
+  const sorted = games.slice().sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
+  const live = sorted.filter((game) => game.state === "in");
+  const upcoming = sorted.find((game) => game.state === "pre" && Date.parse(game.date) >= Date.now());
+  const featured = live[0] || upcoming || sorted.findLast((game) => game.state === "post") || sorted[0];
+  const days = new Map();
+  sorted.forEach((game) => {
+    const stamp = Date.parse(game.date);
+    const key = Number.isFinite(stamp) ? dayKey(stamp) : "tbd";
+    if (!days.has(key)) days.set(key, { label: Number.isFinite(stamp) ? dayLabel(stamp) : "Date TBD", games: [] });
+    days.get(key).games.push(game);
+  });
+  if (!days.has(kickoffDesk.day)) {
+    const featuredDay = [...days].find(([, group]) => group.games.includes(featured))?.[0];
+    kickoffDesk.day = live.length ? featuredDay : days.has(dayKey(Date.now())) ? dayKey(Date.now()) : featuredDay;
+  }
+  const group = days.get(kickoffDesk.day);
+  const side = (team = {}) => '<span class="kickoff-team">' + crestMark(editionCrests("nfl", team), team.abbr) +
+    '<span><b>' + esc(team.abbr || team.name || "TBD") + '</b>' +
+    (team.record ? '<small>' + esc(team.record) + '</small>' : '') + '</span></span>';
+  const score = featured && featured.state !== "pre" && featured.away?.score !== "" && featured.away?.score != null &&
+    featured.home?.score !== "" && featured.home?.score != null
+    ? esc(featured.away.score) + '<span>–</span>' + esc(featured.home.score) : '<span>vs</span>';
+  return '<header class="kickoff-hero"><p class="kickoff-kicker">NFL · Sunday Edition</p>' +
+    '<h2>The Kickoff Desk</h2><p>Your NFL scoreboard, standings and season leaders.</p>' +
+    (featured ? '<div class="kickoff-feature"><p class="kickoff-kicker">' + esc(kickoffStatus(featured)) + '</p>' +
+      '<div class="kickoff-matchup">' + side(featured.away) + '<strong class="kickoff-score">' + score + '</strong>' +
+      side(featured.home) + '</div>' + (featured.id ? '<button type="button" data-edition-game="' + esc(featured.id) +
+      '" data-sport="nfl">Game Center <span aria-hidden="true">→</span></button>' : '') + '</div>' : '') + '</header>' +
+    '<section class="kickoff-slate" id="kickoff-slate" tabindex="-1" aria-labelledby="kickoff-slate-title">' +
+    (days.size ? '<div class="kickoff-days" role="group" aria-label="Game date">' + [...days].map(([key, day]) =>
+      '<button type="button" data-kickoff-day="' + esc(key) + '" aria-pressed="' + (key === kickoffDesk.day) + '">' +
+      esc(day.label) + ' <small>' + day.games.length + '</small></button>').join("") + '</div>' : '') +
+    '<h3 id="kickoff-slate-title">' + esc(group ? group.label + " · Games" : "NFL schedule") + '</h3>' +
+    (group ? '<div class="game-day-list">' + group.games.map((game) => gameCard(game, !!game.id, "nfl")).join("") + '</div>' :
+      '<p class="muted">No NFL games in the current feed.</p>') + '</section>';
+}
+
+function renderKickoffDesk(scores, extra, nflTeams, nflLeaders) {
+  const games = scores?.data?.games || [];
+  const logos = {};
+  games.forEach((game) => [game.away, game.home].forEach((team) => {
+    if (team?.abbr && team.logo) logos[String(team.abbr).toUpperCase()] = team.logo;
+  }));
+  const groups = extra?.data?.groups || [];
+  if (!groups[kickoffDesk.division]) kickoffDesk.division = 0;
+  const leaders = renderNFLSeasonLeaders(nflTeams, nflLeaders);
+  return '<article class="kickoff-desk"><nav class="kickoff-links" aria-label="NFL page">' +
+    '<button type="button" data-kickoff-jump="kickoff-slate">Games</button>' +
+    '<button type="button" data-kickoff-jump="kickoff-standings">Standings</button>' +
+    '<button type="button" data-kickoff-jump="kickoff-leaders">Leaders</button></nav>' +
+    '<div class="kickoff-layout"><div id="games">' + renderKickoffGames(games) + '</div>' +
+    '<aside class="kickoff-sidebar"><section id="kickoff-standings" tabindex="-1"><h3>Standings</h3>' +
+    (groups.length ? '<label class="sr-only" for="kickoff-division">Division</label><select id="kickoff-division">' +
+      groups.map((group, i) => '<option value="' + i + '"' + (i === kickoffDesk.division ? ' selected' : '') + '>' +
+      esc(group.name || "Group " + (i + 1)) + '</option>').join("") + '</select>' +
+      (extra.updated ? '<p class="muted small">Data changed ' + esc(timeAgo(extra.updated)) + '</p>' : '') +
+      groups.map((group, i) => '<div data-kickoff-division="' + i + '"' + (i === kickoffDesk.division ? '' : ' hidden') + '>' +
+      renderStandings({...extra.data, groups:[{...group, name:""}]}, "nfl", logos, true) + '</div>').join("") :
+      '<p class="muted small">Standings aren’t available yet.</p>') +
+    '</section><section id="kickoff-leaders" tabindex="-1"><h3>League leaders</h3>' +
+    (leaders || '<p class="muted small">Leaders aren’t available yet.</p>') + '</section></aside></div></article>';
+}
+
 function renderLeague(sport, scores, extra, nflTeams, nflLeaders) {
+  if (sport.id === "nfl") return renderKickoffDesk(scores, extra, nflTeams, nflLeaders);
   let html = sideSwitch(sport);
   if (isCollegeHoops(sport.id)) html += '<div class="college-league-bar"><span>Campus Hoops</span>' +
     '<button type="button" class="edition-text-button" data-college-directory>Browse teams <span aria-hidden="true">→</span></button></div>';
@@ -1740,10 +1816,8 @@ function renderLeague(sport, scores, extra, nflTeams, nflLeaders) {
     }));
     if (sport.extraType === "rankings") html += renderRankings(extra.data, sport.id, scoreLogos);
     else if (sport.extraType === "table") html += renderSoccerTable(extra.data, sport.id, scoreLogos);
-    else html += (sport.id === "nfl" && extra.updated ? '<p class="muted small">Standings data changed ' + esc(timeAgo(extra.updated)) + '</p>' : '') +
-      renderStandings(extra.data, sport.id, scoreLogos);
+    else html += renderStandings(extra.data, sport.id, scoreLogos);
   }
-  if (sport.id === "nfl") html += renderNFLSeasonLeaders(nflTeams, nflLeaders);
   html += '</aside></div>';
   return html;
 }
@@ -3676,6 +3750,23 @@ view.addEventListener("click", (event) => {
   }
   const editionGameButton = event.target.closest("[data-edition-game]");
   if (editionGameButton) { openGame(editionGameButton.dataset.editionGame, editionGameButton.dataset.sport); return; }
+  const kickoffDay = event.target.closest("[data-kickoff-day]");
+  if (kickoffDay && current === "nfl" && !detail) {
+    kickoffDesk.day = kickoffDay.dataset.kickoffDay;
+    repaintKickoffGames();
+    return;
+  }
+  const kickoffJump = event.target.closest("[data-kickoff-jump]");
+  if (kickoffJump) {
+    const section = document.getElementById(kickoffJump.dataset.kickoffJump);
+    if (section?.id === "kickoff-leaders") {
+      const details = section.querySelector("details");
+      if (details) details.open = true;
+    }
+    section?.focus({preventScroll:true});
+    section?.scrollIntoView({block:"start"});
+    return;
+  }
   if (event.target.closest("[data-open-today]")) {
     slateOffset = 0; slateState = "all"; slateLeague = "all";
     selectSport("today"); return;
@@ -3821,6 +3912,13 @@ view.addEventListener("keydown", (event) => {
 // ---- tabs and loading -------------------------------------------------------
 
 view.addEventListener("change", (event) => {
+  if (event.target.id === "kickoff-division") {
+    kickoffDesk.division = Number(event.target.value);
+    view.querySelectorAll("[data-kickoff-division]").forEach((panel) => {
+      panel.hidden = Number(panel.dataset.kickoffDivision) !== kickoffDesk.division;
+    });
+    return;
+  }
   if (event.target.id !== "edition-league") return;
   slateLeague = event.target.value;
   paintToday(editionRequests.has(dayKey(+editionDate(slateOffset))));
@@ -3910,7 +4008,7 @@ async function show() {
     const scores = results[0].status === "fulfilled" ? results[0].value : null;
     const extra = results[1].status === "fulfilled" ? results[1].value : null;
     const nflTeams = results[2] && results[2].status === "fulfilled" ? results[2].value : null;
-    if (!scores && !extra) throw new Error("no data");
+    if (!scores && !extra && sport.id !== "nfl") throw new Error("no data");
     loaded[sport.id] = { scores: scores, extra: extra };
     const shown = scores ? { updated: scores.updated, data: { games: mergedGames(sport.id, scores) } } : null;
     const nflLeaders = results[3]?.status === "fulfilled" ? results[3].value : null;
@@ -3989,7 +4087,7 @@ function mergedGames(sportId, scores) {
   const base = (scores && scores.data && scores.data.games) || [];
   const ov = overlay[sportId];
   if (!ov) return base;
-  const fileMs = Date.parse(scores.updated);
+  const fileMs = Date.parse(scores?.updated);
   if (!isNaN(fileMs) && ov.at <= fileMs) return base; // the data file is newer, use it
   const seen = {};
   const out = base.map((g) => { seen[g.id] = true; return ov.games[g.id] || g; });
@@ -4007,6 +4105,14 @@ function anyActive(games) {
     const start = Date.parse(g.date);
     return g.state === "pre" && !isNaN(start) && start - now < 15 * 60 * 1000 && start - now > -3600 * 1000;
   });
+}
+
+function repaintKickoffGames() {
+  const box = document.querySelector(".kickoff-desk #games");
+  if (!box || !loaded.nfl) return;
+  const focusedDay = document.activeElement?.dataset.kickoffDay;
+  box.innerHTML = renderKickoffGames(mergedGames("nfl", loaded.nfl.scores));
+  if (focusedDay) box.querySelector('[data-kickoff-day][aria-pressed="true"]')?.focus({preventScroll:true});
 }
 
 async function refreshLive() {
@@ -4036,7 +4142,10 @@ async function refreshLive() {
     if (current !== sport.id || detail) return; // you moved on while it loaded
     const box = document.getElementById("games");
     if (!box) return;
-    box.innerHTML = renderGames(mergedGames(sport.id, L.scores), sport);
+    if (sport.id === "nfl") {
+      const active = document.activeElement;
+      if (!box.contains(active) || active.matches("[data-kickoff-day]")) repaintKickoffGames();
+    } else box.innerHTML = renderGames(mergedGames(sport.id, L.scores), sport);
     updatedEl.textContent = "Live · " +
       new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
   } catch (err) {
@@ -4058,6 +4167,6 @@ show();
 
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("sw.js").catch(() => { /* app still works without it */ });
+    navigator.serviceWorker.register("sw.js", {updateViaCache:"none"}).catch(() => { /* app still works without it */ });
   });
 }

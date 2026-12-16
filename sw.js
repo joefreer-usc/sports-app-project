@@ -1,11 +1,11 @@
 // Simple service worker: always try the network first, fall back to the
 // last saved copy so the app still opens when you have no signal.
-const CACHE = "sports-hub-sunday-edition-v10";
+const CACHE = "sports-hub-sunday-edition-v11";
 const SHELL = [
   "./",
   "index.html",
-  "style.css",
-  "app.js",
+  "style.css?v=kickoff-1",
+  "app.js?v=kickoff-1",
   "pga-season.js",
   "assets/pga/sunday-cover.webp",
   "manifest.webmanifest",
@@ -29,10 +29,9 @@ self.addEventListener("install", (event) => {
 self.addEventListener("activate", (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
-    )
+      Promise.all(keys.filter((k) => k.startsWith("sports-hub-") && k !== CACHE).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener("fetch", (event) => {
@@ -44,7 +43,7 @@ self.addEventListener("fetch", (event) => {
   // timestamped URL as a separate cache entry.
   if (new URL(event.request.url).searchParams.has("t")) return;
   event.respondWith(
-    fetch(event.request)
+    fetch(event.request, {cache: event.request.mode === "navigate" ? "no-cache" : "default"})
       .then((res) => {
         // Venue art is cached as users visit, not downloaded at install.
         if (res.ok) {
@@ -53,6 +52,8 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(event.request))
+      .catch(async () => (await caches.match(event.request)) ||
+        (event.request.mode === "navigate" ? await caches.match("index.html") : null) ||
+        Response.error())
   );
 });
