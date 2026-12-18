@@ -582,7 +582,7 @@ espn_team_id <- function(team, fallback = "", logo = "") {
 }
 
 # One game -> a small, flat record the website can display.
-parse_event <- function(e) {
+parse_event <- function(e, nfl = FALSE) {
   comp <- e$competitions[[1]]
 
   side <- function(which) {
@@ -597,7 +597,7 @@ parse_event <- function(e) {
     logos <- x$team$logos %||% list()
     logo <- x$team$logo %||% ""
     if (!nzchar(logo) && length(logos) > 0) logo <- logos[[1]]$href %||% ""
-    list(
+    result <- list(
       id     = espn_team_id(x$team, fallback = x$id %||% "", logo = logo),
       name   = x$team$displayName %||% x$team$name %||% "",
       abbr   = x$team$abbreviation %||% "",
@@ -607,9 +607,16 @@ parse_event <- function(e) {
       rank   = rank,
       winner = isTRUE(x$winner)
     )
+    if (nfl) {
+      result$shortName <- x$team$shortDisplayName %||% x$team$name %||% ""
+      result$periods <- lapply(head(x$linescores %||% list(), 6L), function(line) {
+        line$displayValue %||% line$value %||% ""
+      })
+    }
+    result
   }
 
-  list(
+  result <- list(
     id     = as.character(e$id %||% ""),
     date   = e$date %||% "",
     state  = e$status$type$state %||% "",
@@ -617,6 +624,16 @@ parse_event <- function(e) {
     away   = side("away"),
     home   = side("home")
   )
+  if (nfl) {
+    result$venue <- comp$venue$fullName %||% ""
+    address <- comp$venue$address %||% list()
+    parts <- c(address$city, address$state)
+    result$city <- paste(parts[nzchar(parts)], collapse = ", ")
+    odds <- if (length(comp$odds)) comp$odds[[1]] else list()
+    result$spread <- odds$details %||% ""
+    result$total <- odds$overUnder %||% ""
+  }
+  result
 }
 
 fetch_scores <- function(sport_path, query = "", offsets = NULL, extra = "") {
@@ -625,7 +642,7 @@ fetch_scores <- function(sport_path, query = "", offsets = NULL, extra = "") {
     events <- d$events
     if (is.null(events) && length(d$leagues) > 0) events <- d$leagues[[1]]$events
     games <- lapply(events %||% list(), function(e) {
-      tryCatch(parse_event(e), error = function(err) NULL)
+      tryCatch(parse_event(e, nfl = sport_path == "football/nfl"), error = function(err) NULL)
     })
     Filter(Negate(is.null), games)
   }
@@ -779,7 +796,9 @@ fetch_nfl_player_leaders <- function() {
   index <- get_json(paste0(espn_site, "football/nfl/teams?limit=50"))
   teams <- lapply(index$sports[[1]]$leagues[[1]]$teams, function(wrapper) wrapper$team)
   abbr <- setNames(vapply(teams, function(team) team$abbreviation %||% "", ""), vapply(teams, function(team) as.character(team$id %||% ""), ""))
-  ids <- c("passingYards", "rushingYards", "receivingYards")
+  core_ids <- c("passingYards", "rushingYards", "receivingYards")
+  ids <- c(core_ids, "passingTouchdowns", "rushingTouchdowns", "receivingTouchdowns", "receptions")
+  previous <- tryCatch(fromJSON("data/nfl_leaders.json", simplifyVector = FALSE)$data, error = function(err) NULL)
   out <- setNames(vector("list", length(ids)), ids)
   athletes <- new.env(parent = emptyenv())
   for (category in payload$categories %||% list()) {
@@ -792,7 +811,8 @@ fetch_nfl_player_leaders <- function() {
       teamId <- sub("^.*/teams/([0-9]+).*$", "\\1", teamRef)
       if (!grepl("^[0-9]+$", id) || !teamId %in% names(abbr) || !nzchar(abbr[[teamId]])) return(NULL)
       if (!exists(id, envir = athletes, inherits = FALSE)) {
-        athlete <- get_json(paste0(core, "/seasons/", season, "/athletes/", id))
+        athlete <- tryCatch(get_json(paste0(core, "/seasons/", season, "/athletes/", id)), error = function(err) NULL)
+        if (is.null(athlete)) return(NULL)
         assign(id, athlete, envir = athletes)
       }
       athlete <- get(id, envir = athletes, inherits = FALSE)
@@ -803,9 +823,18 @@ fetch_nfl_player_leaders <- function() {
            displayValue = row$displayValue %||% as.character(value),
            headshot = paste0("https://a.espncdn.com/i/headshots/nfl/players/full/", id, ".png"))
     })
-    out[[key]] <- Filter(Negate(is.null), rows)
+    rows <- Filter(Negate(is.null), rows)
+    if (length(rows) > 0L) out[[key]] <- rows
   }
-  if (any(lengths(out) < 5L)) stop("NFL player leader feed is incomplete; keeping previous leaderboards")
+  if (identical(as.character(previous$season), as.character(season))) {
+    for (key in ids) {
+      prior <- previous$categories[[key]]
+      if (!length(out[[key]]) || (key %in% core_ids && length(out[[key]]) < 5L)) {
+        if (length(prior)) out[[key]] <- prior
+      }
+    }
+  }
+  if (any(lengths(out[core_ids]) < 5L)) stop("NFL player leader feed is incomplete; keeping previous leaderboards")
   list(season = season, categories = out)
 }
 
