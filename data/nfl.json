@@ -1,177 +1,47 @@
 {
-  "updated": "2026-12-15T08:01:09Z",
+  "updated": "2026-12-18T08:37:49Z",
   "data": {
     "games": [
       {
-        "id": "401873109",
-        "date": "2026-12-11T01:15Z",
+        "id": "401873124",
+        "date": "2026-12-18T01:15Z",
         "state": "post",
         "detail": "Final",
         "away": {
-          "id": "16",
-          "name": "Minnesota Vikings",
-          "abbr": "MIN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
-          "score": "10",
-          "record": "10-3",
+          "id": "25",
+          "name": "San Francisco 49ers",
+          "abbr": "SF",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
+          "score": "31",
+          "record": "13-1",
           "rank": 0,
           "winner": true
         },
         "home": {
-          "id": "17",
-          "name": "New England Patriots",
-          "abbr": "NE",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png",
-          "score": "9",
-          "record": "7-6",
+          "id": "24",
+          "name": "Los Angeles Chargers",
+          "abbr": "LAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
+          "score": "21",
+          "record": "2-12",
           "rank": 0,
           "winner": false
         }
       },
       {
-        "id": "401873119",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401873125",
+        "date": "2026-12-19T22:00Z",
+        "state": "pre",
+        "detail": "12/19 - 5:00 PM EST",
         "away": {
-          "id": "12",
-          "name": "Kansas City Chiefs",
-          "abbr": "KC",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
-          "score": "20",
-          "record": "9-4",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "4",
-          "name": "Cincinnati Bengals",
-          "abbr": "CIN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
-          "score": "30",
-          "record": "9-4",
-          "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401873110",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "1",
-          "name": "Atlanta Falcons",
-          "abbr": "ATL",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
-          "score": "13",
-          "record": "3-10",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "5",
-          "name": "Cleveland Browns",
-          "abbr": "CLE",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
-          "score": "27",
+          "id": "26",
+          "name": "Seattle Seahawks",
+          "abbr": "SEA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
+          "score": "0",
           "record": "8-5",
           "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401873117",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "10",
-          "name": "Tennessee Titans",
-          "abbr": "TEN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ten.png",
-          "score": "24",
-          "record": "2-11",
-          "rank": 0,
           "winner": false
-        },
-        "home": {
-          "id": "8",
-          "name": "Detroit Lions",
-          "abbr": "DET",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
-          "score": "31",
-          "record": "10-3",
-          "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401873111",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "3",
-          "name": "Chicago Bears",
-          "abbr": "CHI",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png",
-          "score": "29",
-          "record": "11-2",
-          "rank": 0,
-          "winner": true
-        },
-        "home": {
-          "id": "15",
-          "name": "Miami Dolphins",
-          "abbr": "MIA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png",
-          "score": "23",
-          "record": "1-12",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401873112",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "7",
-          "name": "Denver Broncos",
-          "abbr": "DEN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
-          "score": "24",
-          "record": "10-3",
-          "rank": 0,
-          "winner": true
-        },
-        "home": {
-          "id": "20",
-          "name": "New York Jets",
-          "abbr": "NYJ",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
-          "score": "22",
-          "record": "4-9",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401873114",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "11",
-          "name": "Indianapolis Colts",
-          "abbr": "IND",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
-          "score": "27",
-          "record": "4-9",
-          "rank": 0,
-          "winner": true
         },
         "home": {
           "id": "21",
@@ -185,17 +55,173 @@
         }
       },
       {
-        "id": "401873113",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final/OT",
+        "id": "401873126",
+        "date": "2026-12-20T01:20Z",
+        "state": "pre",
+        "detail": "12/19 - 8:20 PM EST",
         "away": {
-          "id": "34",
-          "name": "Houston Texans",
-          "abbr": "HOU",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png",
-          "score": "19",
+          "id": "3",
+          "name": "Chicago Bears",
+          "abbr": "CHI",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png",
+          "score": "0",
+          "record": "11-2",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2",
+          "name": "Buffalo Bills",
+          "abbr": "BUF",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+          "score": "0",
+          "record": "11-2",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873133",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "away": {
+          "id": "15",
+          "name": "Miami Dolphins",
+          "abbr": "MIA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/mia.png",
+          "score": "0",
+          "record": "1-12",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "9",
+          "name": "Green Bay Packers",
+          "abbr": "GB",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
+          "score": "0",
+          "record": "7-6",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873131",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "away": {
+          "id": "11",
+          "name": "Indianapolis Colts",
+          "abbr": "IND",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ind.png",
+          "score": "0",
+          "record": "4-9",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "10",
+          "name": "Tennessee Titans",
+          "abbr": "TEN",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ten.png",
+          "score": "0",
+          "record": "2-11",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873130",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "away": {
+          "id": "5",
+          "name": "Cleveland Browns",
+          "abbr": "CLE",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cle.png",
+          "score": "0",
+          "record": "8-5",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "19",
+          "name": "New York Giants",
+          "abbr": "NYG",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
+          "score": "0",
+          "record": "7-5-1",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873128",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "away": {
+          "id": "33",
+          "name": "Baltimore Ravens",
+          "abbr": "BAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
+          "score": "0",
+          "record": "4-9",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "23",
+          "name": "Pittsburgh Steelers",
+          "abbr": "PIT",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
+          "score": "0",
+          "record": "8-5",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873134",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "away": {
+          "id": "18",
+          "name": "New Orleans Saints",
+          "abbr": "NO",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/no.png",
+          "score": "0",
+          "record": "3-10",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "27",
+          "name": "Tampa Bay Buccaneers",
+          "abbr": "TB",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png",
+          "score": "0",
           "record": "5-8",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873127",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
+        "away": {
+          "id": "1",
+          "name": "Atlanta Falcons",
+          "abbr": "ATL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/atl.png",
+          "score": "0",
+          "record": "3-10",
           "rank": 0,
           "winner": false
         },
@@ -204,24 +230,24 @@
           "name": "Washington Commanders",
           "abbr": "WSH",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/wsh.png",
-          "score": "22",
+          "score": "0",
           "record": "6-6-1",
           "rank": 0,
-          "winner": true
+          "winner": false
         }
       },
       {
-        "id": "401873115",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401873129",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
         "away": {
-          "id": "18",
-          "name": "New Orleans Saints",
-          "abbr": "NO",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/no.png",
-          "score": "35",
-          "record": "3-10",
+          "id": "4",
+          "name": "Cincinnati Bengals",
+          "abbr": "CIN",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/cin.png",
+          "score": "0",
+          "record": "9-4",
           "rank": 0,
           "winner": false
         },
@@ -230,166 +256,166 @@
           "name": "Carolina Panthers",
           "abbr": "CAR",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/car.png",
-          "score": "52",
+          "score": "0",
           "record": "7-6",
           "rank": 0,
-          "winner": true
+          "winner": false
         }
       },
       {
-        "id": "401873116",
-        "date": "2026-12-13T18:00Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401873132",
+        "date": "2026-12-20T18:00Z",
+        "state": "pre",
+        "detail": "12/20 - 1:00 PM EST",
         "away": {
-          "id": "27",
-          "name": "Tampa Bay Buccaneers",
-          "abbr": "TB",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/tb.png",
-          "score": "33",
-          "record": "5-8",
+          "id": "30",
+          "name": "Jacksonville Jaguars",
+          "abbr": "JAX",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
+          "score": "0",
+          "record": "9-4",
           "rank": 0,
-          "winner": true
+          "winner": false
         },
         "home": {
-          "id": "33",
-          "name": "Baltimore Ravens",
-          "abbr": "BAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/bal.png",
-          "score": "32",
+          "id": "34",
+          "name": "Houston Texans",
+          "abbr": "HOU",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/hou.png",
+          "score": "0",
+          "record": "5-8",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873135",
+        "date": "2026-12-20T21:05Z",
+        "state": "pre",
+        "detail": "12/20 - 4:05 PM EST",
+        "away": {
+          "id": "20",
+          "name": "New York Jets",
+          "abbr": "NYJ",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyj.png",
+          "score": "0",
+          "record": "4-9",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "22",
+          "name": "Arizona Cardinals",
+          "abbr": "ARI",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ari.png",
+          "score": "0",
           "record": "4-9",
           "rank": 0,
           "winner": false
         }
       },
       {
-        "id": "401873118",
-        "date": "2026-12-13T21:05Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401873137",
+        "date": "2026-12-20T21:25Z",
+        "state": "pre",
+        "detail": "12/20 - 4:25 PM EST",
         "away": {
-          "id": "24",
-          "name": "Los Angeles Chargers",
-          "abbr": "LAC",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lac.png",
-          "score": "41",
-          "record": "2-11",
+          "id": "7",
+          "name": "Denver Broncos",
+          "abbr": "DEN",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
+          "score": "0",
+          "record": "10-3",
           "rank": 0,
-          "winner": true
+          "winner": false
         },
         "home": {
           "id": "13",
           "name": "Las Vegas Raiders",
           "abbr": "LV",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lv.png",
-          "score": "18",
+          "score": "0",
           "record": "5-8",
           "rank": 0,
           "winner": false
         }
       },
       {
-        "id": "401873120",
-        "date": "2026-12-13T21:25Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401873136",
+        "date": "2026-12-20T21:25Z",
+        "state": "pre",
+        "detail": "12/20 - 4:25 PM EST",
         "away": {
+          "id": "6",
+          "name": "Dallas Cowboys",
+          "abbr": "DAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/dal.png",
+          "score": "0",
+          "record": "5-8",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
           "id": "14",
           "name": "Los Angeles Rams",
           "abbr": "LAR",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/lar.png",
-          "score": "12",
-          "record": "7-6",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "25",
-          "name": "San Francisco 49ers",
-          "abbr": "SF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sf.png",
-          "score": "27",
-          "record": "12-1",
-          "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401873121",
-        "date": "2026-12-13T21:25Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "19",
-          "name": "New York Giants",
-          "abbr": "NYG",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/nyg.png",
-          "score": "10",
-          "record": "7-5-1",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "26",
-          "name": "Seattle Seahawks",
-          "abbr": "SEA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/sea.png",
-          "score": "38",
-          "record": "8-5",
-          "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401873122",
-        "date": "2026-12-14T01:20Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "2",
-          "name": "Buffalo Bills",
-          "abbr": "BUF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
-          "score": "40",
-          "record": "11-2",
-          "rank": 0,
-          "winner": true
-        },
-        "home": {
-          "id": "9",
-          "name": "Green Bay Packers",
-          "abbr": "GB",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
-          "score": "37",
+          "score": "0",
           "record": "7-6",
           "rank": 0,
           "winner": false
         }
       },
       {
-        "id": "401873123",
-        "date": "2026-12-15T01:15Z",
-        "state": "post",
-        "detail": "Final",
+        "id": "401873138",
+        "date": "2026-12-21T01:20Z",
+        "state": "pre",
+        "detail": "12/20 - 8:20 PM EST",
         "away": {
-          "id": "23",
-          "name": "Pittsburgh Steelers",
-          "abbr": "PIT",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/pit.png",
-          "score": "9",
-          "record": "8-5",
+          "id": "8",
+          "name": "Detroit Lions",
+          "abbr": "DET",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/det.png",
+          "score": "0",
+          "record": "10-3",
           "rank": 0,
           "winner": false
         },
         "home": {
-          "id": "30",
-          "name": "Jacksonville Jaguars",
-          "abbr": "JAX",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/jax.png",
-          "score": "27",
+          "id": "16",
+          "name": "Minnesota Vikings",
+          "abbr": "MIN",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/min.png",
+          "score": "0",
+          "record": "10-3",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401873139",
+        "date": "2026-12-22T01:15Z",
+        "state": "pre",
+        "detail": "12/21 - 8:15 PM EST",
+        "away": {
+          "id": "17",
+          "name": "New England Patriots",
+          "abbr": "NE",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/ne.png",
+          "score": "0",
+          "record": "7-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "12",
+          "name": "Kansas City Chiefs",
+          "abbr": "KC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/kc.png",
+          "score": "0",
           "record": "9-4",
           "rank": 0,
-          "winner": true
+          "winner": false
         }
       }
     ]
