@@ -582,7 +582,7 @@ espn_team_id <- function(team, fallback = "", logo = "") {
 }
 
 # One game -> a small, flat record the website can display.
-parse_event <- function(e, nfl = FALSE) {
+parse_event <- function(e, pro_board = FALSE) {
   comp <- e$competitions[[1]]
 
   side <- function(which) {
@@ -607,7 +607,7 @@ parse_event <- function(e, nfl = FALSE) {
       rank   = rank,
       winner = isTRUE(x$winner)
     )
-    if (nfl) {
+    if (pro_board) {
       result$shortName <- x$team$shortDisplayName %||% x$team$name %||% ""
       result$periods <- lapply(head(x$linescores %||% list(), 6L), function(line) {
         line$displayValue %||% line$value %||% ""
@@ -624,7 +624,7 @@ parse_event <- function(e, nfl = FALSE) {
     away   = side("away"),
     home   = side("home")
   )
-  if (nfl) {
+  if (pro_board) {
     result$venue <- comp$venue$fullName %||% ""
     address <- comp$venue$address %||% list()
     parts <- c(address$city, address$state)
@@ -642,7 +642,7 @@ fetch_scores <- function(sport_path, query = "", offsets = NULL, extra = "") {
     events <- d$events
     if (is.null(events) && length(d$leagues) > 0) events <- d$leagues[[1]]$events
     games <- lapply(events %||% list(), function(e) {
-      tryCatch(parse_event(e, nfl = sport_path == "football/nfl"), error = function(err) NULL)
+      tryCatch(parse_event(e, pro_board = sport_path %in% c("football/nfl", "basketball/nba")), error = function(err) NULL)
     })
     Filter(Negate(is.null), games)
   }
@@ -789,27 +789,31 @@ fetch_nfl_standings <- function() {
   stop("No complete 32-team division standings returned; keeping previous standings")
 }
 
-fetch_nfl_player_leaders <- function() {
-  season <- nfl_regular_season()
-  core <- "https://sports.core.api.espn.com/v2/sports/football/leagues/nfl"
+fetch_pro_player_leaders <- function(league, sport, season, aliases, core_ids) {
+  core <- paste0("https://sports.core.api.espn.com/v2/sports/", sport, "/leagues/", league)
   payload <- get_json(paste0(core, "/seasons/", season, "/types/2/leaders"))
-  index <- get_json(paste0(espn_site, "football/nfl/teams?limit=50"))
+  index <- get_json(paste0(espn_site, sport, "/", league, "/teams?limit=50"))
   teams <- lapply(index$sports[[1]]$leagues[[1]]$teams, function(wrapper) wrapper$team)
   abbr <- setNames(vapply(teams, function(team) team$abbreviation %||% "", ""), vapply(teams, function(team) as.character(team$id %||% ""), ""))
-  core_ids <- c("passingYards", "rushingYards", "receivingYards")
-  ids <- c(core_ids, "passingTouchdowns", "rushingTouchdowns", "receivingTouchdowns", "receptions")
-  previous <- tryCatch(fromJSON("data/nfl_leaders.json", simplifyVector = FALSE)$data, error = function(err) NULL)
+  ids <- names(aliases)
+  previous <- tryCatch(fromJSON(file.path("data", paste0(league, "_leaders.json")), simplifyVector = FALSE)$data, error = function(err) NULL)
   out <- setNames(vector("list", length(ids)), ids)
   athletes <- new.env(parent = emptyenv())
   for (category in payload$categories %||% list()) {
-    key <- category$name %||% ""
-    if (!key %in% ids) next
+    source <- category$name %||% ""
+    title <- tolower(category$displayName %||% "")
+    title_alias <- switch(title, "points per game" = "avgPoints", "rebounds per game" = "avgRebounds",
+      "assists per game" = "avgAssists", "steals per game" = "avgSteals", "blocks per game" = "avgBlocks",
+      "3-pointers made per game" = "avgThreePointFieldGoalsMade", "")
+    keys <- ids[vapply(aliases, function(names) source %in% names || (league == "nba" && title_alias %in% names), logical(1))]
+    if (!length(keys)) next
+    key <- keys[[1]]
     rows <- lapply(head(category$leaders %||% list(), 5L), function(row) {
       ref <- row$athlete[["$ref"]] %||% ""
       teamRef <- row$team[["$ref"]] %||% ""
       id <- sub("^.*/athletes/([0-9]+).*$", "\\1", ref)
       teamId <- sub("^.*/teams/([0-9]+).*$", "\\1", teamRef)
-      if (!grepl("^[0-9]+$", id) || !teamId %in% names(abbr) || !nzchar(abbr[[teamId]])) return(NULL)
+      if (!grepl("^[0-9]+$", id)) return(NULL)
       if (!exists(id, envir = athletes, inherits = FALSE)) {
         athlete <- tryCatch(get_json(paste0(core, "/seasons/", season, "/athletes/", id)), error = function(err) NULL)
         if (is.null(athlete)) return(NULL)
@@ -819,9 +823,9 @@ fetch_nfl_player_leaders <- function() {
       name <- athlete$displayName %||% athlete$fullName %||% athlete$shortName %||% ""
       value <- suppressWarnings(as.numeric(row$value %||% NA))
       if (!nzchar(name) || !is.finite(value)) return(NULL)
-      list(id = id, name = name, abbr = unname(abbr[[teamId]]), value = value,
+      list(id = id, name = name, abbr = if (teamId %in% names(abbr)) unname(abbr[[teamId]]) else "", value = value,
            displayValue = row$displayValue %||% as.character(value),
-           headshot = paste0("https://a.espncdn.com/i/headshots/nfl/players/full/", id, ".png"))
+           headshot = paste0("https://a.espncdn.com/i/headshots/", league, "/players/full/", id, ".png"))
     })
     rows <- Filter(Negate(is.null), rows)
     if (length(rows) > 0L) out[[key]] <- rows
@@ -834,8 +838,28 @@ fetch_nfl_player_leaders <- function() {
       }
     }
   }
-  if (any(lengths(out[core_ids]) < 5L)) stop("NFL player leader feed is incomplete; keeping previous leaderboards")
+  if (all(lengths(out[core_ids]) < 1L) || (league == "nfl" && any(lengths(out[core_ids]) < 5L))) {
+    stop("Player leader feed is incomplete; keeping previous leaderboards")
+  }
   list(season = season, categories = out)
+}
+
+fetch_nfl_player_leaders <- function() {
+  core <- c("passingYards", "rushingYards", "receivingYards")
+  ids <- c(core, "passingTouchdowns", "rushingTouchdowns", "receivingTouchdowns", "receptions")
+  fetch_pro_player_leaders("nfl", "football", nfl_regular_season(), setNames(as.list(ids), ids), core)
+}
+
+nba_season_year <- function() {
+  as.integer(format(Sys.Date(), "%Y")) + as.integer(as.integer(format(Sys.Date(), "%m")) >= 7L)
+}
+
+fetch_nba_player_leaders <- function() {
+  aliases <- list(points = c("avgPoints", "pointsPerGame"),
+    rebounds = c("avgRebounds", "reboundsPerGame"), assists = c("avgAssists", "assistsPerGame"),
+    threes = c("avgThreePointFieldGoalsMade", "threePointFieldGoalsMadePerGame", "threePointersMadePerGame"),
+    steals = c("avgSteals", "stealsPerGame"), blocks = c("avgBlocks", "blocksPerGame"))
+  fetch_pro_player_leaders("nba", "basketball", nba_season_year(), aliases, c("points", "rebounds", "assists"))
 }
 
 # College football and basketball: the AP Top 25 poll.
@@ -913,6 +937,7 @@ run_section("nfl_leaders", fetch_nfl_player_leaders)
 
 run_section("nba",           function() fetch_scores("basketball/nba", offsets = day_offsets))
 run_section("nba_standings", function() fetch_standings("basketball/nba"))
+run_section("nba_leaders", fetch_nba_player_leaders)
 
 run_section("mlb",           function() fetch_scores("baseball/mlb", offsets = day_offsets))
 run_section("mlb_standings", function() fetch_standings("baseball/mlb", level = 3))

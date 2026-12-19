@@ -73,7 +73,7 @@ function loadTab() {
   try { saved = localStorage.getItem("sports-hub-tab"); } catch (e) { /* ignore */ }
   const wanted = (location.hash || "").replace("#", "") || saved;
   if (wanted === "live") return "today";
-  return SPORTS.some((s) => s.id === wanted) || ["home", "today", "favorites", "nfl/leaders"].includes(wanted) ? wanted : "home";
+  return SPORTS.some((s) => s.id === wanted) || ["home", "today", "favorites", "nfl/leaders", "nba/leaders"].includes(wanted) ? wanted : "home";
 }
 
 function saveTab(id) {
@@ -1255,20 +1255,50 @@ function nflTeamLeaderRows(cache) {
   });
 }
 
-function renderNFLLeaders(teams, players) {
-  const teamRows = nflTeamLeaderRows(teams);
+function nbaTeamLeaderRows(cache) {
+  return Object.entries(cache?.data?.teams || {}).map(([abbr, entry]) => {
+    const team = entry.team || {};
+    const stats = flattenTeamStats(entry.stats || {}, "", []);
+    const get = (...names) => findTeamNumber(stats, names);
+    const schedule = {events: (entry.schedule?.events || []).filter((event) =>
+      Number(event.seasonType?.type ?? event.seasonType?.id ?? entry.schedule?.season?.type) === 2 &&
+      (!event.season?.year || Number(event.season.year) === Number(cache.data.season)))};
+    const played = completedScheduleStats(schedule, team.id);
+    const accuracy = (made, attempts) => made != null && attempts > 0 ? (made / attempts) * 100 : null;
+    return {abbr, team, values:{
+      points:get("avgPoints") ?? (played.games ? played.pointsFor / played.games : null),
+      fg:accuracy(get("fieldGoalsMade"),get("fieldGoalsAttempted")),
+      three:accuracy(get("threePointFieldGoalsMade"),get("threePointFieldGoalsAttempted")),
+      efg:get("effectiveFGPct"), turnovers:get("avgTotalTurnovers","avgTurnovers"),
+      allowed:played.games ? played.pointsAgainst / played.games : null,
+      margin:played.games ? (played.pointsFor - played.pointsAgainst) / played.games : null,
+      steals:get("avgSteals"), blocks:get("avgBlocks"), rebounds:get("avgDefensiveRebounds")
+    }};
+  });
+}
+
+function renderProLeaders(teams, players, id) {
+  const nba = id === "nba";
+  const board = proBoard(id);
+  const teamRows = nba ? nbaTeamLeaderRows(teams) : nflTeamLeaderRows(teams);
+  const playerMetrics = nba ? [
+    ["points","Points / game"], ["rebounds","Rebounds / game"], ["assists","Assists / game"],
+    ["threes","3-pointers made / game"], ["steals","Steals / game"], ["blocks","Blocks / game"]
+  ] : nflPlayerMetrics;
   const boards = {
-    players: nflPlayerMetrics.map(([key, name]) => ({key, name, unit:"Season total", rows:
+    players: playerMetrics.map(([key, name]) => ({key, name, unit:nba ? "Season average" : "Season total", rows:
       (players?.data?.categories?.[key] || []).filter((row) => row.value != null && row.value !== "" && Number.isFinite(Number(row.value)))
         .slice().sort((a,b) => b.value - a.value).slice(0,5).map((row) => ({
           value:Number(row.value), name:row.name, abbr:row.abbr, id:row.id, headshot:row.headshot
         }))})),
-    offense: [
+    offense: nba ? [["points","Points / game"],["fg","Field goal %",false,"%"],["three","3-point %",false,"%"],
+      ["efg","Effective FG%",false,"%"],["turnovers","Turnovers / game",true]] : [
       ["points", "Points scored / game"], ["total", "Net yards / game"],
       ["pass", "Net passing yards / game"], ["rush", "Rushing yards / game"],
       ["third", "Third-down conversion", false, "%"], ["giveaways", "Giveaways / game", true]
     ],
-    defense: [
+    defense: nba ? [["allowed","Points allowed / game",true],["margin","Point differential / game"],
+      ["steals","Steals / game"],["blocks","Blocks / game"],["rebounds","Defensive rebounds / game"]] : [
       ["allowed", "Points allowed / game", true], ["sacks", "Sacks / game"], ["takeaways", "Takeaways / game"]
     ]
   };
@@ -1281,29 +1311,32 @@ function renderNFLLeaders(teams, players) {
   const renderBoard = (metric) => '<section class="nfl-stat-card"><header><h3>' + esc(metric.name) +
     '</h3><span>' + esc(metric.unit) + '</span></header>' + (metric.rows.length ? '<ol>' +
     metric.rows.map((row) => {
-      const crest = metric.team ? crestMark(editionCrests("nfl", {abbr:row.abbr, logo:teamLogo(row.team)}), row.abbr) :
+      const crest = metric.team ? crestMark(editionCrests(id, {abbr:row.abbr, logo:teamLogo(row.team)}), row.abbr) :
         (row.headshot ? '<img loading="lazy" alt="" data-leader-photo src="' + esc(row.headshot) + '">' : '');
-      const name = metric.team ? '<button type="button" class="team-link" data-team="' + esc(row.abbr) + '" data-team-sport="nfl">' + esc(row.name) + '</button>' :
-        row.id ? '<button type="button" class="nfl-player-link" data-nfl-player="' + esc(row.id) + '" data-player-team="' + esc(row.abbr) + '">' + esc(row.name) + '</button>' : esc(row.name);
+      const name = metric.team ? '<button type="button" class="team-link" data-team="' + esc(row.abbr) + '" data-team-sport="' + id + '">' + esc(row.name) + '</button>' :
+        row.id ? '<button type="button" class="' + id + '-player-link" data-' + id + '-player="' + esc(row.id) + '" data-player-team="' + esc(row.abbr) + '">' + esc(row.name) + '</button>' : esc(row.name);
       const precision = /^(sacks|takeaways|giveaways)$/.test(metric.key) ? 2 : 1;
-      const value = row.value.toLocaleString([], metric.team ? {minimumFractionDigits:precision, maximumFractionDigits:precision} : {});
+      const value = row.value.toLocaleString([], metric.team || nba ? {minimumFractionDigits:precision, maximumFractionDigits:precision} : {});
       const rank = metric.rows.findIndex((item) => item.value === row.value) + 1;
       return '<li><span class="nfl-stat-rank">' + rank + '</span><span class="nfl-stat-portrait">' + crest +
         '</span><span>' + name + (!metric.team && row.abbr ? '<small>' + esc(row.abbr) + '</small>' : '') +
         '</span><strong>' + esc(value + (metric.suffix || "")) + '</strong></li>';
     }).join("") + '</ol>' : '<p>Not available from the feed yet.</p>') + '</section>';
   const filters = {players:"Players", offense:"Team offense", defense:"Team defense"};
-  return '<article class="nfl-board nfl-leaders-page">' + nflNav(true) +
+  const year = Number(players?.data?.season || teams?.data?.season);
+  const season = year ? (nba ? (year - 1) + "–" + String(year).slice(-2) : String(year)) + " " : "";
+  return '<article class="nfl-board nfl-leaders-page">' + nflNav(true, id) +
     '<div class="nfl-leaders-intro"><h3>Season leaders</h3><p>' +
-    esc((players?.data?.season || teams?.data?.season || "") + " regular season · ESPN data").trim() +
+    esc(season + "Regular season · ESPN data") +
     '</p></div><div class="nfl-board-filters" role="group" aria-label="Leaderboard category">' +
     Object.entries(filters).map(([key,name]) => '<button type="button" data-nfl-leader-group="' + key +
-      '" aria-pressed="' + (key === nflBoard.group) + '">' + name + '</button>').join("") + '</div>' +
+      '" aria-pressed="' + (key === board.group) + '">' + name + '</button>').join("") + '</div>' +
     Object.keys(filters).map((key) => '<section class="nfl-stat-grid" data-nfl-stat-panel="' + key + '"' +
-      (key === nflBoard.group ? '' : ' hidden') + '><p class="nfl-leaders-note">' +
+      (key === board.group ? '' : ' hidden') + '><p class="nfl-leaders-note">' +
       (key === "players" ? (players?.updated ? 'Player leader data changed ' + esc(timeAgo(players.updated)) + '.' : 'Player leader data has not been published yet.') :
         (teams?.updated ? 'Team data refreshed ' + esc(timeAgo(teams.updated)) + '. ' : '') +
-        (key === "defense" ? 'Points allowed includes all opponent scoring in completed regular-season games.' : 'Net passing yards accounts for sack yardage.')) +
+        (key === "defense" ? 'Points allowed uses completed regular-season games.' :
+          nba ? 'Effective field goal percentage gives extra weight to made threes.' : 'Net passing yards accounts for sack yardage.')) +
       '</p>' + (key === "players" ? boards.players : teamBoards(boards[key])).map(renderBoard).join("") + '</section>').join("") + '</article>';
 }
 
@@ -1717,11 +1750,15 @@ function renderSoccerTable(data, sportId, scoreLogos) {
 }
 
 const nflBoard = { filter: "all", division: 0, group: "players" };
+const nbaBoard = { filter: "all", division: 0, group: "players" };
+const proBoard = (id) => id === "nba" ? nbaBoard : nflBoard;
+const isProBoard = (id) => id === "nfl" || id === "nba";
 
-function nflNav(leaders = false) {
-  return '<header class="nfl-board-head"><div><img src="assets/logos/nfl.png" alt=""><h2>NFL</h2></div>' +
-    '<nav aria-label="NFL section"><a href="#nfl"' + (!leaders ? ' aria-current="page"' : '') + '>Scoreboard</a>' +
-    '<a href="#nfl/leaders"' + (leaders ? ' aria-current="page"' : '') + '>Leaders</a></nav></header>';
+function nflNav(leaders = false, id = "nfl") {
+  const label = id.toUpperCase();
+  return '<header class="nfl-board-head"><div><img src="assets/logos/' + id + '.png" alt=""><h2>' + label + '</h2></div>' +
+    '<nav aria-label="' + label + ' section"><a href="#' + id + '"' + (!leaders ? ' aria-current="page"' : '') + '>Scoreboard</a>' +
+    '<a href="#' + id + '/leaders"' + (leaders ? ' aria-current="page"' : '') + '>Leaders</a></nav></header>';
 }
 
 function nflScore(value) {
@@ -1729,7 +1766,7 @@ function nflScore(value) {
   return esc(value);
 }
 
-function nflScoreRow(game) {
+function nflScoreRow(game, id) {
   const away = game.away || {};
   const home = game.home || {};
   const started = ["in", "post"].includes(game.state);
@@ -1740,8 +1777,8 @@ function nflScoreRow(game) {
     const won = end && (team.winner || (!other.winner && nflScore(team.score) !== "—" && nflScore(other.score) !== "—" && Number(team.score) > Number(other.score)));
     const name = esc(team.shortName || team.name || team.abbr || "TBD");
     return '<tr' + (won ? ' class="nfl-winner"' : '') + '><th scope="row"><div class="nfl-row-team">' +
-      crestMark(editionCrests("nfl", team), team.abbr) + '<span>' +
-      (team.abbr ? '<button class="team-link" type="button" data-team="' + esc(team.abbr) + '" data-team-sport="nfl">' + name + '</button>' : name) +
+      crestMark(editionCrests(id, team), team.abbr) + '<span>' +
+      (team.abbr ? '<button class="team-link" type="button" data-team="' + esc(team.abbr) + '" data-team-sport="' + id + '">' + name + '</button>' : name) +
       (team.record ? '<small>' + esc(team.record) + '</small>' : '') + '</span></div></th>' +
       labels.map((_, i) => '<td class="nfl-period">' + nflScore(team.periods?.[i]) + '</td>').join("") +
       (started ? '<td class="nfl-total">' + nflScore(team.score) + '</td>' : '') + '</tr>';
@@ -1760,17 +1797,18 @@ function nflScoreRow(game) {
     (info.length ? '<p>' + esc(info.join(" · ")) + '</p>' : '') +
     (odds.length ? '<span class="nfl-market">' + esc(odds.join(" · ")) + '</span>' : '') +
     '</div><div class="nfl-score-actions">' + (game.id ?
-      '<button type="button" data-edition-game="' + esc(game.id) + '" data-sport="nfl">Game Center <span aria-hidden="true">→</span></button>' +
-      (started ? '<button type="button" data-edition-game="' + esc(game.id) + '" data-sport="nfl" data-entry-tab="boxscore">Box Score</button>' : '') : '') +
+      '<button type="button" data-edition-game="' + esc(game.id) + '" data-sport="' + id + '">Game Center <span aria-hidden="true">→</span></button>' +
+      (started ? '<button type="button" data-edition-game="' + esc(game.id) + '" data-sport="' + id + '" data-entry-tab="boxscore">Box Score</button>' : '') : '') +
     '</div></article>';
 }
 
-function renderNFLScoreboard(games) {
+function renderProScoreboard(games, id) {
+  const board = proBoard(id);
   const sorted = games.slice().sort((a, b) => Date.parse(a.date) - Date.parse(b.date));
   gamesById = Object.fromEntries(games.filter((game) => game.id).map((game) => [game.id, game]));
   const filters = {all:"All games", in:"Live", pre:"Upcoming", post:"Final"};
   const groups = new Map();
-  sorted.filter((game) => nflBoard.filter === "all" || game.state === nflBoard.filter).forEach((game) => {
+  sorted.filter((game) => board.filter === "all" || game.state === board.filter).forEach((game) => {
     const stamp = Date.parse(game.date);
     const key = Number.isFinite(stamp) ? dayKey(stamp) : "tbd";
     if (!groups.has(key)) groups.set(key, {
@@ -1779,32 +1817,34 @@ function renderNFLScoreboard(games) {
     });
     groups.get(key).games.push(game);
   });
-  return '<div class="nfl-board-filters" role="group" aria-label="Filter NFL games">' + Object.entries(filters).map(([key, name]) =>
-    '<button type="button" data-nfl-filter="' + key + '" aria-pressed="' + (key === nflBoard.filter) + '">' + name +
+  return '<div class="nfl-board-filters" role="group" aria-label="Filter ' + id.toUpperCase() + ' games">' + Object.entries(filters).map(([key, name]) =>
+    '<button type="button" data-nfl-filter="' + key + '" aria-pressed="' + (key === board.filter) + '">' + name +
     (key === "in" && games.some((g) => g.state === "in") ? ' <span class="nfl-live-dot" aria-hidden="true"></span>' : '') + '</button>').join("") +
     '</div>' + ([...groups.values()].map((day) =>
-      '<section class="nfl-score-day"><h3>' + esc(day.label) + '</h3>' + day.games.map(nflScoreRow).join("") + '</section>').join("") ||
-      '<p class="nfl-board-empty">' + (games.length ? "No " + (nflBoard.filter === "post" ? "completed" : filters[nflBoard.filter].toLowerCase()) + " games in this slate." : "No NFL games in the current feed.") + '</p>');
+      '<section class="nfl-score-day"><h3>' + esc(day.label) + '</h3>' + day.games.map((game) => nflScoreRow(game, id)).join("") + '</section>').join("") ||
+      '<p class="nfl-board-empty">' + (games.length ? "No " + (board.filter === "post" ? "completed" : filters[board.filter].toLowerCase()) + " games in this slate." : "No " + id.toUpperCase() + " games in the current feed.") + '</p>');
 }
 
-function renderNFLBoard(scores, extra) {
+function renderProBoard(scores, extra, id) {
+  const board = proBoard(id);
+  const groupLabel = id === "nba" ? "Conference" : "Division";
   const games = scores?.data?.games || [];
   const groups = extra?.data?.groups || [];
-  if (!groups[nflBoard.division]) nflBoard.division = 0;
-  return '<article class="nfl-board">' + nflNav() +
-    '<div class="nfl-board-layout"><div id="games">' + renderNFLScoreboard(games) + '</div>' +
+  if (!groups[board.division]) board.division = 0;
+  return '<article class="nfl-board">' + nflNav(false, id) +
+    '<div class="nfl-board-layout"><div id="games">' + renderProScoreboard(games, id) + '</div>' +
     '<aside class="nfl-board-standings"><div class="nfl-standings-title"><h3>Standings</h3>' +
-    (groups.length ? '<label class="sr-only" for="nfl-division">Division</label><select id="nfl-division">' +
-      groups.map((group, i) => '<option value="' + i + '"' + (i === nflBoard.division ? ' selected' : '') + '>' +
+    (groups.length ? '<label class="sr-only" for="nfl-division">' + groupLabel + '</label><select id="nfl-division">' +
+      groups.map((group, i) => '<option value="' + i + '"' + (i === board.division ? ' selected' : '') + '>' +
       esc(group.name || "Group " + (i + 1)) + '</option>').join("") + '</select></div>' +
       (extra.updated ? '<p class="muted small">Data changed ' + esc(timeAgo(extra.updated)) + '</p>' : '') +
-      groups.map((group, i) => '<div data-nfl-division="' + i + '"' + (i === nflBoard.division ? '' : ' hidden') + '>' +
-      renderStandings({...extra.data, groups:[{...group, name:""}]}, "nfl", null, true) + '</div>').join("") :
+      groups.map((group, i) => '<div data-nfl-division="' + i + '"' + (i === board.division ? '' : ' hidden') + '>' +
+      renderStandings({...extra.data, groups:[{...group, name:""}]}, id, null, true) + '</div>').join("") :
       '</div><p class="muted small">Standings aren’t available yet.</p>') + '</aside></div></article>';
 }
 
 function renderLeague(sport, scores, extra) {
-  if (sport.id === "nfl") return renderNFLBoard(scores, extra);
+  if (isProBoard(sport.id)) return renderProBoard(scores, extra, sport.id);
   let html = sideSwitch(sport);
   if (isCollegeHoops(sport.id)) html += '<div class="college-league-bar"><span>Campus Hoops</span>' +
     '<button type="button" class="edition-text-button" data-college-directory>Browse teams <span aria-hidden="true">→</span></button></div>';
@@ -2560,7 +2600,7 @@ function renderGameCenter(data, game, sport, controls = {}) {
 function backButton() {
   return '<button type="button" class="back" id="back">&lsaquo; ' +
     (detail?.programParent ? 'Back to team' : detail?.collegeParent?.kind === "college-directory" ? 'Back to teams' :
-      detail?.collegeParent?.game ? 'Back to game' : detail?.returnTo === "nfl/leaders" ? 'Back to leaders' : 'Back to scores') + '</button>';
+      detail?.collegeParent?.game ? 'Back to game' : detail?.returnTo?.endsWith("/leaders") ? 'Back to leaders' : 'Back to scores') + '</button>';
 }
 
 async function showDetail() {
@@ -3648,7 +3688,7 @@ function leaveDetail() {
     show();
     return;
   }
-  if (detail && detail.kind === "nba-player" && detail.teamAbbr) {
+  if (detail && detail.kind === "nba-player" && detail.teamAbbr && returnTo !== "nba/leaders") {
     detail = { sportId: "nba", kind: "nba-team", teamAbbr: detail.teamAbbr, returnTo: "nba" };
     current = "nba";
     view.removeAttribute("data-detail");
@@ -3769,16 +3809,17 @@ view.addEventListener("click", (event) => {
   const editionGameButton = event.target.closest("[data-edition-game]");
   if (editionGameButton) { openGame(editionGameButton.dataset.editionGame, editionGameButton.dataset.sport, editionGameButton.dataset.entryTab); return; }
   const nflFilter = event.target.closest("[data-nfl-filter]");
-  if (nflFilter && current === "nfl" && !detail) {
-    nflBoard.filter = nflFilter.dataset.nflFilter;
-    repaintNFLScoreboard();
+  if (nflFilter && isProBoard(current) && !detail) {
+    proBoard(current).filter = nflFilter.dataset.nflFilter;
+    repaintProScoreboard(current);
     return;
   }
   const leaderGroup = event.target.closest("[data-nfl-leader-group]");
-  if (leaderGroup && current === "nfl/leaders" && !detail) {
-    nflBoard.group = leaderGroup.dataset.nflLeaderGroup;
+  if (leaderGroup && current.endsWith("/leaders") && !detail) {
+    const board = proBoard(current.split("/")[0]);
+    board.group = leaderGroup.dataset.nflLeaderGroup;
     view.querySelectorAll("[data-nfl-leader-group]").forEach((button) => button.setAttribute("aria-pressed", String(button === leaderGroup)));
-    view.querySelectorAll("[data-nfl-stat-panel]").forEach((panel) => { panel.hidden = panel.dataset.nflStatPanel !== nflBoard.group; });
+    view.querySelectorAll("[data-nfl-stat-panel]").forEach((panel) => { panel.hidden = panel.dataset.nflStatPanel !== board.group; });
     return;
   }
   if (event.target.closest("[data-open-today]")) {
@@ -3927,9 +3968,10 @@ view.addEventListener("keydown", (event) => {
 
 view.addEventListener("change", (event) => {
   if (event.target.id === "nfl-division") {
-    nflBoard.division = Number(event.target.value);
+    const board = proBoard(current);
+    board.division = Number(event.target.value);
     view.querySelectorAll("[data-nfl-division]").forEach((panel) => {
-      panel.hidden = Number(panel.dataset.nflDivision) !== nflBoard.division;
+      panel.hidden = Number(panel.dataset.nflDivision) !== board.division;
     });
     return;
   }
@@ -3978,8 +4020,9 @@ async function show() {
   if (current === "home") { await renderHome(); return; }
   if (current === "today") { await renderToday(); return; }
   if (current === "favorites") { await renderFavorites(); return; }
-  const leadersRoute = current === "nfl/leaders";
-  const sport = SPORTS.find((s) => s.id === (leadersRoute ? "nfl" : current));
+  const route = current;
+  const leadersRoute = route.endsWith("/leaders");
+  const sport = SPORTS.find((s) => s.id === route.split("/")[0]);
 
   if (detail && detail.sportId === sport.id) {
     if (detail.kind === "race") await showRace();
@@ -3999,18 +4042,23 @@ async function show() {
   try {
     if (leadersRoute) {
       if (!view.querySelector(".nfl-leaders-page")) {
-        view.innerHTML = '<article class="nfl-board">' + nflNav(true) + '<p class="nfl-board-empty">Loading season leaders…</p></article>';
+        view.innerHTML = '<article class="nfl-board">' + nflNav(true, sport.id) + '<p class="nfl-board-empty">Loading season leaders…</p></article>';
         updatedEl.textContent = "";
       }
       const getOptional = (path) => getJson(path).catch(() => null);
       const [teams, players, standings] = await Promise.all([
-        getOptional("data/nfl_teams.json"), getOptional("data/nfl_leaders.json"), getOptional(sport.extra)]);
-      if (current !== "nfl/leaders" || detail) return;
+        getOptional("data/" + sport.id + "_teams.json"), getOptional("data/" + sport.id + "_leaders.json"), getOptional(sport.extra)]);
+      if (current !== route || detail) return;
+      const normalizeSeason = (value) => {
+        const raw = String(value || "");
+        const year = raw.match(/\b20\d\d\b/)?.[0];
+        return year && sport.id === "nba" && /[-–]/.test(raw) ? String(Number(year) + 1) : year;
+      };
       const season = [standings?.data?.season, players?.data?.season, teams?.data?.season]
-        .map((value) => String(value || "").match(/\b20\d\d\b/)?.[0]).find(Boolean);
-      const sameSeason = (payload) => !season || String(payload?.data?.season) === season;
+        .map(normalizeSeason).filter(Boolean).sort().at(-1);
+      const sameSeason = (payload) => !season || normalizeSeason(payload?.data?.season) === season;
       const focus = document.activeElement?.dataset.nflLeaderGroup;
-      view.innerHTML = renderNFLLeaders(sameSeason(teams) ? teams : null, sameSeason(players) ? players : null);
+      view.innerHTML = renderProLeaders(sameSeason(teams) ? teams : null, sameSeason(players) ? players : null, sport.id);
       if (focus) view.querySelector('[data-nfl-leader-group][aria-pressed="true"]')?.focus({preventScroll:true});
       return;
     }
@@ -4039,14 +4087,14 @@ async function show() {
     if (current !== sport.id || detail) return;
     const scores = results[0].status === "fulfilled" ? results[0].value : null;
     const extra = results[1].status === "fulfilled" ? results[1].value : null;
-    if (!scores && !extra && sport.id !== "nfl") throw new Error("no data");
+    if (!scores && !extra && !isProBoard(sport.id)) throw new Error("no data");
     loaded[sport.id] = { scores: scores, extra: extra };
     const shown = scores ? { updated: scores.updated, data: { games: mergedGames(sport.id, scores) } } : null;
     view.innerHTML = renderLeague(sport, shown, extra);
     updatedEl.textContent = scores && scores.updated ? "Scores changed " + timeAgo(scores.updated) : "";
-    refreshLive(sport.id === "nfl"); // reconcile the NFL snapshot when opening the scoreboard
+    refreshLive(isProBoard(sport.id));
   } catch (err) {
-    if (current !== (leadersRoute ? "nfl/leaders" : sport.id) || detail) return;
+    if (current !== route || detail) return;
     updatedEl.textContent = "";
     view.innerHTML = NO_DATA;
   }
@@ -4139,11 +4187,11 @@ function anyActive(games) {
   });
 }
 
-function repaintNFLScoreboard() {
+function repaintProScoreboard(id) {
   const box = document.querySelector(".nfl-board #games");
-  if (!box || !loaded.nfl) return;
+  if (!box || !loaded[id]) return;
   const focusedFilter = document.activeElement?.dataset.nflFilter;
-  box.innerHTML = renderNFLScoreboard(mergedGames("nfl", loaded.nfl.scores));
+  box.innerHTML = renderProScoreboard(mergedGames(id, loaded[id].scores), id);
   if (focusedFilter) box.querySelector('[data-nfl-filter="' + focusedFilter + '"]')?.focus({preventScroll:true});
 }
 
@@ -4168,15 +4216,15 @@ async function refreshLive(force = false) {
     if (!good.length) return; // ESPN didn't answer; keep what's on screen
 
     const fresh = {};
-    good.forEach((r) => parseEspnScoreboard(r.value, sport.id === "nfl").forEach((g) => { fresh[g.id] = g; }));
+    good.forEach((r) => parseEspnScoreboard(r.value, isProBoard(sport.id)).forEach((g) => { fresh[g.id] = g; }));
     overlay[sport.id] = { at: Date.now(), games: Object.assign({}, (overlay[sport.id] || {}).games, fresh) };
 
     if (current !== sport.id || detail) return; // you moved on while it loaded
     const box = document.getElementById("games");
     if (!box) return;
-    if (sport.id === "nfl") {
+    if (isProBoard(sport.id)) {
       const active = document.activeElement;
-      if (!box.contains(active) || active.matches("[data-nfl-filter]")) repaintNFLScoreboard();
+      if (!box.contains(active) || active.matches("[data-nfl-filter]")) repaintProScoreboard(sport.id);
     } else box.innerHTML = renderGames(mergedGames(sport.id, L.scores), sport);
     updatedEl.textContent = (Object.values(fresh).some((game) => game.state === "in") ? "Live · " : "Scores checked · ") +
       new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit", second: "2-digit" });
