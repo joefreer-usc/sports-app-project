@@ -2552,7 +2552,7 @@ function gameCenterTeams(data, game) {
   return { away: get("away"), home: get("home") };
 }
 
-function renderGameCenterHeader(data, game, sport, compact) {
+function renderGameCenterHeader(data, game, sport, compact, finalNFL = false) {
   const teams = gameCenterTeams(data, game);
   const comp = data.header && data.header.competitions && data.header.competitions[0];
   const status = (comp && comp.status && comp.status.type) || {};
@@ -2572,24 +2572,129 @@ function renderGameCenterHeader(data, game, sport, compact) {
       favoriteButton(sport.id, item, "game-center-favorite") +
       (game.state === "pre" ? '' : '<b class="game-center-score">' + esc(item.score) + '</b>') + '</div>';
   };
-  return '<section class="game-center-hero' + (compact ? ' live-scoreboard' : '') + '"><div class="game-center-kicker"><span>' + esc(sport.side || sport.label) + '</span>' +
+  return '<section class="game-center-hero' + (compact ? ' live-scoreboard' : '') + (finalNFL ? ' nfl-final-header' : '') + '"><div class="game-center-kicker"><span>' + esc(sport.side || sport.label) + '</span>' +
     (live ? '<b><i></i> LIVE</b>' : '') + '</div><div class="game-center-matchup">' + team(teams.away, "away") +
     '<div class="game-center-status"><strong>' + esc(statusText) + '</strong>' + (compact ? '' : '<span>' + esc(date) + '</span>') + '</div>' +
-    team(teams.home, "home") + '</div></section>';
+    team(teams.home, "home") + '</div>' + (finalNFL ? renderLinescore(data) : '') + '</section>';
+}
+
+function nflStandouts(data, game) {
+  const groups = [
+    {key:"passing", label:"Passing", short:"Pass yds", secondary:["TD","PASSINGTOUCHDOWNS"]},
+    {key:"rushing", label:"Rushing", short:"Rush yds", secondary:["CAR","RUSHINGATTEMPTS"]},
+    {key:"receiving", label:"Receiving", short:"Rec yds", secondary:["REC","RECEPTIONS"]}
+  ];
+  const matchup = gameCenterTeams(data, game);
+  return groups.flatMap((category) => {
+    const players = (data.boxscore?.players || []).flatMap((entry) =>
+      (entry.statistics || []).filter((g) => String(g.name || g.type || "").toLowerCase() === category.key).flatMap((g) => {
+        const columns = (g.labels?.length ? g.labels : g.keys || []).map((label) => String(label).toUpperCase());
+        const index = columns.findIndex((label) => /^(YDS|YARDS|PASSINGYARDS|RUSHINGYARDS|RECEIVINGYARDS)$/.test(label));
+        if (index < 0) return [];
+        return (g.athletes || []).flatMap(({athlete, stats}) => {
+          const name = athlete?.displayName || athlete?.shortName;
+          const yards = chartNumber(stats?.[index]);
+          if (!name || !Number.isFinite(yards)) return [];
+          const team = entry.team?.abbreviation || Object.values(matchup).find((t) => t.id && t.id === String(entry.team?.id))?.abbr || "";
+          const values = columns.map((label,i) => ({label, value:stats[i]})).filter((s) => s.value != null && s.value !== "");
+          return [{athlete, name, yards, team, values, home:!!team && team === matchup.home.abbr}];
+        });
+      }));
+    const pick = players.sort((a,b) => b.yards - a.yards)[0];
+    if (!pick) return [];
+    const {athlete, name, yards, team, values, home} = pick;
+    const jersey = athlete.jersey ? "#" + athlete.jersey : team;
+    const second = values.find((s) => category.secondary.includes(s.label));
+    const profile = /^\d+$/.test(String(athlete.id || "")) ?
+      '<button type="button" class="nfl-final-profile" data-nfl-player="' + esc(athlete.id) + '" data-player-team="' + esc(team) +
+      '" aria-label="View profile for ' + esc(name) + '">View profile →</button>' : '';
+    return ['<article class="nfl-final-player' + (home ? ' home' : '') + '"><div class="nfl-final-player-top"><span>' +
+      esc([category.label, team].filter(Boolean).join(" · ")) + '</span><strong>' + esc(jersey) + '</strong></div><h3>' + esc(name) +
+      '</h3><div class="nfl-final-metrics"><span><b>' + esc(yards) + '</b><small>' + category.short + '</small></span>' +
+      (second ? '<span><b>' + esc(second.value) + '</b><small>' + esc(second.label) + '</small></span>' : '') + '</div>' +
+      '<div class="nfl-final-actions"><details><summary>Game stats</summary><dl>' +
+      values.map((stat) => '<div><dt>' + esc(stat.label) + '</dt><dd>' + esc(stat.value) + '</dd></div>').join("") +
+      '</dl></details>' + profile + '</div></article>'];
+  });
+}
+
+function nflFinalProgression(data) {
+  const teams = (data.header?.competitions?.[0]?.competitors || []).slice().sort((a,b) => Number(a.homeAway === "home") - Number(b.homeAway === "home"));
+  const n = teams[0]?.linescores?.length;
+  if (teams.length !== 2 || !n || teams[1]?.linescores?.length !== n) return '<div class="chart-empty">Quarter scoring is not available.</div>';
+  const rows = teams.map((team) => {
+    const totals = [0];
+    for (const line of team.linescores) totals.push(totals.at(-1) + chartNumber(line?.displayValue ?? line?.value));
+    return totals;
+  });
+  if (rows.flat().some((v) => !Number.isFinite(v))) return '<div class="chart-empty">Quarter scoring is not available.</div>';
+  const labels = ["Kickoff", ...Array.from({length:n}, (_,i) => i < 4 ? "Q" + (i+1) : "OT" + (i > 4 ? i-3 : ""))];
+  const names = teams.map((t) => t.team?.abbreviation || "Team");
+  const top = Math.max(10, Math.ceil(Math.max(...rows.flat()) / 10) * 10);
+  const x = (i) => 34 + 346 * i / n;
+  const y = (v) => 125 - v / top * 110;
+  const grid = Array.from({length:5},(_,i) => {
+    const value = top * i / 4;
+    return '<line x1="34" x2="380" y1="' + y(value) + '" y2="' + y(value) + '"/>';
+  }).join("");
+  return '<svg class="nfl-final-plot" viewBox="0 0 400 153" role="img" aria-label="' +
+    esc(names.map((name,i) => name + ' cumulative points: ' + rows[i].slice(1).join(", ")).join("; ")) + '"><g class="nfl-final-gridlines">' + grid +
+    '</g>' + rows.map((row,i) => '<g class="nfl-final-series series-' + i + '"><polyline points="' +
+      row.map((value,j) => x(j) + ',' + y(value)).join(" ") + '"/>' +
+      row.slice(1).map((value,j) => '<circle cx="' + x(j+1) + '" cy="' + y(value) + '" r="3"><title>' +
+        esc(names[i] + ' ' + labels[j+1] + ': ' + value) + '</title></circle>').join("") + '</g>').join("") +
+    labels.map((label,i) => '<text x="' + x(i) + '" y="146" text-anchor="middle">' + label + '</text>').join("") +
+    '</svg><div class="nfl-final-legend">' + names.map((name,i) => '<span class="series-' + i + '">' + esc(name) + '</span>').join("") + '</div>';
+}
+
+function renderNFLFinal(data, game) {
+  const cards = nflStandouts(data, game);
+  return '<div class="nfl-final-overview"><section class="card nfl-final-standouts"><h2>Standout players</h2>' +
+    '<p class="muted">Game leaders by passing, rushing and receiving yards.</p>' +
+    (cards.length ? '<div class="nfl-final-cards">' + cards.join("") + '</div>' :
+      '<div class="chart-empty">Player game stats are not available.</div>') + '</section>' +
+    '<div class="nfl-final-sidebar"><section class="card"><h2>Scoring progression</h2><p class="muted">Quarter-end totals</p>' +
+    nflFinalProgression(data) + '</section><section class="card"><h2>Team comparison</h2>' +
+    nflFinalComparison(data, game) + '</section></div></div>';
+}
+
+function nflFinalComparison(data, game) {
+  const matchup = gameCenterTeams(data, game);
+  const sides = [matchup.away, matchup.home];
+  const teams = sides.map((side) => (data.boxscore?.teams || []).find((entry) =>
+    (side.id && side.id === String(entry.team?.id)) || (side.abbr && side.abbr === entry.team?.abbreviation)));
+  const rows = [["Total yards",["totalYards"]],["Third down",["thirdDownEff","thirdDownEfficiency"]],
+    ["Red-zone TDs",["redZoneAttempts","redZoneEfficiency","redZoneEff"]]].flatMap(([label,keys]) => {
+    const values = teams.map((t) => statValue(flatStats(t).find((stat) => keys.includes(stat.name)) || {}));
+    const read = (value) => {
+      if (!String(value).trim()) return NaN;
+      if (!/[/-]/.test(String(value))) return chartNumber(value);
+      const [made, tries] = String(value).split(/[/-]/).map(chartNumber);
+      return tries > 0 ? made / tries : NaN;
+    };
+    const [a,b] = values.map(read);
+    if (![a,b].every(Number.isFinite)) return [];
+    const max = Math.max(a,b,Number.EPSILON);
+    return ['<div class="nfl-final-compare-row"><b>' + esc(values[0]) + '</b><span>' + label + '</span><b>' + esc(values[1]) +
+      '</b><div><i style="--share:' + (a/max*100) + '%"></i></div><div><i style="--share:' + (b/max*100) + '%"></i></div></div>'];
+  });
+  return rows.length ? '<div class="comparison-chart-head">' + sides.map((s) => '<b>' + esc(s.abbr) + '</b>').join("") +
+    '</div>' + rows.join("") : '<div class="chart-empty">Team comparison data is not available.</div>';
 }
 
 function renderGameCenter(data, game, sport, controls = {}) {
   const isPregame = game.state === "pre";
   const redesigned = game.state === "in" && ["nfl", "nba"].includes(sport.id);
-  const defaultTab = controls.tab || (isPregame || redesigned ? "overview" : "boxscore");
-  let overview = redesigned ? (sport.id === "nfl" ? renderFieldside(data, game) : renderGamePulse(data, game)) :
+  const finalNFL = sport.id === "nfl" && game.state === "post";
+  const defaultTab = controls.tab || (isPregame || redesigned || finalNFL ? "overview" : "boxscore");
+  let overview = finalNFL ? renderNFLFinal(data, game) : redesigned ? (sport.id === "nfl" ? renderFieldside(data, game) : renderGamePulse(data, game)) :
     isPregame ? renderMatchupIntelligence(data, game, sport.id) : renderInteractiveCharts(data, game);
   overview += renderSoccerLineups(data, sport.id);
   const boxscore = redesigned ? renderLiveBoxscore(data, sport.id, controls) : renderBoxscore(data, sport.id);
   const plays = renderPlayByPlay(data, sport.id, redesigned ? controls : null);
   const tab = (id, name) => '<button type="button" data-game-tab="' + id + '" aria-pressed="' + (id === defaultTab) +
     '" class="' + (id === defaultTab ? 'active' : '') + '">' + name + '</button>';
-  return renderGameCenterHeader(data, game, sport, redesigned) +
+  return renderGameCenterHeader(data, game, sport, redesigned, finalNFL) +
     '<nav class="game-center-tabs" aria-label="Game center sections">' +
     tab("overview", "Overview") + tab("boxscore", "Box Score") + tab("plays", "Plays") + '</nav>' +
     '<div class="game-center-panel' + (defaultTab === "overview" ? " active" : "") + '" data-game-panel="overview">' + overview + '</div>' +
@@ -2600,7 +2705,7 @@ function renderGameCenter(data, game, sport, controls = {}) {
 function backButton() {
   return '<button type="button" class="back" id="back">&lsaquo; ' +
     (detail?.programParent ? 'Back to team' : detail?.collegeParent?.kind === "college-directory" ? 'Back to teams' :
-      detail?.collegeParent?.game ? 'Back to game' : detail?.returnTo?.endsWith("/leaders") ? 'Back to leaders' : 'Back to scores') + '</button>';
+      detail?.collegeParent?.game || detail?.gameParent ? 'Back to game' : detail?.returnTo?.endsWith("/leaders") ? 'Back to leaders' : 'Back to scores') + '</button>';
 }
 
 async function showDetail() {
@@ -3570,16 +3675,18 @@ async function showNFLPlayer() {
   updatedEl.textContent = "";
   view.innerHTML = backButton() + '<div class="message">Loading player profile&hellip;</div>';
   try {
-    const cache = await getJson("data/nfl_teams.json");
+    const cache = await getJson("data/nfl_teams.json").catch(() => null);
     const teams = cache && cache.data && cache.data.teams || {};
     let entry = teams[String(d.teamAbbr || "").toUpperCase()];
     if (!entry) {
       entry = Object.keys(teams).map((key) => teams[key]).find((candidate) =>
         !!rosterAthletes(candidate.roster || {})[String(d.playerId)]);
     }
-    if (!entry || !entry.team) throw new Error("Team unavailable");
-    const players = rosterAthletes(entry.roster || {});
-    const player = players[String(d.playerId)] || { id: d.playerId };
+    const gameTeam = d.gameParent && Object.values(gameCenterTeams(d.gameParent.summary || {}, d.gameParent.game))
+      .find((team) => team.abbr && team.abbr === d.teamAbbr);
+    const team = entry?.team || gameTeam || {};
+    const players = rosterAthletes(entry?.roster || {});
+    const player = {...d.playerSeed, ...players[String(d.playerId)], id:d.playerId};
     let profile = {};
     try {
       const response = await fetch("https://site.web.api.espn.com/apis/common/v3/sports/football/nfl/athletes/" +
@@ -3587,7 +3694,8 @@ async function showNFLPlayer() {
       if (response.ok) profile = await response.json();
     } catch (err) { /* cached roster still provides the profile shell */ }
     if (detail !== d) return;
-    view.innerHTML = renderNFLPlayerProfile(player, profile, entry.team);
+    if (!entry && !d.playerSeed && !Object.keys(profile).length) throw new Error("Player unavailable");
+    view.innerHTML = renderNFLPlayerProfile(player, profile, team);
   } catch (err) {
     if (detail !== d) return;
     view.innerHTML = backButton() + '<div class="message">Couldn\'t load this NFL player right now. Run the data workflow once, then refresh.</div>';
@@ -3596,7 +3704,10 @@ async function showNFLPlayer() {
 
 function openNFLPlayer(playerId, teamAbbr) {
   const programParent = detail?.program?.sport === "nfl" ? detail : null;
-  detail = { sportId: "nfl", kind: "nfl-player", playerId: playerId, teamAbbr: teamAbbr, returnTo: current, programParent };
+  const gameParent = detail?.sportId === "nfl" && detail.game ? detail : null;
+  const playerSeed = gameParent?.summary?.boxscore?.players?.flatMap((entry) =>
+    (entry.statistics || []).flatMap((group) => group.athletes || [])).find((row) => String(row.athlete?.id) === String(playerId))?.athlete;
+  detail = { sportId: "nfl", kind: "nfl-player", playerId: playerId, teamAbbr: teamAbbr, returnTo: current, programParent, gameParent, playerSeed };
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
@@ -3661,6 +3772,12 @@ function openProgramGame(id) {
 
 function leaveDetail() {
   const returnTo = detail && detail.returnTo;
+  if (detail?.gameParent) {
+    detail = detail.gameParent;
+    paintGameDetail(detail, SPORTS.find((sport) => sport.id === detail.sportId));
+    view.setAttribute("data-detail", detail.sportId + ":" + detail.id);
+    return;
+  }
   if (detail?.collegeParent) {
     detail = detail.collegeParent;
     view.removeAttribute("data-detail");

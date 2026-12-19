@@ -1534,3 +1534,58 @@ body[data-edition-theme="sunday"] {
   .nfl-row-team button { font-size:.8rem; }
   .nfl-board-head > div, .nfl-board-head nav { gap:.35rem; }
 }
+.game-center-hero.nfl-final-header,
+[data-edition-theme="sunday"] .game-center-hero.nfl-final-header,
+[data-edition-theme="sunday"] .nfl-final-header .game-center-matchup {
+  background: #fff;
+  color: #282026;
+}
+[data-edition-theme="sunday"] .nfl-final-header .game-center-kicker {
+  background: #fff; color: #792941; border-bottom-color: #ded5cd;
+}
+.nfl-final-header .game-center-matchup { padding-block: clamp(.65rem, 2vw, 1.4rem); }
+.nfl-final-header .card { margin: 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; background: #fff; }
+.nfl-final-overview { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+.nfl-final-overview .card { min-width: 0; margin: 0; }
+.nfl-final-overview .card > p { margin: .25rem 0 .85rem; }
+.nfl-final-sidebar { display: grid; min-width: 0; gap: 1rem; }
+.nfl-final-cards { display: grid; gap: .65rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 168px), 1fr)); }
+.nfl-final-player { background: linear-gradient(145deg,#80304b,#411934); color: #fff9f2; border-radius: 11px; padding: .85rem; min-width: 0; }
+.nfl-final-player.home { background: linear-gradient(145deg,#1b6588,#16394f); }
+.nfl-final-player-top { display:flex; align-items:center; justify-content:space-between; gap:.25rem; letter-spacing:.045em; font-size:.73rem; }
+.nfl-final-player-top strong { font-size:clamp(1.25rem,3vw,2.3rem); color:#f8dce5; }
+.nfl-final-player h3 { margin:.75rem 0 .55rem; color: inherit; line-height:1.15; overflow-wrap:anywhere; }
+.nfl-final-metrics { display:flex; gap: .85rem; border-top:1px solid #ffffff45; padding:.55rem 0; }
+.nfl-final-metrics b,.nfl-final-metrics small { display:block; }
+.nfl-final-metrics b { font-size:1.16rem; font-variant-numeric:tabular-nums; }
+.nfl-final-metrics small { color:#fff1ec; }
+.nfl-final-actions { display:flex; flex-direction:column; align-items:flex-start; }
+.nfl-final-actions details { width:100%; }
+.nfl-final-actions summary { cursor:pointer; padding-block:.6rem; font-size:.82rem; }
+.nfl-final-actions dl { margin:.25rem 0; font-size:.82rem; }
+.nfl-final-actions dl div { display:flex; justify-content:space-between; gap:.5rem; padding:.2rem 0; }
+.nfl-final-actions dd { margin:0; }
+.nfl-final-profile { color:inherit; background:#ffffff15; border:1px solid #ffffff70; border-radius:7px; min-height:44px; padding:0 .55rem; font:inherit; font-weight:700; cursor:pointer; margin-top:.3rem; }
+.nfl-final-profile:focus-visible, .nfl-final-actions summary:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+.nfl-final-plot { display:block; width:100%; }
+.nfl-final-gridlines { stroke:var(--line); }
+.nfl-final-plot text { fill:var(--muted); font-size:10px; }
+.nfl-final-series polyline { stroke:currentColor; stroke-width:2.5px; fill:none; }
+.nfl-final-series circle { fill:currentColor; }
+.nfl-final-overview .series-0 { color:#792941; }
+.nfl-final-overview .series-1 { color:#19648b; }
+.nfl-final-legend { display:flex; gap:1rem; justify-content:center; font-size:.78rem; font-weight:700; }
+.nfl-final-legend span::before { content:""; width:.55em; height:.55em; margin-right:.35em; display:inline-block; border-radius:50%; background:currentColor; }
+.nfl-final-compare-row { display:grid; grid-template-columns:1fr auto 1fr; gap:.28rem .65rem; margin:.65rem 0; align-items:center; text-align:center; font-size:.8rem; }
+.nfl-final-compare-row b:first-child { text-align:left; }
+.nfl-final-compare-row b:nth-child(3) { text-align:right; }
+.nfl-final-compare-row div { background:#ece2d9; border-radius:5px; }
+.nfl-final-compare-row div:first-of-type { grid-column:1; }
+.nfl-final-compare-row div:last-of-type { grid-column:3; }
+.nfl-final-compare-row i { display:block; width:var(--share); height:5px; background:#19648b; border-radius:5px; }
+.nfl-final-compare-row div:first-of-type i { background:#792941; margin-left:auto; }
+@media (max-width: 760px) {
+  .nfl-final-overview { grid-template-columns:minmax(0,1fr); }
+  .nfl-final-cards { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:min(76%,220px); overflow:auto; scroll-snap-type:x proximity; padding: .15rem; }
+  .nfl-final-player { scroll-snap-align:start; }
+}
