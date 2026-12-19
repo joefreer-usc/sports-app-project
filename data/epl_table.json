@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19T17:56:20Z",
+  "updated": "2026-12-19T20:47:01Z",
   "data": {
     "season": "2026-27 English Premier League",
     "groups": [
@@ -60,6 +60,32 @@
           },
           {
             "rank": 3,
+            "id": "364",
+            "name": "Liverpool",
+            "abbr": "LIV",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2026-02-18T19:33Z"
+              }
+            ],
+            "played": "16",
+            "won": "8",
+            "drawn": "5",
+            "lost": "3",
+            "gd": "+7",
+            "pts": "29",
+            "note": "Champions League"
+          },
+          {
+            "rank": 4,
             "id": "331",
             "name": "Brighton & Hove Albion",
             "abbr": "BHA",
@@ -85,7 +111,7 @@
             "note": "Champions League"
           },
           {
-            "rank": 4,
+            "rank": 5,
             "id": "357",
             "name": "Leeds United",
             "abbr": "LEE",
@@ -108,32 +134,6 @@
             "lost": "3",
             "gd": "+10",
             "pts": "27",
-            "note": "Champions League"
-          },
-          {
-            "rank": 5,
-            "id": "364",
-            "name": "Liverpool",
-            "abbr": "LIV",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2026-02-18T19:33Z"
-              }
-            ],
-            "played": "15",
-            "won": "7",
-            "drawn": "5",
-            "lost": "3",
-            "gd": "+6",
-            "pts": "26",
             "note": "Europa League"
           },
           {
@@ -310,11 +310,11 @@
                 "lastUpdated": "2024-01-04T17:49Z"
               }
             ],
-            "played": "15",
+            "played": "16",
             "won": "5",
             "drawn": "5",
-            "lost": "5",
-            "gd": "+1",
+            "lost": "6",
+            "gd": "0",
             "pts": "20",
             "note": ""
           },

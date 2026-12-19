@@ -1,38 +1,12 @@
 {
-  "updated": "2026-12-19T17:56:19Z",
+  "updated": "2026-12-19T20:46:56Z",
   "data": {
     "games": [
       {
-        "id": "401874296",
-        "date": "2026-12-19T17:00Z",
-        "state": "in",
-        "detail": "0:21 - 1st",
-        "away": {
-          "id": "2294",
-          "name": "Iowa Hawkeyes",
-          "abbr": "IOWA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
-          "score": "9",
-          "record": "10-2",
-          "rank": 11,
-          "winner": false
-        },
-        "home": {
-          "id": "2633",
-          "name": "Tennessee Volunteers",
-          "abbr": "TENN",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
-          "score": "0",
-          "record": "10-2",
-          "rank": 6,
-          "winner": false
-        }
-      },
-      {
         "id": "401874297",
         "date": "2026-12-19T20:30Z",
-        "state": "pre",
-        "detail": "12/19 - 3:30 PM EST",
+        "state": "in",
+        "detail": "11:23 - 1st",
         "away": {
           "id": "68",
           "name": "Boise State Broncos",
@@ -51,6 +25,32 @@
           "score": "0",
           "record": "10-3",
           "rank": 5,
+          "winner": false
+        }
+      },
+      {
+        "id": "401874296",
+        "date": "2026-12-19T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "2294",
+          "name": "Iowa Hawkeyes",
+          "abbr": "IOWA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+          "score": "25",
+          "record": "11-2",
+          "rank": 11,
+          "winner": true
+        },
+        "home": {
+          "id": "2633",
+          "name": "Tennessee Volunteers",
+          "abbr": "TENN",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
+          "score": "24",
+          "record": "10-3",
+          "rank": 6,
           "winner": false
         }
       },
