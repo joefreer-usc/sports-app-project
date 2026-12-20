@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T14:45:32Z",
+  "updated": "2026-12-20T18:54:57Z",
   "data": {
     "games": [
       {
@@ -2317,120 +2317,16 @@
         }
       },
       {
-        "id": "401920928",
-        "date": "2026-12-20T17:00Z",
-        "state": "pre",
-        "detail": "12/20 - 12:00 PM EST",
-        "away": {
-          "id": "3164",
-          "name": "Central Penn Knights",
-          "abbr": "CPC",
-          "logo": "https://a.espncdn.com/guid/413f9023-af9a-f551-41a6-941f9b0c00b9/logos/default.png",
-          "score": "0",
-          "record": "",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "116",
-          "name": "Mount St. Mary's Mountaineers",
-          "abbr": "MSM",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/116.png",
-          "score": "0",
-          "record": "3-9",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401920779",
-        "date": "2026-12-20T17:00Z",
-        "state": "pre",
-        "detail": "12/20 - 12:00 PM EST",
-        "away": {
-          "id": "2561",
-          "name": "Siena Saints",
-          "abbr": "SIE",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2561.png",
-          "score": "0",
-          "record": "10-3",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2142",
-          "name": "Colgate Raiders",
-          "abbr": "COLG",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
-          "score": "0",
-          "record": "6-6",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401912237",
-        "date": "2026-12-20T17:00Z",
-        "state": "pre",
-        "detail": "12/20 - 12:00 PM EST",
-        "away": {
-          "id": "349",
-          "name": "Army Black Knights",
-          "abbr": "ARMY",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png",
-          "score": "0",
-          "record": "6-7",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "164",
-          "name": "Rutgers Scarlet Knights",
-          "abbr": "RUTG",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
-          "score": "0",
-          "record": "7-4",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401909560",
-        "date": "2026-12-20T17:00Z",
-        "state": "pre",
-        "detail": "12/20 - 12:00 PM EST",
-        "away": {
-          "id": "2441",
-          "name": "New Haven Chargers",
-          "abbr": "NHVN",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png",
-          "score": "0",
-          "record": "6-7",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "103",
-          "name": "Boston College Eagles",
-          "abbr": "BC",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
-          "score": "0",
-          "record": "9-3",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
         "id": "401909703",
         "date": "2026-12-20T18:00Z",
-        "state": "pre",
-        "detail": "12/20 - 1:00 PM EST",
+        "state": "in",
+        "detail": "Halftime",
         "away": {
           "id": "248",
           "name": "Houston Cougars",
           "abbr": "HOU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
-          "score": "0",
+          "score": "48",
           "record": "11-1",
           "rank": 3,
           "winner": false
@@ -2440,7 +2336,111 @@
           "name": "Florida State Seminoles",
           "abbr": "FSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
-          "score": "0",
+          "score": "35",
+          "record": "9-3",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401920928",
+        "date": "2026-12-20T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "3164",
+          "name": "Central Penn Knights",
+          "abbr": "CPC",
+          "logo": "https://a.espncdn.com/guid/413f9023-af9a-f551-41a6-941f9b0c00b9/logos/default.png",
+          "score": "37",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "116",
+          "name": "Mount St. Mary's Mountaineers",
+          "abbr": "MSM",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/116.png",
+          "score": "122",
+          "record": "4-9",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401920779",
+        "date": "2026-12-20T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "2561",
+          "name": "Siena Saints",
+          "abbr": "SIE",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2561.png",
+          "score": "82",
+          "record": "10-4",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2142",
+          "name": "Colgate Raiders",
+          "abbr": "COLG",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
+          "score": "102",
+          "record": "7-6",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401912237",
+        "date": "2026-12-20T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "349",
+          "name": "Army Black Knights",
+          "abbr": "ARMY",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png",
+          "score": "54",
+          "record": "6-8",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "164",
+          "name": "Rutgers Scarlet Knights",
+          "abbr": "RUTG",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/164.png",
+          "score": "85",
+          "record": "8-4",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401909560",
+        "date": "2026-12-20T17:00Z",
+        "state": "in",
+        "detail": "0:34 - 2nd",
+        "away": {
+          "id": "2441",
+          "name": "New Haven Chargers",
+          "abbr": "NHVN",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png",
+          "score": "46",
+          "record": "6-7",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "103",
+          "name": "Boston College Eagles",
+          "abbr": "BC",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
+          "score": "82",
           "record": "9-3",
           "rank": 0,
           "winner": false
@@ -2449,14 +2449,14 @@
       {
         "id": "401923404",
         "date": "2026-12-20T18:00Z",
-        "state": "pre",
-        "detail": "12/20 - 1:00 PM EST",
+        "state": "in",
+        "detail": "Halftime",
         "away": {
           "id": "104",
           "name": "Boston University Terriers",
           "abbr": "BU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/104.png",
-          "score": "0",
+          "score": "48",
           "record": "8-4",
           "rank": 0,
           "winner": false
@@ -2466,7 +2466,7 @@
           "name": "UMass Lowell River Hawks",
           "abbr": "UML",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
-          "score": "0",
+          "score": "30",
           "record": "8-6",
           "rank": 0,
           "winner": false
@@ -2475,14 +2475,14 @@
       {
         "id": "401923313",
         "date": "2026-12-20T18:00Z",
-        "state": "pre",
-        "detail": "12/20 - 1:00 PM EST",
+        "state": "in",
+        "detail": "Halftime",
         "away": {
           "id": "2363",
           "name": "Manhattan Jaspers",
           "abbr": "MAN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2363.png",
-          "score": "0",
+          "score": "28",
           "record": "6-7",
           "rank": 0,
           "winner": false
@@ -2492,7 +2492,7 @@
           "name": "New Hampshire Wildcats",
           "abbr": "UNH",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
-          "score": "0",
+          "score": "23",
           "record": "6-7",
           "rank": 0,
           "winner": false
@@ -2501,14 +2501,14 @@
       {
         "id": "401920910",
         "date": "2026-12-20T18:00Z",
-        "state": "pre",
-        "detail": "12/20 - 1:00 PM EST",
+        "state": "in",
+        "detail": "Halftime",
         "away": {
           "id": "48",
           "name": "Delaware Blue Hens",
           "abbr": "DEL",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png",
-          "score": "0",
+          "score": "34",
           "record": "8-4",
           "rank": 0,
           "winner": false
@@ -2518,7 +2518,7 @@
           "name": "Bryant Bulldogs",
           "abbr": "BRY",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
-          "score": "0",
+          "score": "41",
           "record": "5-8",
           "rank": 0,
           "winner": false
@@ -2527,14 +2527,14 @@
       {
         "id": "401919045",
         "date": "2026-12-20T18:00Z",
-        "state": "pre",
-        "detail": "12/20 - 1:00 PM EST",
+        "state": "in",
+        "detail": "1:56 - 1st",
         "away": {
           "id": "77",
           "name": "Northwestern Wildcats",
           "abbr": "NU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
-          "score": "0",
+          "score": "35",
           "record": "6-6",
           "rank": 0,
           "winner": false
@@ -2544,7 +2544,7 @@
           "name": "Oklahoma State Cowboys",
           "abbr": "OKST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
-          "score": "0",
+          "score": "30",
           "record": "9-3",
           "rank": 0,
           "winner": false
@@ -5369,7 +5369,7 @@
           "abbr": "COLG",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
           "score": "0",
-          "record": "6-6",
+          "record": "7-6",
           "rank": 0,
           "winner": false
         },
@@ -5393,7 +5393,7 @@
           "id": "508",
           "name": "Cornerstone CORNERSTNE",
           "abbr": "CRST",
-          "logo": "",
+          "logo": "https://a.espncdn.com/guid/4b6caac6-cc63-fbc2-6cb2-cace9bbaf555/logos/default.png",
           "score": "0",
           "record": "",
           "rank": 0,
