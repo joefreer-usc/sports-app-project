@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T18:54:54Z",
+  "updated": "2026-12-20T22:01:52Z",
   "data": {
     "games": [
       {
@@ -183,104 +183,128 @@
       {
         "id": "401910149",
         "date": "2026-12-20T20:00Z",
-        "state": "pre",
-        "detail": "12/20 - 3:00 PM EST",
+        "state": "in",
+        "detail": "10:41 - 4th",
         "away": {
           "id": "27",
           "name": "Washington Wizards",
           "abbr": "WSH",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-          "score": "0",
+          "score": "78",
           "record": "10-18",
           "rank": 0,
           "winner": false,
           "shortName": "Wizards",
-          "periods": []
+          "periods": [
+            "33",
+            "16",
+            "26",
+            "3"
+          ]
         },
         "home": {
           "id": "17",
           "name": "Brooklyn Nets",
           "abbr": "BKN",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-          "score": "0",
+          "score": "79",
           "record": "9-18",
           "rank": 0,
           "winner": false,
           "shortName": "Nets",
-          "periods": []
+          "periods": [
+            "28",
+            "23",
+            "28",
+            "0"
+          ]
         },
         "venue": "Barclays Center",
         "city": "Brooklyn, NY",
-        "spread": "BKN -2.5",
-        "total": 222.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910150",
         "date": "2026-12-20T20:30Z",
-        "state": "pre",
-        "detail": "12/20 - 3:30 PM EST",
+        "state": "in",
+        "detail": "9:38 - 3rd",
         "away": {
           "id": "10",
           "name": "Houston Rockets",
           "abbr": "HOU",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
-          "score": "0",
+          "score": "69",
           "record": "21-7",
           "rank": 0,
           "winner": false,
           "shortName": "Rockets",
-          "periods": []
+          "periods": [
+            "32",
+            "27",
+            "10"
+          ]
         },
         "home": {
           "id": "28",
           "name": "Toronto Raptors",
           "abbr": "TOR",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "score": "0",
+          "score": "54",
           "record": "11-16",
           "rank": 0,
           "winner": false,
           "shortName": "Raptors",
-          "periods": []
+          "periods": [
+            "29",
+            "22",
+            "3"
+          ]
         },
         "venue": "Scotiabank Arena",
         "city": "Toronto, ON",
-        "spread": "HOU -9.5",
-        "total": 223.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910151",
         "date": "2026-12-20T21:00Z",
-        "state": "pre",
-        "detail": "12/20 - 4:00 PM EST",
+        "state": "in",
+        "detail": "3:04 - 2nd",
         "away": {
           "id": "21",
           "name": "Phoenix Suns",
           "abbr": "PHX",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-          "score": "0",
+          "score": "41",
           "record": "13-14",
           "rank": 0,
           "winner": false,
           "shortName": "Suns",
-          "periods": []
+          "periods": [
+            "22",
+            "19"
+          ]
         },
         "home": {
           "id": "29",
           "name": "Memphis Grizzlies",
           "abbr": "MEM",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
-          "score": "0",
+          "score": "44",
           "record": "19-10",
           "rank": 0,
           "winner": false,
           "shortName": "Grizzlies",
-          "periods": []
+          "periods": [
+            "23",
+            "21"
+          ]
         },
         "venue": "FedExForum",
         "city": "Memphis, TN",
-        "spread": "MEM -5.5",
-        "total": 220.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910152",
@@ -313,7 +337,7 @@
         },
         "venue": "Rocket Arena",
         "city": "Cleveland, OH",
-        "spread": "CLE -7.5",
+        "spread": "CLE -8.5",
         "total": 237.5
       },
       {
@@ -347,8 +371,8 @@
         },
         "venue": "Kaseya Center",
         "city": "Miami, FL",
-        "spread": "MIA -13.5",
-        "total": 232.5
+        "spread": "MIA -14.5",
+        "total": 233.5
       },
       {
         "id": "401910154",
@@ -382,7 +406,7 @@
         "venue": "State Farm Arena",
         "city": "Atlanta, GA",
         "spread": "OKC -1.5",
-        "total": 228.5
+        "total": 229.5
       },
       {
         "id": "401910155",
@@ -416,7 +440,7 @@
         "venue": "Smoothie King Center",
         "city": "New Orleans, LA",
         "spread": "SA -10.5",
-        "total": 225.5
+        "total": 224.5
       },
       {
         "id": "401910156",
@@ -517,8 +541,8 @@
         },
         "venue": "Intuit Dome",
         "city": "Inglewood, CA",
-        "spread": "IND -5.5",
-        "total": 223.5
+        "spread": "IND -4.5",
+        "total": 224.5
       },
       {
         "id": "401910159",

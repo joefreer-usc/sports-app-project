@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T18:54:57Z",
+  "updated": "2026-12-20T22:01:55Z",
   "data": {
     "games": [
       {
@@ -2317,27 +2317,261 @@
         }
       },
       {
-        "id": "401909703",
-        "date": "2026-12-20T18:00Z",
+        "id": "401920433",
+        "date": "2026-12-20T20:00Z",
+        "state": "in",
+        "detail": "4:17 - 2nd",
+        "away": {
+          "id": "41",
+          "name": "UConn Huskies",
+          "abbr": "CONN",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+          "score": "50",
+          "record": "8-3",
+          "rank": 16,
+          "winner": false
+        },
+        "home": {
+          "id": "258",
+          "name": "Virginia Cavaliers",
+          "abbr": "UVA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+          "score": "60",
+          "record": "11-1",
+          "rank": 10,
+          "winner": false
+        }
+      },
+      {
+        "id": "401919766",
+        "date": "2026-12-20T21:00Z",
         "state": "in",
         "detail": "Halftime",
+        "away": {
+          "id": "161",
+          "name": "Fairleigh Dickinson Knights",
+          "abbr": "FDU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/161.png",
+          "score": "31",
+          "record": "8-4",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "158",
+          "name": "Nebraska Cornhuskers",
+          "abbr": "NEB",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
+          "score": "50",
+          "record": "11-1",
+          "rank": 21,
+          "winner": false
+        }
+      },
+      {
+        "id": "401906858",
+        "date": "2026-12-20T21:00Z",
+        "state": "in",
+        "detail": "Halftime",
+        "away": {
+          "id": "2368",
+          "name": "Marist Red Foxes",
+          "abbr": "MRST",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2368.png",
+          "score": "18",
+          "record": "4-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2633",
+          "name": "Tennessee Volunteers",
+          "abbr": "TENN",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
+          "score": "25",
+          "record": "9-3",
+          "rank": 25,
+          "winner": false
+        }
+      },
+      {
+        "id": "401918062",
+        "date": "2026-12-20T20:00Z",
+        "state": "in",
+        "detail": "3:32 - 2nd",
+        "away": {
+          "id": "2582",
+          "name": "Southern Jaguars",
+          "abbr": "SOU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png",
+          "score": "57",
+          "record": "2-10",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "25",
+          "name": "California Golden Bears",
+          "abbr": "CAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
+          "score": "89",
+          "record": "9-3",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401911259",
+        "date": "2026-12-20T20:00Z",
+        "state": "in",
+        "detail": "1:08 - 2nd",
+        "away": {
+          "id": "2296",
+          "name": "Jackson State Tigers",
+          "abbr": "JKST",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
+          "score": "62",
+          "record": "2-9",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "139",
+          "name": "Saint Louis Billikens",
+          "abbr": "SLU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
+          "score": "75",
+          "record": "8-4",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401925891",
+        "date": "2026-12-20T21:00Z",
+        "state": "in",
+        "detail": "15:43 - 2nd",
+        "away": {
+          "id": "2518",
+          "name": "Regis University Rangers",
+          "abbr": "REGU",
+          "logo": "",
+          "score": "21",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2458",
+          "name": "Northern Colorado Bears",
+          "abbr": "UNCO",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
+          "score": "57",
+          "record": "6-7",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401925835",
+        "date": "2026-12-20T21:00Z",
+        "state": "in",
+        "detail": "Halftime",
+        "away": {
+          "id": "2065",
+          "name": "Bethune-Cookman Wildcats",
+          "abbr": "BCU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
+          "score": "34",
+          "record": "1-10",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "249",
+          "name": "North Texas Mean Green",
+          "abbr": "UNT",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+          "score": "29",
+          "record": "8-4",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401920360",
+        "date": "2026-12-20T21:00Z",
+        "state": "in",
+        "detail": "Halftime",
+        "away": {
+          "id": "94",
+          "name": "Northern Kentucky Norse",
+          "abbr": "NKU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/94.png",
+          "score": "38",
+          "record": "7-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "108",
+          "name": "Harvard Crimson",
+          "abbr": "HARV",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/108.png",
+          "score": "28",
+          "record": "3-8",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401925920",
+        "date": "2026-12-20T21:30Z",
+        "state": "in",
+        "detail": "7:21 - 1st",
+        "away": {
+          "id": "2502",
+          "name": "Portland State Vikings",
+          "abbr": "PRST",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2502.png",
+          "score": "27",
+          "record": "9-4",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2483",
+          "name": "Oregon Ducks",
+          "abbr": "ORE",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
+          "score": "24",
+          "record": "7-5",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401909703",
+        "date": "2026-12-20T18:00Z",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "248",
           "name": "Houston Cougars",
           "abbr": "HOU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
-          "score": "48",
-          "record": "11-1",
+          "score": "81",
+          "record": "12-1",
           "rank": 3,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "52",
           "name": "Florida State Seminoles",
           "abbr": "FSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
-          "score": "35",
-          "record": "9-3",
+          "score": "70",
+          "record": "9-4",
           "rank": 0,
           "winner": false
         }
@@ -2423,15 +2657,15 @@
       {
         "id": "401909560",
         "date": "2026-12-20T17:00Z",
-        "state": "in",
-        "detail": "0:34 - 2nd",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2441",
           "name": "New Haven Chargers",
           "abbr": "NHVN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png",
           "score": "46",
-          "record": "6-7",
+          "record": "6-8",
           "rank": 0,
           "winner": false
         },
@@ -2441,33 +2675,33 @@
           "abbr": "BC",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
           "score": "82",
-          "record": "9-3",
+          "record": "10-3",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401923404",
         "date": "2026-12-20T18:00Z",
-        "state": "in",
-        "detail": "Halftime",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "104",
           "name": "Boston University Terriers",
           "abbr": "BU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/104.png",
-          "score": "48",
-          "record": "8-4",
+          "score": "84",
+          "record": "9-4",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "2349",
           "name": "UMass Lowell River Hawks",
           "abbr": "UML",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
-          "score": "30",
-          "record": "8-6",
+          "score": "61",
+          "record": "8-7",
           "rank": 0,
           "winner": false
         }
@@ -2475,25 +2709,25 @@
       {
         "id": "401923313",
         "date": "2026-12-20T18:00Z",
-        "state": "in",
-        "detail": "Halftime",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2363",
           "name": "Manhattan Jaspers",
           "abbr": "MAN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2363.png",
-          "score": "28",
-          "record": "6-7",
+          "score": "64",
+          "record": "7-7",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "160",
           "name": "New Hampshire Wildcats",
           "abbr": "UNH",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
-          "score": "23",
-          "record": "6-7",
+          "score": "55",
+          "record": "6-8",
           "rank": 0,
           "winner": false
         }
@@ -2501,15 +2735,15 @@
       {
         "id": "401920910",
         "date": "2026-12-20T18:00Z",
-        "state": "in",
-        "detail": "Halftime",
+        "state": "post",
+        "detail": "Final/2OT",
         "away": {
           "id": "48",
           "name": "Delaware Blue Hens",
           "abbr": "DEL",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png",
-          "score": "34",
-          "record": "8-4",
+          "score": "94",
+          "record": "8-5",
           "rank": 0,
           "winner": false
         },
@@ -2518,24 +2752,24 @@
           "name": "Bryant Bulldogs",
           "abbr": "BRY",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
-          "score": "41",
-          "record": "5-8",
+          "score": "99",
+          "record": "6-8",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401919045",
         "date": "2026-12-20T18:00Z",
-        "state": "in",
-        "detail": "1:56 - 1st",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "77",
           "name": "Northwestern Wildcats",
           "abbr": "NU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
-          "score": "35",
-          "record": "6-6",
+          "score": "71",
+          "record": "6-7",
           "rank": 0,
           "winner": false
         },
@@ -2544,24 +2778,24 @@
           "name": "Oklahoma State Cowboys",
           "abbr": "OKST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/197.png",
-          "score": "30",
-          "record": "9-3",
+          "score": "96",
+          "record": "10-3",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401926760",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2329",
           "name": "Lehigh Mountain Hawks",
           "abbr": "LEH",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2329.png",
-          "score": "0",
-          "record": "6-5",
+          "score": "71",
+          "record": "6-6",
           "rank": 0,
           "winner": false
         },
@@ -2570,34 +2804,34 @@
           "name": "Florida International Panthers",
           "abbr": "FIU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2229.png",
-          "score": "0",
-          "record": "7-4",
+          "score": "93",
+          "record": "8-4",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401924848",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "315",
           "name": "Niagara Purple Eagles",
           "abbr": "NIA",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/315.png",
-          "score": "0",
-          "record": "5-7",
+          "score": "79",
+          "record": "6-7",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "2184",
           "name": "Duquesne Dukes",
           "abbr": "DUQ",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png",
-          "score": "0",
-          "record": "8-4",
+          "score": "76",
+          "record": "8-5",
           "rank": 0,
           "winner": false
         }
@@ -2605,15 +2839,15 @@
       {
         "id": "401922026",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "304",
           "name": "Idaho State Bengals",
           "abbr": "IDST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/304.png",
-          "score": "0",
-          "record": "4-8",
+          "score": "68",
+          "record": "4-9",
           "rank": 0,
           "winner": false
         },
@@ -2622,23 +2856,23 @@
           "name": "North Dakota State Bison",
           "abbr": "NDSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
-          "score": "0",
-          "record": "4-11",
+          "score": "89",
+          "record": "5-11",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401920756",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2062",
           "name": "Bethany (WV) Bison",
           "abbr": "BCWV",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2062.png",
-          "score": "0",
+          "score": "71",
           "record": "",
           "rank": 0,
           "winner": false
@@ -2648,34 +2882,34 @@
           "name": "Youngstown State Penguins",
           "abbr": "YSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2754.png",
-          "score": "0",
-          "record": "7-6",
+          "score": "104",
+          "record": "8-6",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401920699",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "261",
           "name": "Vermont Catamounts",
           "abbr": "UVM",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
-          "score": "0",
-          "record": "4-10",
+          "score": "74",
+          "record": "5-10",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "2523",
           "name": "Robert Morris Colonials",
           "abbr": "RMU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2523.png",
-          "score": "0",
-          "record": "3-9",
+          "score": "43",
+          "record": "3-10",
           "rank": 0,
           "winner": false
         }
@@ -2683,15 +2917,15 @@
       {
         "id": "401920243",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2529",
           "name": "Sacred Heart Pioneers",
           "abbr": "SHU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2529.png",
-          "score": "0",
-          "record": "4-8",
+          "score": "63",
+          "record": "4-9",
           "rank": 0,
           "winner": false
         },
@@ -2700,24 +2934,24 @@
           "name": "Dartmouth Big Green",
           "abbr": "DART",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/159.png",
-          "score": "0",
-          "record": "6-6",
+          "score": "89",
+          "record": "7-6",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401916311",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2016",
           "name": "Alcorn State Braves",
           "abbr": "ALCN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2016.png",
-          "score": "0",
-          "record": "0-12",
+          "score": "59",
+          "record": "0-13",
           "rank": 0,
           "winner": false
         },
@@ -2726,24 +2960,24 @@
           "name": "Minnesota Golden Gophers",
           "abbr": "MINN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
-          "score": "0",
-          "record": "8-4",
+          "score": "113",
+          "record": "9-4",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401911207",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2115",
           "name": "Central Connecticut Blue Devils",
           "abbr": "CCSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2115.png",
-          "score": "0",
-          "record": "6-6",
+          "score": "57",
+          "record": "6-7",
           "rank": 0,
           "winner": false
         },
@@ -2752,24 +2986,24 @@
           "name": "Fordham Rams",
           "abbr": "FOR",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2230.png",
-          "score": "0",
-          "record": "11-2",
+          "score": "75",
+          "record": "12-2",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401906789",
         "date": "2026-12-20T19:00Z",
-        "state": "pre",
-        "detail": "12/20 - 2:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2241",
           "name": "Gardner-Webb Runnin' Bulldogs",
           "abbr": "GWEB",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2241.png",
-          "score": "0",
-          "record": "4-9",
+          "score": "50",
+          "record": "4-10",
           "rank": 0,
           "winner": false
         },
@@ -2778,49 +3012,23 @@
           "name": "Georgia Bulldogs",
           "abbr": "UGA",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
-          "score": "0",
-          "record": "9-3",
+          "score": "71",
+          "record": "10-3",
           "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401920433",
-        "date": "2026-12-20T20:00Z",
-        "state": "pre",
-        "detail": "12/20 - 3:00 PM EST",
-        "away": {
-          "id": "41",
-          "name": "UConn Huskies",
-          "abbr": "CONN",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
-          "score": "0",
-          "record": "8-3",
-          "rank": 16,
-          "winner": false
-        },
-        "home": {
-          "id": "258",
-          "name": "Virginia Cavaliers",
-          "abbr": "UVA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
-          "score": "0",
-          "record": "11-1",
-          "rank": 10,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401926014",
         "date": "2026-12-20T20:00Z",
-        "state": "pre",
-        "detail": "12/20 - 3:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2370",
           "name": "UT Southern Firehawks",
           "abbr": "UTSO",
           "logo": "",
-          "score": "0",
+          "score": "49",
           "record": "",
           "rank": 0,
           "winner": false
@@ -2830,218 +3038,10 @@
           "name": "Middle Tennessee Blue Raiders",
           "abbr": "MTSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2393.png",
-          "score": "0",
-          "record": "8-5",
+          "score": "97",
+          "record": "9-5",
           "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401918062",
-        "date": "2026-12-20T20:00Z",
-        "state": "pre",
-        "detail": "12/20 - 3:00 PM EST",
-        "away": {
-          "id": "2582",
-          "name": "Southern Jaguars",
-          "abbr": "SOU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png",
-          "score": "0",
-          "record": "2-10",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "25",
-          "name": "California Golden Bears",
-          "abbr": "CAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
-          "score": "0",
-          "record": "9-3",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401911259",
-        "date": "2026-12-20T20:00Z",
-        "state": "pre",
-        "detail": "12/20 - 3:00 PM EST",
-        "away": {
-          "id": "2296",
-          "name": "Jackson State Tigers",
-          "abbr": "JKST",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
-          "score": "0",
-          "record": "2-9",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "139",
-          "name": "Saint Louis Billikens",
-          "abbr": "SLU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
-          "score": "0",
-          "record": "8-4",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401919766",
-        "date": "2026-12-20T21:00Z",
-        "state": "pre",
-        "detail": "12/20 - 4:00 PM EST",
-        "away": {
-          "id": "161",
-          "name": "Fairleigh Dickinson Knights",
-          "abbr": "FDU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/161.png",
-          "score": "0",
-          "record": "8-4",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "158",
-          "name": "Nebraska Cornhuskers",
-          "abbr": "NEB",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/158.png",
-          "score": "0",
-          "record": "11-1",
-          "rank": 21,
-          "winner": false
-        }
-      },
-      {
-        "id": "401906858",
-        "date": "2026-12-20T21:00Z",
-        "state": "pre",
-        "detail": "12/20 - 4:00 PM EST",
-        "away": {
-          "id": "2368",
-          "name": "Marist Red Foxes",
-          "abbr": "MRST",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2368.png",
-          "score": "0",
-          "record": "4-6",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2633",
-          "name": "Tennessee Volunteers",
-          "abbr": "TENN",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2633.png",
-          "score": "0",
-          "record": "9-3",
-          "rank": 25,
-          "winner": false
-        }
-      },
-      {
-        "id": "401925891",
-        "date": "2026-12-20T21:00Z",
-        "state": "pre",
-        "detail": "12/20 - 4:00 PM EST",
-        "away": {
-          "id": "2518",
-          "name": "Regis University REGIS UNIVERSITY",
-          "abbr": "REGU",
-          "logo": "",
-          "score": "0",
-          "record": "",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2458",
-          "name": "Northern Colorado Bears",
-          "abbr": "UNCO",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
-          "score": "0",
-          "record": "6-7",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401925835",
-        "date": "2026-12-20T21:00Z",
-        "state": "pre",
-        "detail": "12/20 - 4:00 PM EST",
-        "away": {
-          "id": "2065",
-          "name": "Bethune-Cookman Wildcats",
-          "abbr": "BCU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
-          "score": "0",
-          "record": "1-10",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "249",
-          "name": "North Texas Mean Green",
-          "abbr": "UNT",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
-          "score": "0",
-          "record": "8-4",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401920360",
-        "date": "2026-12-20T21:00Z",
-        "state": "pre",
-        "detail": "12/20 - 4:00 PM EST",
-        "away": {
-          "id": "94",
-          "name": "Northern Kentucky Norse",
-          "abbr": "NKU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/94.png",
-          "score": "0",
-          "record": "7-6",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "108",
-          "name": "Harvard Crimson",
-          "abbr": "HARV",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/108.png",
-          "score": "0",
-          "record": "3-8",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401925920",
-        "date": "2026-12-20T21:30Z",
-        "state": "pre",
-        "detail": "12/20 - 4:30 PM EST",
-        "away": {
-          "id": "2502",
-          "name": "Portland State Vikings",
-          "abbr": "PRST",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2502.png",
-          "score": "0",
-          "record": "9-4",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2483",
-          "name": "Oregon Ducks",
-          "abbr": "ORE",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2483.png",
-          "score": "0",
-          "record": "7-5",
-          "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
@@ -3533,7 +3533,7 @@
           "abbr": "FIU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2229.png",
           "score": "0",
-          "record": "7-4",
+          "record": "8-4",
           "rank": 0,
           "winner": false
         }
@@ -5197,7 +5197,7 @@
           "abbr": "UNH",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
           "score": "0",
-          "record": "6-7",
+          "record": "6-8",
           "rank": 0,
           "winner": false
         }
@@ -5213,7 +5213,7 @@
           "abbr": "SHU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2529.png",
           "score": "0",
-          "record": "4-8",
+          "record": "4-9",
           "rank": 0,
           "winner": false
         },
@@ -6133,7 +6133,7 @@
           "abbr": "FSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
           "score": "0",
-          "record": "9-3",
+          "record": "9-4",
           "rank": 0,
           "winner": false
         }
@@ -6383,7 +6383,7 @@
           "abbr": "BRY",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
           "score": "0",
-          "record": "5-8",
+          "record": "6-8",
           "rank": 0,
           "winner": false
         },
@@ -6575,7 +6575,7 @@
           "abbr": "BC",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
           "score": "0",
-          "record": "9-3",
+          "record": "10-3",
           "rank": 0,
           "winner": false
         }
@@ -6877,7 +6877,7 @@
           "abbr": "LEH",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2329.png",
           "score": "0",
-          "record": "6-5",
+          "record": "6-6",
           "rank": 0,
           "winner": false
         },
@@ -7111,7 +7111,7 @@
           "abbr": "NDSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
           "score": "0",
-          "record": "4-11",
+          "record": "5-11",
           "rank": 0,
           "winner": false
         },
