@@ -2573,33 +2573,44 @@ function renderInteractiveCharts(data, game) {
 }
 
 function soccerLineupGroups(data) {
-  const raw = Array.isArray(data.rosters) ? data.rosters : (Array.isArray(data.lineups) ? data.lineups : []);
+  const raw = [data.rosters,data.lineups].find(group=>Array.isArray(group) && group.length) || [];
   return raw.map((group) => {
     const team = group.team || {};
-    const entries = group.roster || group.athletes || group.players || [];
+    const entries = [group.roster,group.athletes,group.players].find(Array.isArray) || [];
     const players = entries.map((entry) => {
       const athlete = entry.athlete || entry.player || entry;
       const pos = (athlete.position && (athlete.position.abbreviation || athlete.position.name)) ||
         (entry.position && (entry.position.abbreviation || entry.position.name)) || "";
       return {
-        name: athlete.shortName || athlete.displayName || athlete.fullName || "Player",
+        name: athlete.shortName || athlete.displayName || athlete.fullName || entry.name || "",
         jersey: athlete.jersey || entry.jersey || "",
         position: String(pos).toUpperCase(),
-        starter: entry.starter === true || entry.isStarter === true || entry.substitute === false,
+        starter: entry.starter === true || entry.isStarter === true ||
+          (entry.starter == null && entry.isStarter == null && entry.substitute === false),
         slot: Number(entry.formationPlace || entry.formationPosition || 0)
       };
     });
-    return { team: team, formation: group.formation || group.formationName || "", players: players };
+    const formation = typeof group.formation === "string" ? group.formation : group.formation?.name || group.formationName || "";
+    return { team, homeAway:group.homeAway, formation, players:players.filter(p=>p.name) };
   }).filter((group) => group.players.length);
 }
 
-function lineupCoordinates(players) {
-  const starters = players.filter((player) => player.starter).slice(0, 11);
-  const chosen = starters.length >= 7 ? starters : players.slice(0, 11);
+function lineupCoordinates(players, formation) {
+  const chosen = players.filter(player=>player.starter);
+  const counts = /^\d(?:[-–]\d){1,4}$/.test(formation) ? formation.split(/[-–]/).map(Number) : [];
+  if (chosen.length === 11 && counts.reduce((a,b)=>a+b,0) === 10 &&
+      chosen.every(player=>player.slot > 0) && new Set(chosen.map(p=>p.slot)).size === 11) {
+    const sorted = chosen.slice().sort((a,b)=>a.slot-b.slot);
+    const keeper = sorted.findIndex(p=>/GK|GOAL/.test(p.position));
+    if (keeper > 0) sorted.unshift(sorted.splice(keeper,1)[0]);
+    const bands = [1,...counts];
+    return bands.flatMap((count,i)=>sorted.splice(0,count).map((p,j)=>({...p,
+      x:100*(j+1)/(count+1), y:90-72*i/(bands.length-1)})));
+  }
   const bands = { GK: [], DEF: [], MID: [], FWD: [] };
   chosen.forEach((player) => {
     const pos = player.position;
-    const band = /GK|GOAL/.test(pos) ? "GK" : /CB|LB|RB|WB|DEF/.test(pos) ? "DEF" : /FW|ST|CF|LW|RW|ATT/.test(pos) ? "FWD" : "MID";
+    const band = /GK|GOAL/.test(pos) || pos === "G" ? "GK" : /CB|LB|RB|WB|DEF/.test(pos) || pos === "D" ? "DEF" : /FW|^ST$|CF|LW|RW|ATT/.test(pos) || pos === "F" ? "FWD" : "MID";
     bands[band].push(player);
   });
   const y = { GK: 91, DEF: 70, MID: 44, FWD: 18 };
@@ -2610,20 +2621,22 @@ function lineupCoordinates(players) {
 
 function renderSoccerLineups(data, sportId) {
   if (!["epl", "ucl", "laliga"].includes(sportId)) return "";
-  const groups = soccerLineupGroups(data);
-  if (!groups.length) return '<section class="card soccer-lineups"><h2>Formations & lineups</h2><div class="muted">Lineups normally appear shortly before kickoff.</div></section>';
-  const tabs = groups.map((group, index) => '<button type="button" class="' + (index === 0 ? "active" : "") + '" data-lineup-team="' + index + '">' +
-    esc(group.team.abbreviation || group.team.shortDisplayName || group.team.displayName || "Team " + (index + 1)) + '</button>').join("");
-  const panels = groups.map((group, index) => {
-    const starters = lineupCoordinates(group.players);
-    const substitutes = group.players.filter((player) => !starters.some((starter) => starter.name === player.name));
-    const pitch = starters.map((player) => '<div class="pitch-player" style="--player-x:' + player.x + '%;--player-y:' + player.y + '%" title="' + esc(player.position) + '">' +
-      '<b>' + esc(player.jersey || player.position || "•") + '</b><span>' + esc(player.name) + '</span></div>').join("");
-    return '<div class="lineup-panel' + (index === 0 ? " active" : "") + '" data-lineup-panel="' + index + '"><div class="formation-label">' +
-      esc(group.formation ? "Formation " + group.formation : "Starting XI") + '</div><div class="soccer-pitch">' + pitch + '</div>' +
-      (substitutes.length ? '<details class="lineup-subs"><summary>Substitutes</summary><div>' + substitutes.map((player) => '<span><b>' + esc(player.jersey || "") + '</b>' + esc(player.name) + '</span>').join("") + '</div></details>' : '') + '</div>';
+  const home = data.header?.competitions?.[0]?.competitors?.find(c=>c.homeAway==="home")?.team;
+  const groups = soccerLineupGroups(data).sort((a,b)=>Number(b.homeAway==="home" || (home?.id && b.team.id===home.id))-
+    Number(a.homeAway==="home" || (home?.id && a.team.id===home.id)));
+  const lineup = groups.map(group=>({...group,starters:lineupCoordinates(group.players,group.formation)}));
+  if (!lineup.some(group=>group.starters.length)) return '<section class="fc-detail-card"><h2>Starting lineups</h2><p class="muted">ESPN hasn’t published starting lineups for this match yet.</p></section>';
+  const sides = lineup.map((group,i)=>{
+    const label = group.team.displayName || group.team.name || group.team.abbreviation || "Team " + (i+1);
+    return '<section class="fc-pitch-half"><h3>'+esc(label)+(group.formation?' <small>'+esc(group.formation)+'</small>':'')+'</h3>'+
+      '<div class="fc-pitch-grass">'+(group.starters.length ? group.starters.map(p=>{
+        const x = i ? (100-p.y)*.94+3 : p.y*.94+3;
+        // Home defends on the left; mirror the two attacking directions.
+        return '<span class="fc-pitch-player" style="--px:'+(100-x)+'%;--py:'+(8+p.x*.80)+'%"><b>'+
+          esc(p.jersey || p.position || "•")+'</b><small>'+esc(p.name)+'</small></span>';
+      }).join("") : '<p>Starting XI not available.</p>')+'</div></section>';
   }).join("");
-  return '<section class="card soccer-lineups"><div class="lineup-heading"><h2>Formations & lineups</h2><div class="lineup-team-switch">' + tabs + '</div></div>' + panels + '</section>';
+  return '<section class="fc-detail-card"><h2>Starting lineups</h2><div class="fc-pitch-pair">'+sides+'</div><p class="muted">Positions are schematic, not player tracking.</p></section>';
 }
 
 function gameCenterTeams(data, game) {
@@ -2806,7 +2819,7 @@ function fcKeyEvents(data) {
     const name = event.athletesInvolved?.[0]?.displayName || event.participants?.[0]?.athlete?.displayName;
     const label = /yellow|red card|substitut|goal|penalty miss/i.test(kind) ? kind : event.scoringPlay || event.scoring ? "Goal" : "";
     const description = event.shortText || event.text || name;
-    if (!label || !description) return null;
+        if (!label || !description) return null;
     const team = playTeam(event,data);
     const [minute,added] = String(clock).split("+").map(segment=>Number(segment.match(/\d+/)?.[0] || 0));
     const timestamp = minute + (added || 0)/100;
@@ -2814,7 +2827,7 @@ function fcKeyEvents(data) {
   }).filter(Boolean).sort((a,b)=>a.timestamp-b.timestamp || a.index-b.index);
 }
 
-function fcTopStats(data,game) {
+function fcTopStats(data,game,full = false) {
   const {home,away} = gameCenterTeams(data,game);
   const teams = [home,away].map(side=>(data.boxscore?.teams || []).find(row=>(side.id && String(row.team?.id)===side.id) || (side.abbr && row.team?.abbreviation===side.abbr)));
   const list = [
@@ -2825,6 +2838,9 @@ function fcTopStats(data,game) {
     ["Corners",["corners","woncorner","cornerkicks"]],
     ["Saves",["saves","totalsaves"]]
   ];
+  if (full) list.push(["Accurate passes",["accuratepasses","passescompleted","accuratepass"]],
+    ["Passing accuracy",["passaccuracy","passcompletionpct","passsuccesspercentage"]],
+    ["Fouls",["fouls","foulscommitted"]],["Yellow cards",["yellowcards"]],["Red cards",["redcards"]]);
   const stats = teams.map(team=>flatStats(team));
   const norm = (x)=>String(x || "").toLowerCase().replace(/[^a-z0-9]/g,"");
   const rows = list.flatMap(([label,keys])=>{
@@ -2840,6 +2856,19 @@ function fcTopStats(data,game) {
     '<p class="muted">Match stats haven’t been published by the feed.</p>')+'</section>';
 }
 
+function fcGoalTimeline(events,home,away) {
+  const goals = events.filter(e=>/goal/i.test(e.label) && !/disallow|cancel|overturn|no goal|shoot.?out/i.test(e.label+" "+e.description) && e.timestamp>0);
+  if (!goals.length) return "";
+  const max = Math.max(90,...goals.map(g=>Math.floor(g.timestamp)));
+  return '<section class="fc-detail-card fc-goal-timeline"><h2>Match timeline</h2><p class="muted">Goals reported by ESPN</p>'+
+    '<div class="fc-goal-axis">'+goals.map((g,i)=>{
+      const isAway = (away.id && String(g.team.id)===away.id) || (away.abbr && g.team.abbreviation===away.abbr);
+      return '<span class="'+(isAway?'away':'home')+'" style="--minute:'+Math.min(98,Math.max(2,g.timestamp/max*100))+
+        '%;--tier:'+(i%2)+'" aria-label="'+esc(g.clock+" "+g.description)+'" title="'+esc(g.clock+" "+g.description)+'"><i></i><b>'+esc(g.clock)+'</b></span>';
+    }).join("")+'</div><div class="fc-timeline-labels"><span>0′</span><span>'+max+'′</span></div>'+
+    '<div class="fc-stat-teams"><b>'+esc(home.abbr)+'</b><b>'+esc(away.abbr)+'</b></div></section>';
+}
+
 function renderFCMatch(data,game,sport,controls) {
   const events = fcKeyEvents(data);
   const info = data.gameInfo || {};
@@ -2852,9 +2881,9 @@ function renderFCMatch(data,game,sport,controls) {
     '<span><small>'+esc(event.label)+'</small>'+esc(event.description)+'</span></li>').join("")+'</ol>' :
     '<p class="muted">'+(pre?'Goals, cards and substitutions appear after kickoff when available.':'The feed hasn’t supplied key events for this match.')+'</p>')+'</section>';
   const panels = {
-    overview: '<div class="fc-detail-grid">'+timeline+fcTopStats(data,game)+'</div>',
+    overview: '<div class="fc-detail-grid"><div class="fc-overview-main">'+fcGoalTimeline(events,home,away)+timeline+'</div>'+fcTopStats(data,game)+'</div>',
     lineups: renderSoccerLineups(data,sport.id),
-    boxscore: renderBoxscore(data,sport.id),
+    boxscore: '<div class="fc-stats-full">'+fcTopStats(data,game,true)+'</div>',
     plays: renderPlayByPlay(data,sport.id,null)
   };
   const labels = {overview:"Overview",lineups:"Lineups",boxscore:"Stats",plays:"Play-by-play"};
@@ -2890,12 +2919,12 @@ async function showDetail() {
     view.setAttribute("data-detail", key);
   }
 
-  const results = await Promise.allSettled([getJson(sport.scores), getSummary(sport.espn, d.id)]);
+  const results = await Promise.allSettled([d.summary ? null : getJson(sport.scores), getSummary(sport.espn, d.id)]);
   d.loading = false;
   if (detail !== d) return;
 
   // Use the freshest score and status we have for the header.
-  if (results[0].status === "fulfilled") {
+  if (results[0].status === "fulfilled" && results[0].value) {
     const games = (results[0].value.data && results[0].value.data.games) || [];
     const fresh = games.find((x) => x.id === d.id);
     if (fresh && !d.summary && d.game.state !== "in" && (d.returnTo !== "today" && d.returnTo !== "home")) d.game = fresh;
@@ -4495,7 +4524,10 @@ function repaintProScoreboard(id) {
 
 async function refreshLive(force = false) {
   if (detail && !detail.kind && SPORTS.some((sport) => sport.id === detail.sportId && sport.kind === "league")) {
-    if (!detailRefreshBusy && !document.hidden && detail.game && detail.game.state === "in") {
+    const game = detail.game;
+    const until = Date.parse(game?.date)-Date.now();
+    const fcPregame = isFC(detail.sportId) && game?.state === "pre" && until <= 90*60000 && until >= -2*3600000;
+    if (!detailRefreshBusy && !document.hidden && (game?.state === "in" || fcPregame)) {
       detailRefreshBusy = true;
       try { await showDetail(); } finally { detailRefreshBusy = false; }
     }

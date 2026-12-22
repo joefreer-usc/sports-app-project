@@ -1647,3 +1647,25 @@ button.fc-match-row:hover { background:#f4ebe4; }
  .fc-lanes-head { flex-wrap:wrap; align-items:start; }
  .fc-score-team { font-size:.84rem; }
 }
+.fc-match-center { --fc-wine:#69263d; --fc-blue:#245c9c; --fc-edge:#c7bdb1; --fc-paper:#fff; }
+.fc-match-center .game-center-tabs { margin-top:.45rem; }
+.fc-overview-main { display:grid; gap:.85rem; min-width:0; }
+.fc-goal-axis { position:relative; height:100px; margin:.4rem 1.4rem 0; }
+.fc-goal-axis::before { content:""; position:absolute; left:0; right:0; top:50%; border-top:1px solid #a6998d; }
+.fc-goal-axis span { display:block; position:absolute; left:var(--minute); top:50%; color:var(--fc-wine); }
+.fc-goal-axis .away { color:var(--fc-blue); }
+.fc-goal-axis i { display:block; width:10px; height:10px; border-radius:50%; background:currentColor; transform:translate(-50%,-50%); }
+.fc-goal-axis b { position:absolute; left:0; bottom:calc(10px + var(--tier)*15px); transform:translateX(-50%); white-space:nowrap; font-size:.75rem; }
+.fc-goal-axis .away b { bottom:auto; top:calc(10px + var(--tier)*15px); }
+.fc-timeline-labels { display:flex; justify-content:space-between; color:#615957; margin:0 1.4rem .9rem; font-size:.75rem; }
+.fc-pitch-pair { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:.35rem; }
+.fc-pitch-half { min-width:0; }
+.fc-pitch-half h3 { margin:.5rem 0; }
+.fc-pitch-half h3 small { font-weight:500; color:#615957; margin-inline-start:.35rem; }
+.fc-pitch-grass { position:relative; isolation:isolate; height:clamp(245px,30vw,360px); padding:.45rem; background:#e8eee4; border:1px solid #86968a; border-radius:7px; }
+.fc-pitch-grass::before { content:""; position:absolute; inset:6% 3%; border:1px solid #86968a; z-index:-1; }
+.fc-pitch-player { position:absolute; left:var(--px); top:var(--py); transform:translate(-50%,-50%); text-align:center; width:clamp(34px,8%,64px); }
+.fc-pitch-player b { display:grid; place-items:center; border-radius:50%; width:28px; height:28px; margin:auto; font-size:11px; background:#245c9c; color:white; }
+.fc-pitch-half:nth-child(2) .fc-pitch-player b { background:#69263d; }
+.fc-pitch-player small { color:#242328; display:block; font-size:clamp(8px,1.1vw,11px); line-height:1.05; overflow-wrap:anywhere; }
+.fc-stats-full { max-width:850px; margin:0 auto; }
