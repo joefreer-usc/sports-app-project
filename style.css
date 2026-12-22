@@ -1669,3 +1669,27 @@ button.fc-match-row:hover { background:#f4ebe4; }
 .fc-pitch-half:nth-child(2) .fc-pitch-player b { background:#69263d; }
 .fc-pitch-player small { color:#242328; display:block; font-size:clamp(8px,1.1vw,11px); line-height:1.05; overflow-wrap:anywhere; }
 .fc-stats-full { max-width:850px; margin:0 auto; }
+.fc-lane h3 a { color:inherit; text-decoration:none; }
+.fc-lane h3 a:hover,.fc-lane h3 a:focus-visible { color:#69263d; text-decoration:underline; }
+.fc-lane h3 a span { color:#69263d; padding-inline-start:.2rem; }
+.fc-hub-heading { margin:1rem 0; }
+.fc-hub-heading h2 { font:700 clamp(2rem,5vw,3.6rem)/1 Georgia,serif; margin:.15em 0; }
+.fc-hub-heading p { margin:.3rem 0; }
+.fc-hub-tabs { display:flex; gap:.25rem; overflow:auto; border-bottom:1px solid #c7bdb1; margin-bottom:1rem; }
+.fc-hub-tabs a { color:#615957; text-decoration:none; padding:.75rem .85rem; border-bottom:3px solid transparent; font-weight:700; }
+.fc-hub-tabs a[aria-current="page"] { color:#69263d; border-color:#69263d; }
+.fc-hub-more { color:#69263d; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.fc-hub-fixtures .fc-hub-more { display:inline-block; margin-top:.85rem; }
+.fc-hub-grid { display:grid; grid-template-columns:minmax(0,1.7fr) minmax(0,1fr); gap:1rem; align-items:start; }
+.fc-hub-grid .fc-hub-stats { margin-top:1rem; }
+.fc-hub-table .card { margin:0; }
+.fc-hub-section-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.5rem; }
+.fc-hub-section-head h2 { margin:0; }
+.fc-hub-fixtures h3 { background:#f2eee7; border-radius:6px; padding:.4rem .6rem; margin:.7rem 0 .2rem; font-size:.82rem; }
+.fc-league-stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr)); gap:.7rem; }
+.fc-league-stat { border:1px solid #c7bdb1; border-radius:8px; padding:.65rem; }
+.fc-league-stat h3,.fc-league-stat ol { margin:0; }
+.fc-league-stat ol { list-style:none; padding:0; }
+.fc-league-stat li { display:grid; grid-template-columns:24px 1fr auto; align-items:center; gap:.35rem; border-top:1px solid #e4dad0; margin-top:.4rem; padding-top:.4rem; font-size:.83rem; }
+.fc-league-stat .edition-crest { width:23px; height:23px; }
+@media(max-width:850px) { .fc-hub-grid { grid-template-columns:minmax(0,1fr); } }

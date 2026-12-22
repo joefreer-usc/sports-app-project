@@ -73,7 +73,8 @@ function loadTab() {
   try { saved = localStorage.getItem("sports-hub-tab"); } catch (e) { /* ignore */ }
   const wanted = (location.hash || "").replace("#", "") || saved;
   if (wanted === "live") return "today";
-  return SPORTS.some((s) => s.id === wanted) || ["home", "today", "favorites", "nfl/leaders", "nba/leaders"].includes(wanted) ? wanted : "home";
+  return SPORTS.some((s) => s.id === wanted) || ["home", "today", "favorites", "nfl/leaders", "nba/leaders"].includes(wanted) ||
+    /^(epl|laliga|ucl)\/(overview|table|fixtures|stats)$/.test(wanted) ? wanted : "home";
 }
 
 function saveTab(id) {
@@ -1730,8 +1731,9 @@ function renderSoccerTable(data, sportId, scoreLogos) {
       { label: "D", num: true }, { label: "L", num: true }, { label: "GD", num: true }, { label: "Pts", num: true }
     ];
     const rows = teams.map((t) => {
-      const crests = editionCrests(sportId, t, scoreLogos?.[String(t.abbr || "").toUpperCase()]);
-      const noteClass = /relegat/i.test(t.note || "") ? " relegation-zone" : (/champion|qualif|playoff/i.test(t.note || "") ? " qualification-zone" : "");
+      const logo = Array.isArray(t.logo) ? t.logo[0]?.href : typeof t.logo === "string" ? t.logo : t.logo?.href;
+      const crests = editionCrests(sportId, {...t,logo}, scoreLogos?.[String(t.abbr || "").toUpperCase()]);
+      const noteClass = /relegat/i.test(t.note || "") ? " relegation-zone" : (/champion|qualif|play.?off/i.test(t.note || "") ? " qualification-zone" : "");
       return (
       '<tr class="soccer-standing-row' + noteClass + '"><td class="pos">' + esc(t.rank || "") + '</td><td><span class="table-team">' +
       crestMark(crests, t.abbr) + '<span>' + esc(t.name || t.abbr) + '</span></span>' +
@@ -1770,17 +1772,6 @@ function renderFCLanes(route, loading = false) {
     return {sport, snapshot, games:games.slice().sort((a,b) => Date.parse(a.date)-Date.parse(b.date))};
   });
   gamesById = Object.fromEntries(lanes.flatMap(({sport,games}) => games.filter(g=>g.id).map(g=>[sport.id+":"+g.id,g])));
-  const label = (game) => game.state === "in" ? (game.detail || "Live") : game.state === "pre" ?
-    new Date(game.date).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : (game.detail || (game.state === "post" ? "FT" : "Status pending"));
-  const row = (sport,game) => {
-    const teams = [game.home || {}, game.away || {}];
-    const tag = game.id ? 'button' : 'div';
-    return '<' + tag + ' class="fc-match-row"' + (game.id ? ' type="button" data-edition-game="' + esc(game.id) + '" data-sport="' + sport.id + '"' : '') +
-      '><span class="fc-match-teams">' + teams.map((team) => '<span class="fc-match-team">' +
-      crestMark(editionCrests(sport.id,team),team.abbr) + '<b>' + esc(team.name || team.abbr || "TBD") + '</b><strong>' +
-      (game.state === "pre" ? "" : esc(team.score)) + '</strong></span>').join("") + '</span><span class="fc-match-status' +
-      (game.state === "in" ? ' fc-in-play' : '') + '">' + esc(label(game)) + '</span></' + tag + '>';
-  };
   return '<article class="fc-page"><header class="fc-lanes-head"><div><p class="eyebrow">Football Club</p><h2>League Lanes</h2>' +
     '<p>One slate. Three competitions.</p></div><div class="fc-date-controls" aria-label="Matchday"><button type="button" data-fc-day="-1" aria-label="Previous day"' +
     (fcOffset <= -3 ? ' disabled' : '') + '>‹</button><strong>' + esc(dateLabel) + '</strong><button type="button" data-fc-day="1" aria-label="Next day"' +
@@ -1788,11 +1779,122 @@ function renderFCLanes(route, loading = false) {
     lanes.map(({sport}) => '<button type="button" data-fc-lane="' + sport.id + '" aria-pressed="' + (fcMobileLeague === sport.id) + '">' + fcLabels[sport.id] + '</button>').join("") +
     '</div><div class="fc-lanes">' + lanes.map(({sport,snapshot,games}) =>
       '<section class="fc-lane fc-' + sport.id + (fcMobileLeague === sport.id ? ' fc-lane-selected' : '') + '"><header><h3>' +
-      fcLabels[sport.id] + '</h3><span>' + games.length + ' ' + (games.length === 1 ? 'match' : 'matches') + '</span></header>' +
-      (games.length ? games.map((g)=>row(sport,g)).join("") : '<p class="fc-empty">' +
+      '<a href="#'+sport.id+'/overview">'+fcLabels[sport.id]+' <span aria-hidden="true">↗</span></a></h3><span>' + games.length + ' ' + (games.length === 1 ? 'match' : 'matches') + '</span></header>' +
+      (games.length ? games.map((g)=>fcFixtureRow(sport,g)).join("") : '<p class="fc-empty">' +
       (loading ? 'Checking fixtures…' : !snapshot.scores && !fcFresh.has(key+":"+sport.id) ? 'Fixtures unavailable.' : 'No fixtures for this date.') + '</p>') +
       (snapshot.extra ? renderSoccerTable(snapshot.extra.data,sport.id,Object.fromEntries(games.flatMap(g=>[g.home,g.away].filter(t=>t?.abbr&&t?.logo).map(t=>[t.abbr.toUpperCase(),t.logo])))) : '') +
       '</section>').join("") + '</div></article>';
+}
+
+function fcFixtureRow(sport,game) {
+  const label = game.state === "in" ? (game.detail || "Live") : game.state === "pre" ?
+    (Number.isFinite(Date.parse(game.date)) ? new Date(game.date).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : "TBD") : (game.detail || (game.state === "post" ? "FT" : "Status pending"));
+  const tag = game.id ? 'button' : 'div';
+  return '<' + tag + ' class="fc-match-row"' + (game.id ? ' type="button" data-edition-game="' + esc(game.id) + '" data-sport="' + sport.id + '"' : '') +
+    '><span class="fc-match-teams">' + [game.home || {},game.away || {}].map(team=>'<span class="fc-match-team">'+
+    crestMark(editionCrests(sport.id,team),team.abbr)+'<b>'+esc(team.name || team.abbr || "TBD")+'</b><strong>'+
+    (game.state === "pre" ? "" : esc(team.score))+'</strong></span>').join("")+'</span><span class="fc-match-status'+
+    (game.state === "in" ? ' fc-in-play' : '')+'">'+esc(label)+'</span></'+tag+'>';
+}
+
+let fcFixtureOffset = 0;
+let fcFixtureLeague = "";
+const fcLeagueCache = new Map();
+const fcStatGroups = [
+  ["Goals scored","gf"],["Goals conceded","ga",true],["Goal difference","gd"],["Wins","won"]
+];
+function fcLeagueStats(data,sport) {
+  const groups = data?.groups || [];
+  return groups.length ? groups.map(group=>{
+    const cards = fcStatGroups.flatMap(([title,key,low])=>{
+      const ranked = (group.teams || []).filter(team=>Number(team.played)>0 && String(team[key]??'').trim() && Number.isFinite(Number(team[key])))
+        .slice().sort((a,b)=>(low?1:-1)*(Number(a[key])-Number(b[key]))).slice(0,5);
+      return ranked.length ? ['<section class="fc-league-stat"><h3>'+title+'</h3><ol>'+ranked.map(team=>{
+        const logo = Array.isArray(team.logo) ? team.logo[0]?.href : typeof team.logo==="string" ? team.logo : team.logo?.href;
+        return '<li>'+crestMark(editionCrests(sport.id,{...team,logo}),team.abbr)+'<span>'+esc(team.name)+'</span><b>'+esc(team[key])+'</b></li>';
+      }).join("")+'</ol></section>'] : [];
+    });
+    return (groups.length>1 && group.name ? '<h3>'+esc(group.name)+'</h3>' : '') +
+      (cards.length?'<div class="fc-league-stat-grid">'+cards.join("")+'</div>':'<p class="muted">No team statistics available.</p>');
+  }).join("") : '<p class="muted">Team stats are unavailable.</p>';
+}
+function fcWeek(offset) {
+  const start = editionDate(offset*7);
+  start.setHours(0,0,0,0);
+  start.setDate(start.getDate()-(start.getDay()+6)%7);
+  const end = new Date(+start); end.setDate(start.getDate()+7);
+  const last = new Date(+end); last.setDate(end.getDate()-1);
+  const fmt = d=>d.toLocaleDateString([], {month:"short",day:"numeric"});
+  return {start,end,label:fmt(start)+" – "+fmt(last)};
+}
+function renderFCLeague(sport,tab,snapshot,loading=false) {
+  const all = snapshot.games || [];
+  const games = all.filter(g=>{
+    const week=fcWeek(fcFixtureOffset);
+    const n=Date.parse(g.date); return n>=+week.start && n<+week.end;
+  }).sort((a,b)=>Date.parse(a.date)-Date.parse(b.date));
+  gamesById = Object.fromEntries(games.filter(g=>g.id).map(g=>[sport.id+":"+g.id,g]));
+  const days = new Map();
+  for(const game of (tab==="overview"?games.slice(0,6):games)){
+    const day=new Date(game.date).toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
+    if(!days.has(day))days.set(day,[]);
+    days.get(day).push(game);
+  }
+  const fixtures = '<section class="fc-detail-card fc-hub-fixtures"><div class="fc-hub-section-head"><h2>Fixtures</h2>'+
+    '<div class="fc-date-controls"><button type="button" data-fc-week="-1" aria-label="Previous week"'+(fcFixtureOffset<=-12?' disabled':'')+'>‹</button>'+
+    '<strong>'+esc(fcWeek(fcFixtureOffset).label)+'</strong><button type="button" data-fc-week="1" aria-label="Next week"'+(fcFixtureOffset>=12?' disabled':'')+'>›</button></div></div>'+
+    (days.size?[...days].map(([day,rows])=>'<h3>'+esc(day)+'</h3>'+rows.map(g=>fcFixtureRow(sport,g)).join("")).join("") :
+      '<p class="muted">'+(loading?'Checking fixtures…':snapshot.fixturesFailed?'Couldn’t load the full week. Try an adjacent week or refresh.':'No fixtures in this week.')+'</p>')+
+    (tab==="overview"?'<a class="fc-hub-more" href="#'+sport.id+'/fixtures">All fixtures →</a>':'')+'</section>';
+  const data=snapshot.extra?.data;
+  const tableData=tab==="overview" && data?.groups?.length ? {...data,groups:[{...data.groups[0],teams:(data.groups[0].teams || []).slice(0,8)}]} : data;
+  const tableMarkup = '<section class="fc-hub-table">'+(renderSoccerTable(tableData,sport.id,null) ||
+    '<div class="fc-detail-card"><h2>League table</h2><p class="muted">'+(loading?'Loading standings…':'Standings unavailable.')+'</p></div>')+
+    (tab==="overview" && tableData?.groups?.length ? '<a class="fc-hub-more" href="#'+sport.id+'/table">Full table →</a>' : '')+'</section>';
+  const stats = '<section class="fc-detail-card fc-hub-stats"><h2>Team stats</h2><p class="muted">Derived from the competition table.</p>'+
+    fcLeagueStats(data,sport)+'</section>';
+  const href = '#'+sport.id+'/';
+  return '<article class="fc-page fc-league-hub" data-fc-hub="'+sport.id+'/'+tab+'" data-fc-offset="'+fcFixtureOffset+'"><a class="fc-hub-more" href="#epl">‹ League Lanes</a><header class="fc-hub-heading"><p class="eyebrow">Football Club</p><h2>'+
+    fcLabels[sport.id]+'</h2>'+(data?.season?'<p class="muted">'+esc(data.season)+'</p>':'')+'</header><nav class="fc-hub-tabs" aria-label="League sections">'+
+    ["overview","table","fixtures","stats"].map(key=>'<a href="'+href+key+'"'+(key===tab?' aria-current="page"':'')+'>'+cap(key)+'</a>').join("")+
+    '</nav>'+(tab==="overview"?'<div class="fc-hub-grid"><div>'+tableMarkup+stats+'</div>'+fixtures+'</div>':
+      tab==="table"?tableMarkup:tab==="fixtures"?fixtures:stats)+'</article>';
+}
+
+async function showFCLeague(sport,route) {
+  const tab=route.split("/")[1];
+  if(fcFixtureLeague!==sport.id){fcFixtureLeague=sport.id;fcFixtureOffset=0;}
+  const request=++fcEpoch;
+  const offset=fcFixtureOffset;
+  const active=()=>current===route && !detail && request===fcEpoch;
+  const key=sport.id+":"+dayKey(+fcWeek(offset).start);
+  const previous=fcLeagueCache.get(key);
+  const base=fcSnapshots[sport.id] || {};
+  const paint=(snapshot,loading)=>{
+    const old=view.querySelector("[data-fc-week]:focus")?.dataset.fcWeek;
+    view.innerHTML=renderFCLeague(sport,tab,snapshot,loading);
+    const details=view.querySelector(".fc-hub-table details");if(details)details.open=true;
+    if(old)view.querySelector('[data-fc-week="'+old+'"]')?.focus({preventScroll:true});
+  };
+  const rendered=view.querySelector(".fc-league-hub");
+  if (!previous || rendered?.dataset.fcHub!==route || rendered?.dataset.fcOffset!==String(offset))
+    paint(previous || {extra:base.extra,games:base.scores?.data?.games},!previous);
+  if(previous && Date.now()-previous.checked < 2*60000)return;
+  const week=fcWeek(offset);
+  const dateParam=d=>[d.getFullYear(),d.getMonth()+1,d.getDate()].map(v=>String(v).padStart(2,"0")).join("");
+  const first=new Date(+week.start);first.setDate(first.getDate()-1);
+  const needGames=tab==="overview" || tab==="fixtures";
+  const [extra,scores,remote]=await Promise.all([
+    getJson(sport.extra).catch(()=>base.extra),
+    needGames?getJson(sport.scores).catch(()=>base.scores):Promise.resolve(base.scores),
+    needGames?espnGet("/apis/site/v2/sports/"+sport.espn+"/scoreboard?dates="+dateParam(first)+"-"+dateParam(week.end)+"&limit=100",{signal:AbortSignal.timeout(6500)})
+      .then(payload=>Array.isArray(payload?.events)||Array.isArray(payload?.leagues?.[0]?.events)?parseEspnScoreboard(payload):null).catch(()=>null):Promise.resolve(null)
+  ]);
+  if(!active())return;
+  const games=[...new Map([...(scores?.data?.games||[]),...(previous?.games||[]),...(remote||[])].filter(g=>g.id).map(g=>[g.id,g])).values()];
+  const snapshot={extra:extra || previous?.extra,games,fixturesFailed:needGames && remote===null,checked:needGames && remote!==null?Date.now():0};
+  fcLeagueCache.set(key,snapshot);
+  paint(snapshot,false);
 }
 
 function paintFCLanes(route, loading) {
@@ -4038,6 +4140,12 @@ window.addEventListener("hashchange", () => {
 });
 
 view.addEventListener("click", (event) => {
+  const fcWeekButton=event.target.closest("[data-fc-week]");
+  if(fcWeekButton && isFC(current.split("/")[0]) && current.includes("/") && !detail){
+    fcFixtureOffset=Math.max(-12,Math.min(12,fcFixtureOffset+Number(fcWeekButton.dataset.fcWeek)));
+    showFCLeague(fcLeagues.find(s=>s.id===current.split("/")[0]),current);
+    return;
+  }
   const fcDay = event.target.closest("[data-fc-day]");
   if (fcDay) {
     fcOffset = Math.max(-3, Math.min(4,fcOffset + Number(fcDay.dataset.fcDay)));
@@ -4366,6 +4474,7 @@ async function show() {
   }
 
   try {
+    if (isFC(sport.id) && route.includes("/")) { await showFCLeague(sport,route); return; }
     if (isFC(route)) { await showFCLanes(route); return; }
     if (leadersRoute) {
       if (!view.querySelector(".nfl-leaders-page")) {

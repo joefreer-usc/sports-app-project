@@ -991,6 +991,8 @@ parse_soccer_entry <- function(en) {
     drawn  = soccer_stat(st, "ties"),
     lost   = soccer_stat(st, "losses"),
     gd     = soccer_stat(st, "pointDifferential"),
+    gf     = soccer_stat(st, "pointsFor"),
+    ga     = soccer_stat(st, "pointsAgainst"),
     pts    = soccer_stat(st, "points"),
     note   = en$note$description %||% ""
   )
