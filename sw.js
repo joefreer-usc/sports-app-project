@@ -1,11 +1,11 @@
 // Simple service worker: always try the network first, fall back to the
 // last saved copy so the app still opens when you have no signal.
-const CACHE = "sports-hub-sunday-edition-v14";
+const CACHE = "sports-hub-sunday-edition-v15";
 const SHELL = [
   "./",
   "index.html",
-  "style.css?v=nfl-postgame-1",
-  "app.js?v=nfl-postgame-1",
+  "style.css?v=fc-lanes-1",
+  "app.js?v=fc-lanes-1",
   "pga-season.js",
   "assets/pga/sunday-cover.webp",
   "manifest.webmanifest",

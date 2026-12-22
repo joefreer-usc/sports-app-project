@@ -1589,3 +1589,61 @@ body[data-edition-theme="sunday"] {
   .nfl-final-cards { grid-auto-flow:column; grid-template-columns:none; grid-auto-columns:min(76%,220px); overflow:auto; scroll-snap-type:x proximity; padding: .15rem; }
   .nfl-final-player { scroll-snap-align:start; }
 }
+.fc-page,.fc-match-center { --fc-wine: #70243d; --fc-blue: #255e83; --fc-edge:#dfd4c9; --fc-paper:#fffdf8; }
+.fc-lanes-head { display:flex; align-items:end; justify-content:space-between; gap:1rem; margin-bottom:1rem; }
+.fc-lanes-head h2 { margin:.15rem 0; font:700 clamp(2rem,5vw,3.7rem)/1 Georgia,serif; }
+.fc-lanes-head p { margin:.3rem 0; }
+.fc-date-controls { display:flex; align-items:center; gap:.45rem; white-space:nowrap; }
+.fc-date-controls button,.fc-mobile-tabs button { font:inherit; min-height:44px; color:inherit; background:var(--fc-paper); border:1px solid var(--fc-edge); border-radius:9px; padding:.35rem .65rem; cursor:pointer; }
+.fc-date-controls button:disabled { opacity:.4; cursor:default; }
+.fc-lanes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.85rem; align-items:start; }
+.fc-lane,.fc-detail-score,.fc-detail-card { background:var(--fc-paper); border:1px solid var(--fc-edge); border-radius:12px; min-width:0; }
+.fc-lane { border-top:4px solid var(--fc-wine); overflow:hidden; }
+.fc-laliga { border-top-color:#9a4927; }
+.fc-ucl { border-top-color:#293b72; }
+.fc-lane > header { display:flex; align-items:baseline; justify-content:space-between; gap:.4rem; padding:.8rem; }
+.fc-lane > header h3 { margin:0; color:#282026; font:700 clamp(1rem,2vw,1.45rem) Georgia,serif; }
+.fc-lane > header span { white-space:nowrap; color:var(--muted); font-size:.72rem; }
+.fc-match-row { width:100%; display:grid; grid-template-columns:minmax(0,1fr) minmax(55px,auto); gap:.45rem; text-align:left; align-items:center; border:0; border-top:1px solid var(--fc-edge); color:#282026; background:transparent; font:inherit; padding:.65rem .75rem; }
+button.fc-match-row { cursor:pointer; }
+button.fc-match-row:hover { background:#f4ebe4; }
+.fc-match-teams,.fc-match-team { display:grid; gap:.28rem; min-width:0; }
+.fc-match-team { grid-template-columns:25px minmax(0,1fr) auto; align-items:center; }
+.fc-match-team b { font-size:.84rem; overflow-wrap:anywhere; }
+.fc-match-team .edition-crest,.fc-event-list .edition-crest { width:24px; height:24px; }
+.fc-match-status { text-align:right; max-width:82px; font-size:.72rem; font-weight:700; color:#655861; }
+.fc-match-status.fc-in-play { color:var(--fc-wine); }
+.fc-in-play::before { content:"● "; }
+.fc-empty { padding:.5rem .85rem; color:var(--muted); }
+.fc-lane > .card { border:0; border-top:1px solid var(--fc-edge); border-radius:0; box-shadow:none; margin:0; min-width:0; }
+.fc-lane :is(td,th) { padding-inline:.3rem; }
+.fc-mobile-tabs { display:none; }
+.fc-detail-score { text-align:center; padding:.9rem; }
+.fc-detail-score > div { display:grid; grid-template-columns:1fr auto 1fr; gap:.75rem; align-items:center; }
+.fc-score-team { display:grid; justify-items:center; gap:.3rem; min-width:0; }
+.fc-score-team > strong { overflow-wrap:anywhere; }
+.fc-score-team .edition-crest { width:clamp(38px,8vw,64px); height:clamp(38px,8vw,64px); }
+.fc-score-value strong,.fc-score-value span { display:block; }
+.fc-score-value strong { font-size:clamp(1.55rem,4vw,3.2rem); white-space:nowrap; }
+.fc-score-value span { color:var(--fc-wine); font-size:.85rem; font-weight:700; }
+.fc-detail-grid { display:grid; grid-template-columns:1.25fr 1fr; gap:.9rem; align-items:start; }
+.fc-detail-card { padding:1rem; }
+.fc-event-list { list-style:none; margin:0; padding:0; }
+.fc-event-list li { display:grid; grid-template-columns:3rem 25px 1fr; align-items:center; gap:.45rem; padding:.55rem 0; border-top:1px solid var(--fc-edge); }
+.fc-event-list small { display:block; color:var(--fc-wine); font-weight:700; }
+.fc-stat { margin:.65rem 0; }
+.fc-stat > div:first-child { display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:.45rem; font-size:.84rem; }
+.fc-stat > div b:last-child { text-align:right; }
+.fc-stat-teams { display:flex; justify-content:space-between; color:var(--fc-wine); }
+.fc-stat-track { display:flex; height:5px; margin-top:.35rem; background:#f1e7df; overflow:hidden; border-radius:5px; }
+.fc-stat-track i:first-child { background:var(--fc-wine); }
+.fc-stat-track i:last-child { background:var(--fc-blue); }
+@media(max-width:760px) {
+ .fc-lanes,.fc-detail-grid { grid-template-columns:minmax(0,1fr); }
+ .fc-mobile-tabs { display:flex; gap:.3rem; margin-bottom:.7rem; overflow:auto; }
+ .fc-mobile-tabs button { white-space:nowrap; font-size:.75rem; }
+ .fc-mobile-tabs button[aria-pressed=true] { background:var(--fc-wine); color:#fff; }
+ .fc-lane:not(.fc-lane-selected) { display:none; }
+ .fc-lanes-head { flex-wrap:wrap; align-items:start; }
+ .fc-score-team { font-size:.84rem; }
+}

@@ -26,7 +26,7 @@ const LEAGUE_TILES = [
   { id: "cfb", name: "College Football", desc: "Scores & rankings", logo: "assets/logos/cfp.png", color: "rgba(248, 88, 0, .2)" },
   { id: "cbb", name: "College Basketball", desc: "Men's & women's", logo: "assets/logos/ncaa.png", color: "rgba(76, 194, 255, .18)" },
   { id: "golf", name: "Golf", desc: "PGA leaderboard", logo: "assets/logos/pga.png", color: "rgba(42, 166, 74, .22)" },
-  { id: "epl", name: "Football Club", desc: "Premier League & UCL", logo: "assets/logos/premier-league.png", color: "rgba(0, 255, 133, .16)" },
+  { id: "epl", name: "Football Club", desc: "Premier League, La Liga & UCL", logo: "assets/logos/premier-league.png", color: "rgba(0, 255, 133, .16)" },
   { id: "f1", name: "Formula 1", desc: "Races, drivers & laps", logo: "assets/logos/f1.png", color: "rgba(225, 6, 0, .22)" }
 ];
 
@@ -1749,6 +1749,100 @@ function renderSoccerTable(data, sportId, scoreLogos) {
   return '<section class="card"><details' + open + '><summary>League table' + season + "</summary>" + body + "</details></section>";
 }
 
+const fcLeagues = SPORTS.filter((sport) => sport.group === "fc");
+const isFC = (id) => fcLeagues.some((sport) => sport.id === id);
+const fcLabels = {epl:"Premier League", laliga:"La Liga", ucl:"Champions League"};
+let fcOffset = 0;
+let fcMobileLeague = ["epl","laliga","ucl"].includes(current) ? current : "epl";
+let fcEpoch = 0;
+let fcSnapshots = {};
+const fcFresh = new Map();
+
+function renderFCLanes(route, loading = false) {
+  const date = editionDate(fcOffset);
+  const key = dayKey(+date);
+  const dateLabel = fcOffset === 0 ? "Today" : date.toLocaleDateString([], {weekday:"short",month:"short",day:"numeric"});
+  const lanes = fcLeagues.map((sport) => {
+    const snapshot = fcSnapshots[sport.id] || {};
+    const fresh = fcFresh.get(key + ":" + sport.id);
+    const cached = snapshot.scores?.data?.games || [];
+    const games = [...new Map([...cached,...(fresh || [])].filter(g=>dayKey(Date.parse(g.date))===key).map(g=>[g.id,g])).values()];
+    return {sport, snapshot, games:games.slice().sort((a,b) => Date.parse(a.date)-Date.parse(b.date))};
+  });
+  gamesById = Object.fromEntries(lanes.flatMap(({sport,games}) => games.filter(g=>g.id).map(g=>[sport.id+":"+g.id,g])));
+  const label = (game) => game.state === "in" ? (game.detail || "Live") : game.state === "pre" ?
+    new Date(game.date).toLocaleTimeString([], {hour:"numeric",minute:"2-digit"}) : (game.detail || (game.state === "post" ? "FT" : "Status pending"));
+  const row = (sport,game) => {
+    const teams = [game.home || {}, game.away || {}];
+    const tag = game.id ? 'button' : 'div';
+    return '<' + tag + ' class="fc-match-row"' + (game.id ? ' type="button" data-edition-game="' + esc(game.id) + '" data-sport="' + sport.id + '"' : '') +
+      '><span class="fc-match-teams">' + teams.map((team) => '<span class="fc-match-team">' +
+      crestMark(editionCrests(sport.id,team),team.abbr) + '<b>' + esc(team.name || team.abbr || "TBD") + '</b><strong>' +
+      (game.state === "pre" ? "" : esc(team.score)) + '</strong></span>').join("") + '</span><span class="fc-match-status' +
+      (game.state === "in" ? ' fc-in-play' : '') + '">' + esc(label(game)) + '</span></' + tag + '>';
+  };
+  return '<article class="fc-page"><header class="fc-lanes-head"><div><p class="eyebrow">Football Club</p><h2>League Lanes</h2>' +
+    '<p>One slate. Three competitions.</p></div><div class="fc-date-controls" aria-label="Matchday"><button type="button" data-fc-day="-1" aria-label="Previous day"' +
+    (fcOffset <= -3 ? ' disabled' : '') + '>‹</button><strong>' + esc(dateLabel) + '</strong><button type="button" data-fc-day="1" aria-label="Next day"' +
+    (fcOffset >= 4 ? ' disabled' : '') + '>›</button></div></header><div class="fc-mobile-tabs" aria-label="Competition">' +
+    lanes.map(({sport}) => '<button type="button" data-fc-lane="' + sport.id + '" aria-pressed="' + (fcMobileLeague === sport.id) + '">' + fcLabels[sport.id] + '</button>').join("") +
+    '</div><div class="fc-lanes">' + lanes.map(({sport,snapshot,games}) =>
+      '<section class="fc-lane fc-' + sport.id + (fcMobileLeague === sport.id ? ' fc-lane-selected' : '') + '"><header><h3>' +
+      fcLabels[sport.id] + '</h3><span>' + games.length + ' ' + (games.length === 1 ? 'match' : 'matches') + '</span></header>' +
+      (games.length ? games.map((g)=>row(sport,g)).join("") : '<p class="fc-empty">' +
+      (loading ? 'Checking fixtures…' : !snapshot.scores && !fcFresh.has(key+":"+sport.id) ? 'Fixtures unavailable.' : 'No fixtures for this date.') + '</p>') +
+      (snapshot.extra ? renderSoccerTable(snapshot.extra.data,sport.id,Object.fromEntries(games.flatMap(g=>[g.home,g.away].filter(t=>t?.abbr&&t?.logo).map(t=>[t.abbr.toUpperCase(),t.logo])))) : '') +
+      '</section>').join("") + '</div></article>';
+}
+
+function paintFCLanes(route, loading) {
+  const old = view.querySelectorAll(".fc-lane details");
+  const open = new Set([...old].filter(d=>d.open).map(d=>d.closest(".fc-lane").classList[1]));
+  const focused = document.activeElement;
+  const control = focused?.closest?.("[data-fc-day], [data-fc-lane]");
+  const entries = control && Object.entries(control.dataset);
+  view.innerHTML = renderFCLanes(route,loading);
+  view.querySelectorAll(".fc-lane details").forEach(d=>{ d.open = open.has(d.closest(".fc-lane").classList[1]); });
+  if (entries?.length) {
+    const [field, value] = entries[0];
+    [...view.querySelectorAll("[data-fc-day], [data-fc-lane]")].find(el=>el.dataset[field]===value)?.focus({preventScroll:true});
+  }
+}
+
+async function showFCLanes(route, localOnly = false) {
+  const token = ++fcEpoch;
+  const date = editionDate(fcOffset);
+  const key = dayKey(+date);
+  const isCurrent = () => token === fcEpoch && current === route && !detail;
+  if (!localOnly && !view.querySelector(".fc-page")) paintFCLanes(route,true);
+  const dateParam = (d) => [d.getFullYear(),d.getMonth()+1,d.getDate()].map((n)=>String(n).padStart(2,"0")).join("");
+  // ESPN's calendar boundary can differ from the user's. Query adjacent dates,
+  // then keep only fixtures on the selected local calendar day.
+  const dateRange = dateParam(editionDate(fcOffset-1)) + "-" + dateParam(editionDate(fcOffset+1));
+  const local = localOnly ? Promise.resolve() : Promise.all(fcLeagues.map(async (sport) => {
+    const [scores,extra] = await Promise.all([sport.scores,sport.extra].map(path=>getJson(path).catch(()=>null)));
+    if (!isCurrent()) return;
+    const last = fcSnapshots[sport.id] || {};
+    fcSnapshots[sport.id] = {scores:scores || last.scores, extra:extra || last.extra};
+  })).then(()=>{ if (isCurrent() && !view.querySelector(".fc-lane details[open]") && !view.contains(document.activeElement)) paintFCLanes(route,true); });
+  const remote = Promise.all(fcLeagues.map(async (sport) => {
+    try {
+      const endpoint = "/apis/site/v2/sports/" + sport.espn + "/scoreboard?dates=";
+      let payload;
+      try { payload = await espnGet(endpoint + dateRange + "&limit=100", {signal:AbortSignal.timeout(5000)}); }
+      catch (_) { payload = await espnGet(endpoint + dateParam(date), {signal:AbortSignal.timeout(5000)}); }
+      if (isCurrent() && (Array.isArray(payload.events) || Array.isArray(payload.leagues?.[0]?.events))) {
+        const matches = parseEspnScoreboard(payload).filter(g=>dayKey(Date.parse(g.date))===key);
+        const k = key+":"+sport.id;
+        const existing = fcFresh.get(k) || [];
+        fcFresh.set(k,[...new Map([...existing,...matches].map(g=>[g.id,g])).values()]);
+      }
+    } catch (_) { /* saved fixtures remain available */ }
+  }));
+  await Promise.all([local,remote]);
+  if (isCurrent() && (!view.contains(document.activeElement) || document.activeElement?.matches?.("[data-fc-day], [data-fc-lane]"))) paintFCLanes(route,false);
+}
+
 const nflBoard = { filter: "all", division: 0, group: "players" };
 const nbaBoard = { filter: "all", division: 0, group: "players" };
 const proBoard = (id) => id === "nba" ? nbaBoard : nflBoard;
@@ -2683,6 +2777,7 @@ function nflFinalComparison(data, game) {
 }
 
 function renderGameCenter(data, game, sport, controls = {}) {
+  if (isFC(sport.id)) return renderFCMatch(data,game,sport,controls);
   const isPregame = game.state === "pre";
   const redesigned = game.state === "in" && ["nfl", "nba"].includes(sport.id);
   const finalNFL = sport.id === "nfl" && game.state === "post";
@@ -2700,6 +2795,78 @@ function renderGameCenter(data, game, sport, controls = {}) {
     '<div class="game-center-panel' + (defaultTab === "overview" ? " active" : "") + '" data-game-panel="overview">' + overview + '</div>' +
     '<div class="game-center-panel' + (defaultTab === "boxscore" ? " active" : "") + '" data-game-panel="boxscore">' + boxscore + '</div>' +
     '<div class="game-center-panel' + (defaultTab === "plays" ? " active" : "") + '" data-game-panel="plays">' + plays + '</div>';
+}
+
+function fcKeyEvents(data) {
+  const comp = data.header?.competitions?.[0] || {};
+  const events = [data.keyEvents, comp.details, data.plays].find(list=>Array.isArray(list) && list.length) || [];
+  return events.map((event,index) => {
+    const kind = event.type?.text || event.type?.name || event.type?.description || "";
+    const clock = event.clock?.displayValue || event.time?.displayValue || "";
+    const name = event.athletesInvolved?.[0]?.displayName || event.participants?.[0]?.athlete?.displayName;
+    const label = /yellow|red card|substitut|goal|penalty miss/i.test(kind) ? kind : event.scoringPlay || event.scoring ? "Goal" : "";
+    const description = event.shortText || event.text || name;
+    if (!label || !description) return null;
+    const team = playTeam(event,data);
+    const [minute,added] = String(clock).split("+").map(segment=>Number(segment.match(/\d+/)?.[0] || 0));
+    const timestamp = minute + (added || 0)/100;
+    return {label,clock,description,team,index,timestamp};
+  }).filter(Boolean).sort((a,b)=>a.timestamp-b.timestamp || a.index-b.index);
+}
+
+function fcTopStats(data,game) {
+  const {home,away} = gameCenterTeams(data,game);
+  const teams = [home,away].map(side=>(data.boxscore?.teams || []).find(row=>(side.id && String(row.team?.id)===side.id) || (side.abbr && row.team?.abbreviation===side.abbr)));
+  const list = [
+    ["Possession",["possession","ballpossession","possessionpct"]],
+    ["Expected goals (xG)",["expectedgoals","xg"]],
+    ["Total shots",["totalshots","shots","totalshotsattempted"]],
+    ["Shots on target",["shotsontarget","shotsongoal","ontargetscoringattempt","shotsongoalnumber"]],
+    ["Corners",["corners","woncorner","cornerkicks"]],
+    ["Saves",["saves","totalsaves"]]
+  ];
+  const stats = teams.map(team=>flatStats(team));
+  const norm = (x)=>String(x || "").toLowerCase().replace(/[^a-z0-9]/g,"");
+  const rows = list.flatMap(([label,keys])=>{
+    const values = stats.map(group=>statValue(group.find(s=>keys.includes(norm(s.name)) || keys.includes(norm(statLabel(s)))) || {}));
+    const nums = values.map(chartNumber);
+    if (!nums.every(n=>Number.isFinite(n) && n>=0)) return [];
+    const sum = nums[0]+nums[1];
+    return ['<div class="fc-stat"><div><b>'+esc(values[0])+'</b><span>'+esc(label)+'</span><b>'+esc(values[1])+
+      '</b></div><div class="fc-stat-track"><i style="width:'+(sum?nums[0]/sum*100:0)+'%"></i><i style="width:'+
+      (sum?nums[1]/sum*100:0)+'%"></i></div></div>'];
+  });
+  return '<section class="fc-detail-card"><h2>Top stats</h2>'+(rows.length?'<div class="fc-stat-teams"><b>'+esc(home.abbr)+'</b><b>'+esc(away.abbr)+'</b></div>'+rows.join("") :
+    '<p class="muted">Match stats haven’t been published by the feed.</p>')+'</section>';
+}
+
+function renderFCMatch(data,game,sport,controls) {
+  const events = fcKeyEvents(data);
+  const info = data.gameInfo || {};
+  const pre = game.state === "pre";
+  const {home,away} = gameCenterTeams(data,game);
+  const side = (team) => '<div class="fc-score-team">'+crestMark(editionCrests(sport.id,team),team.abbr)+'<strong>'+esc(team.name)+'</strong>'+
+    favoriteButton(sport.id,team,"fc-score-fav")+'</div>';
+  const timeline = '<section class="fc-detail-card"><h2>Key events</h2>'+(events.length?'<ol class="fc-event-list">'+events.slice(-12).map(event=>
+    '<li><b>'+esc(event.clock || '—')+'</b>'+crestMark(editionCrests(sport.id,{id:event.team.id,abbr:event.team.abbreviation,logo:event.team.logo}),event.team.abbreviation)+
+    '<span><small>'+esc(event.label)+'</small>'+esc(event.description)+'</span></li>').join("")+'</ol>' :
+    '<p class="muted">'+(pre?'Goals, cards and substitutions appear after kickoff when available.':'The feed hasn’t supplied key events for this match.')+'</p>')+'</section>';
+  const panels = {
+    overview: '<div class="fc-detail-grid">'+timeline+fcTopStats(data,game)+'</div>',
+    lineups: renderSoccerLineups(data,sport.id),
+    boxscore: renderBoxscore(data,sport.id),
+    plays: renderPlayByPlay(data,sport.id,null)
+  };
+  const labels = {overview:"Overview",lineups:"Lineups",boxscore:"Stats",plays:"Play-by-play"};
+  const active = Object.hasOwn(labels,controls.tab) ? controls.tab : "overview";
+  const date = new Date(game.date);
+  const score = pre ? "vs" : [home.score,away.score].map(s=>s===""?'–':s).join(" – ");
+  return '<article class="fc-match-center"><header class="fc-detail-score"><p class="eyebrow">'+fcLabels[sport.id]+'</p><div>'+
+    side(home)+'<div class="fc-score-value"><strong>'+esc(score)+'</strong><span>'+esc(game.detail || (!pre?'Match status':'Upcoming'))+'</span></div>'+side(away)+
+    '</div><p class="muted">'+esc([Number.isFinite(+date)?date.toLocaleString([], {weekday:"short",month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}):"",info.venue?.fullName].filter(Boolean).join(" · "))+
+    '</p></header><nav class="game-center-tabs" aria-label="Match sections">'+Object.entries(labels).map(([key,label])=>
+      '<button type="button" data-game-tab="'+key+'" class="'+(key===active?'active':'')+'" aria-pressed="'+(key===active)+'">'+label+'</button>').join("")+
+    '</nav>'+Object.entries(panels).map(([key,html])=>'<div class="game-center-panel'+(key===active?' active':'')+'" data-game-panel="'+key+'">'+html+'</div>').join("")+'</article>';
 }
 
 function backButton() {
@@ -2746,6 +2913,9 @@ async function showDetail() {
   } else if (d.summary) {
     updatedEl.textContent = "Showing last available game update";
     paintGameDetail(d, sport);
+  } else if (isFC(sport.id)) {
+    view.innerHTML = backButton() + renderFCMatch({}, d.game, sport, d.controls || {}) +
+      '<p class="fc-empty">Showing the saved score. Match details couldn’t be loaded.</p>';
   } else {
     view.innerHTML = backButton() + standardHeader +
       '<div class="message">Couldn\'t load the box score. It may not be available yet, or ESPN may be ' +
@@ -3753,7 +3923,7 @@ function openGame(id, sportId, entryTab) {
   const returnTo = current;
   detail = { sportId: sport.id, id: id, game: game, returnTo: returnTo };
   if (entryTab === "boxscore") detail.controls = {tab:"boxscore"};
-  if (["home", "today", "favorites"].includes(current)) current = sport.id;
+  if (["home", "today", "favorites"].includes(current) || (isFC(current) && isFC(sport.id))) current = sport.id;
   history.pushState({ detail: true }, "", location.href);
   window.scrollTo(0, 0);
   show();
@@ -3839,6 +4009,15 @@ window.addEventListener("hashchange", () => {
 });
 
 view.addEventListener("click", (event) => {
+  const fcDay = event.target.closest("[data-fc-day]");
+  if (fcDay) {
+    fcOffset = Math.max(-3, Math.min(4,fcOffset + Number(fcDay.dataset.fcDay)));
+    paintFCLanes(current,true);
+    showFCLanes(current,true);
+    return;
+  }
+  const fcLane = event.target.closest("[data-fc-lane]");
+  if (fcLane) { fcMobileLeague = fcLane.dataset.fcLane; paintFCLanes(current,false); return; }
   const pgaControl = event.target.closest("button[data-pga-tab], button[data-pga-event], button[data-pga-filter], button[data-pga-course], button[data-pga-hole], button[data-pga-leaderboard], button[data-pga-center]");
   if (pgaControl && current === "golf" && !detail) {
     const {pgaTab,pgaEvent,pgaFilter,pgaCourse,pgaHole,pgaLeaderboard,pgaCenter} = pgaControl.dataset;
@@ -4115,6 +4294,7 @@ view.addEventListener("error", (event) => {
 }, true);
 
 function selectSport(id) {
+  if (isFC(id)) fcMobileLeague = id;
   current = id;
   detail = null;
   view.removeAttribute("data-detail");
@@ -4157,6 +4337,7 @@ async function show() {
   }
 
   try {
+    if (isFC(route)) { await showFCLanes(route); return; }
     if (leadersRoute) {
       if (!view.querySelector(".nfl-leaders-page")) {
         view.innerHTML = '<article class="nfl-board">' + nflNav(true, sport.id) + '<p class="nfl-board-empty">Loading season leaders…</p></article>';
@@ -4321,6 +4502,14 @@ async function refreshLive(force = false) {
     return;
   }
   if (current === "today") { refreshToday(); return; }
+  if (isFC(current) && !detail) {
+    const date = dayKey(+editionDate(fcOffset));
+    if (!document.hidden && fcOffset === 0 && fcLeagues.some((sport) =>
+      anyActive((fcFresh.get(date+":"+sport.id) || fcSnapshots[sport.id]?.scores?.data?.games || []).filter(g=>dayKey(Date.parse(g.date))===date)))) {
+      await showFCLanes(current,true);
+    }
+    return;
+  }
   const sport = SPORTS.find((s) => s.id === current);
   if (!sport || sport.kind !== "league" || detail || liveBusy || document.hidden) return;
   const L = loaded[sport.id];
