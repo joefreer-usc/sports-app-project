@@ -1,137 +1,7 @@
 {
-  "updated": "2026-12-22T04:00:05Z",
+  "updated": "2026-12-23T03:00:56Z",
   "data": {
     "games": [
-      {
-        "id": "401879203",
-        "date": "2026-12-19T12:30Z",
-        "state": "post",
-        "detail": "FT",
-        "away": {
-          "id": "361",
-          "name": "Newcastle United",
-          "abbr": "NEW",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-          "score": "4",
-          "record": "7-4-5",
-          "rank": 0,
-          "winner": true
-        },
-        "home": {
-          "id": "337",
-          "name": "Brentford",
-          "abbr": "BRE",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
-          "score": "1",
-          "record": "6-7-3",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401878740",
-        "date": "2026-12-19T15:00Z",
-        "state": "post",
-        "detail": "FT",
-        "away": {
-          "id": "388",
-          "name": "Coventry City",
-          "abbr": "COV",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
-          "score": "1",
-          "record": "5-1-10",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "349",
-          "name": "AFC Bournemouth",
-          "abbr": "BOU",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
-          "score": "1",
-          "record": "6-5-5",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401879201",
-        "date": "2026-12-19T15:00Z",
-        "state": "post",
-        "detail": "FT",
-        "away": {
-          "id": "370",
-          "name": "Fulham",
-          "abbr": "FUL",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-          "score": "0",
-          "record": "2-7-7",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "357",
-          "name": "Leeds United",
-          "abbr": "LEE",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
-          "score": "3",
-          "record": "7-6-3",
-          "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401879199",
-        "date": "2026-12-19T15:00Z",
-        "state": "post",
-        "detail": "FT",
-        "away": {
-          "id": "306",
-          "name": "Hull City",
-          "abbr": "HUL",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-          "score": "1",
-          "record": "6-6-4",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "382",
-          "name": "Manchester City",
-          "abbr": "MNC",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-          "score": "2",
-          "record": "9-4-3",
-          "rank": 0,
-          "winner": true
-        }
-      },
-      {
-        "id": "401879200",
-        "date": "2026-12-19T17:30Z",
-        "state": "post",
-        "detail": "FT",
-        "away": {
-          "id": "367",
-          "name": "Tottenham Hotspur",
-          "abbr": "TOT",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-          "score": "1",
-          "record": "5-5-6",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "364",
-          "name": "Liverpool",
-          "abbr": "LIV",
-          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
-          "score": "2",
-          "record": "8-5-3",
-          "rank": 0,
-          "winner": true
-        }
-      },
       {
         "id": "401878739",
         "date": "2026-12-20T14:00Z",
@@ -440,6 +310,84 @@
           "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
           "score": "0",
           "record": "7-4-5",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401878736",
+        "date": "2026-12-27T14:00Z",
+        "state": "pre",
+        "detail": "Scheduled",
+        "away": {
+          "id": "363",
+          "name": "Chelsea",
+          "abbr": "CHE",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+          "score": "0",
+          "record": "7-2-7",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "388",
+          "name": "Coventry City",
+          "abbr": "COV",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+          "score": "0",
+          "record": "5-1-10",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401879195",
+        "date": "2026-12-27T16:30Z",
+        "state": "pre",
+        "detail": "Scheduled",
+        "away": {
+          "id": "393",
+          "name": "Nottingham Forest",
+          "abbr": "NFO",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png",
+          "score": "0",
+          "record": "4-6-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "360",
+          "name": "Manchester United",
+          "abbr": "MAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+          "score": "0",
+          "record": "2-5-9",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401878735",
+        "date": "2026-12-27T19:00Z",
+        "state": "pre",
+        "detail": "Scheduled",
+        "away": {
+          "id": "359",
+          "name": "Arsenal",
+          "abbr": "ARS",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png",
+          "score": "0",
+          "record": "11-4-1",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "384",
+          "name": "Crystal Palace",
+          "abbr": "CRY",
+          "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+          "score": "0",
+          "record": "3-3-10",
           "rank": 0,
           "winner": false
         }
