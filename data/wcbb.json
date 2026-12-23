@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T03:00:53Z",
+  "updated": "2026-12-23T21:43:10Z",
   "data": {
     "games": [
       {
@@ -965,27 +965,53 @@
         }
       },
       {
+        "id": "401923024",
+        "date": "2026-12-23T18:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "41",
+          "name": "UConn Huskies",
+          "abbr": "CONN",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+          "score": "99",
+          "record": "10-5",
+          "rank": 11,
+          "winner": true
+        },
+        "home": {
+          "id": "222",
+          "name": "Villanova Wildcats",
+          "abbr": "VILL",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
+          "score": "79",
+          "record": "8-7",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
         "id": "401923025",
         "date": "2026-12-23T17:00Z",
-        "state": "pre",
-        "detail": "12/23 - 12:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2752",
           "name": "Xavier Musketeers",
           "abbr": "XAV",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2752.png",
-          "score": "0",
-          "record": "8-5",
+          "score": "75",
+          "record": "9-5",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "2550",
           "name": "Seton Hall Pirates",
           "abbr": "HALL",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png",
-          "score": "0",
-          "record": "7-8",
+          "score": "71",
+          "record": "7-9",
           "rank": 0,
           "winner": false
         }
@@ -993,15 +1019,15 @@
       {
         "id": "401923023",
         "date": "2026-12-23T17:00Z",
-        "state": "pre",
-        "detail": "12/23 - 12:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2507",
           "name": "Providence Friars",
           "abbr": "PROV",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2507.png",
-          "score": "0",
-          "record": "4-10",
+          "score": "58",
+          "record": "4-11",
           "rank": 0,
           "winner": false
         },
@@ -1010,60 +1036,34 @@
           "name": "Georgetown Hoyas",
           "abbr": "GTWN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/46.png",
-          "score": "0",
-          "record": "7-8",
+          "score": "70",
+          "record": "8-8",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401919653",
         "date": "2026-12-23T17:00Z",
-        "state": "pre",
-        "detail": "12/23 - 12:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2450",
           "name": "Norfolk State Spartans",
           "abbr": "NORF",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
-          "score": "0",
-          "record": "6-9",
+          "score": "57",
+          "record": "7-9",
           "rank": 0,
-          "winner": false
+          "winner": true
         },
         "home": {
           "id": "2272",
           "name": "High Point Panthers",
           "abbr": "HPU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2272.png",
-          "score": "0",
-          "record": "8-6",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401923024",
-        "date": "2026-12-23T18:00Z",
-        "state": "pre",
-        "detail": "12/23 - 1:00 PM EST",
-        "away": {
-          "id": "41",
-          "name": "UConn Huskies",
-          "abbr": "CONN",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
-          "score": "0",
-          "record": "9-5",
-          "rank": 11,
-          "winner": false
-        },
-        "home": {
-          "id": "222",
-          "name": "Villanova Wildcats",
-          "abbr": "VILL",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
-          "score": "0",
-          "record": "8-6",
+          "score": "55",
+          "record": "8-7",
           "rank": 0,
           "winner": false
         }
@@ -1071,15 +1071,15 @@
       {
         "id": "401915971",
         "date": "2026-12-23T18:00Z",
-        "state": "pre",
-        "detail": "12/23 - 1:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "2916",
           "name": "Incarnate Word Cardinals",
           "abbr": "UIW",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png",
-          "score": "0",
-          "record": "7-5",
+          "score": "69",
+          "record": "7-6",
           "rank": 0,
           "winner": false
         },
@@ -1088,24 +1088,24 @@
           "name": "SMU Mustangs",
           "abbr": "SMU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
-          "score": "0",
-          "record": "9-6",
+          "score": "79",
+          "record": "10-6",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       },
       {
         "id": "401911765",
         "date": "2026-12-23T18:00Z",
-        "state": "pre",
-        "detail": "12/23 - 1:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "36",
           "name": "Colorado State Rams",
           "abbr": "CSU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/36.png",
-          "score": "0",
-          "record": "9-4",
+          "score": "56",
+          "record": "9-5",
           "rank": 0,
           "winner": false
         },
@@ -1114,10 +1114,10 @@
           "name": "Loyola Chicago Ramblers",
           "abbr": "LUC",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
-          "score": "0",
-          "record": "4-9",
+          "score": "61",
+          "record": "5-9",
           "rank": 0,
-          "winner": false
+          "winner": true
         }
       }
     ]
