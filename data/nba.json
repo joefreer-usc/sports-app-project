@@ -1,74 +1,90 @@
 {
-  "updated": "2026-12-25T15:01:33Z",
+  "updated": "2026-12-25T20:30:40Z",
   "data": {
     "games": [
       {
         "id": "401909097",
         "date": "2026-12-25T17:00Z",
-        "state": "pre",
-        "detail": "12/25 - 12:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "24",
           "name": "San Antonio Spurs",
           "abbr": "SA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-          "score": "0",
-          "record": "26-6",
+          "score": "93",
+          "record": "27-6",
           "rank": 0,
-          "winner": false,
+          "winner": true,
           "shortName": "Spurs",
-          "periods": []
+          "periods": [
+            "21",
+            "33",
+            "14",
+            "25"
+          ]
         },
         "home": {
           "id": "18",
           "name": "New York Knicks",
           "abbr": "NY",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-          "score": "0",
-          "record": "15-15",
+          "score": "91",
+          "record": "15-16",
           "rank": 0,
           "winner": false,
           "shortName": "Knicks",
-          "periods": []
+          "periods": [
+            "18",
+            "24",
+            "19",
+            "30"
+          ]
         },
         "venue": "Madison Square Garden",
         "city": "New York, NY",
-        "spread": "SA -5.5",
-        "total": 213.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401909098",
         "date": "2026-12-25T19:30Z",
-        "state": "pre",
-        "detail": "12/25 - 2:30 PM EST",
+        "state": "in",
+        "detail": "6:20 - 2nd",
         "away": {
           "id": "14",
           "name": "Miami Heat",
           "abbr": "MIA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-          "score": "0",
+          "score": "34",
           "record": "20-10",
           "rank": 0,
           "winner": false,
           "shortName": "Heat",
-          "periods": []
+          "periods": [
+            "24",
+            "10"
+          ]
         },
         "home": {
           "id": "2",
           "name": "Boston Celtics",
           "abbr": "BOS",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-          "score": "0",
+          "score": "44",
           "record": "22-8",
           "rank": 0,
           "winner": false,
           "shortName": "Celtics",
-          "periods": []
+          "periods": [
+            "33",
+            "11"
+          ]
         },
         "venue": "TD Garden",
         "city": "Boston, MA",
-        "spread": "BOS -6.5",
-        "total": 226.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401909099",
@@ -101,7 +117,7 @@
         },
         "venue": "crypto.com Arena",
         "city": "Los Angeles, CA",
-        "spread": "PHI -1.5",
+        "spread": "LAL -1.5",
         "total": 219.5
       },
       {
@@ -170,7 +186,7 @@
         "venue": "Chase Center",
         "city": "San Francisco, CA",
         "spread": "DEN -4.5",
-        "total": 234.5
+        "total": 235.5
       },
       {
         "id": "401910187",
@@ -569,7 +585,7 @@
           "abbr": "NY",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
           "score": "0",
-          "record": "15-15",
+          "record": "15-16",
           "rank": 0,
           "winner": false,
           "shortName": "Knicks",
@@ -705,7 +721,7 @@
           "abbr": "SA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
           "score": "0",
-          "record": "26-6",
+          "record": "27-6",
           "rank": 0,
           "winner": false,
           "shortName": "Spurs",
