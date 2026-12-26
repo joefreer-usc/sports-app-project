@@ -1,44 +1,18 @@
 {
-  "updated": "2026-12-26T18:22:26Z",
+  "updated": "2026-12-26T22:09:16Z",
   "data": {
     "games": [
       {
-        "id": "401874417",
-        "date": "2026-12-26T17:00Z",
-        "state": "in",
-        "detail": "0:58 - 2nd",
-        "away": {
-          "id": "258",
-          "name": "Virginia Cavaliers",
-          "abbr": "UVA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
-          "score": "0",
-          "record": "7-5",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "77",
-          "name": "Northwestern Wildcats",
-          "abbr": "NU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
-          "score": "7",
-          "record": "7-5",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
         "id": "401874418",
         "date": "2026-12-26T19:00Z",
-        "state": "pre",
-        "detail": "12/26 - 2:00 PM EST",
+        "state": "in",
+        "detail": "10:45 - 4th",
         "away": {
           "id": "256",
           "name": "James Madison Dukes",
           "abbr": "JMU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
-          "score": "0",
+          "score": "28",
           "record": "9-3",
           "rank": 0,
           "winner": false
@@ -48,7 +22,7 @@
           "name": "Pittsburgh Panthers",
           "abbr": "PITT",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
-          "score": "0",
+          "score": "17",
           "record": "6-6",
           "rank": 0,
           "winner": false
@@ -57,14 +31,14 @@
       {
         "id": "401874419",
         "date": "2026-12-26T20:30Z",
-        "state": "pre",
-        "detail": "12/26 - 3:30 PM EST",
+        "state": "in",
+        "detail": "Halftime",
         "away": {
           "id": "356",
           "name": "Illinois Fighting Illini",
           "abbr": "ILL",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
-          "score": "0",
+          "score": "14",
           "record": "6-6",
           "rank": 0,
           "winner": false
@@ -74,10 +48,36 @@
           "name": "North Carolina Tar Heels",
           "abbr": "UNC",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
-          "score": "0",
+          "score": "7",
           "record": "6-6",
           "rank": 0,
           "winner": false
+        }
+      },
+      {
+        "id": "401874417",
+        "date": "2026-12-26T17:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "258",
+          "name": "Virginia Cavaliers",
+          "abbr": "UVA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+          "score": "14",
+          "record": "7-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "77",
+          "name": "Northwestern Wildcats",
+          "abbr": "NU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+          "score": "20",
+          "record": "8-5",
+          "rank": 0,
+          "winner": true
         }
       },
       {

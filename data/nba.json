@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:22:24Z",
+  "updated": "2026-12-26T22:09:15Z",
   "data": {
     "games": [
       {
@@ -225,20 +225,23 @@
       {
         "id": "401910187",
         "date": "2026-12-26T18:00Z",
-        "state": "in",
-        "detail": "7:02 - 1st",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "22",
           "name": "Portland Trail Blazers",
           "abbr": "POR",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
-          "score": "8",
-          "record": "17-13",
+          "score": "113",
+          "record": "17-14",
           "rank": 0,
           "winner": false,
           "shortName": "Trail Blazers",
           "periods": [
-            "8"
+            "22",
+            "34",
+            "28",
+            "29"
           ]
         },
         "home": {
@@ -246,13 +249,16 @@
           "name": "Washington Wizards",
           "abbr": "WSH",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-          "score": "13",
-          "record": "11-20",
+          "score": "123",
+          "record": "12-20",
           "rank": 0,
-          "winner": false,
+          "winner": true,
           "shortName": "Wizards",
           "periods": [
-            "13"
+            "36",
+            "28",
+            "31",
+            "28"
           ]
         },
         "venue": "Capital One Arena",
@@ -263,36 +269,44 @@
       {
         "id": "401910188",
         "date": "2026-12-26T20:30Z",
-        "state": "pre",
-        "detail": "12/26 - 3:30 PM EST",
+        "state": "in",
+        "detail": "3:01 - 3rd",
         "away": {
           "id": "30",
           "name": "Charlotte Hornets",
           "abbr": "CHA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-          "score": "0",
+          "score": "85",
           "record": "11-18",
           "rank": 0,
           "winner": false,
           "shortName": "Hornets",
-          "periods": []
+          "periods": [
+            "36",
+            "26",
+            "23"
+          ]
         },
         "home": {
           "id": "1",
           "name": "Atlanta Hawks",
           "abbr": "ATL",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-          "score": "0",
+          "score": "85",
           "record": "18-11",
           "rank": 0,
           "winner": false,
           "shortName": "Hawks",
-          "periods": []
+          "periods": [
+            "37",
+            "29",
+            "19"
+          ]
         },
         "venue": "State Farm Arena",
         "city": "Atlanta, GA",
-        "spread": "ATL -5.5",
-        "total": 211.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910189",
@@ -359,8 +373,8 @@
         },
         "venue": "Barclays Center",
         "city": "Brooklyn, NY",
-        "spread": "BKN -2.5",
-        "total": 225.5
+        "spread": "BKN -1.5",
+        "total": 223.5
       },
       {
         "id": "401910191",
@@ -462,7 +476,7 @@
         "venue": "American Airlines Center",
         "city": "Dallas, TX",
         "spread": "DAL -2.5",
-        "total": 221.5
+        "total": 220.5
       },
       {
         "id": "401910194",
@@ -496,7 +510,7 @@
         "venue": "Intuit Dome",
         "city": "Inglewood, CA",
         "spread": "MEM -9.5",
-        "total": 221.5
+        "total": 222.5
       },
       {
         "id": "401910195",
@@ -529,8 +543,8 @@
         },
         "venue": "Toyota Center (Houston)",
         "city": "Houston, TX",
-        "spread": "",
-        "total": ""
+        "spread": "HOU -8.5",
+        "total": 221.5
       },
       {
         "id": "401910196",
@@ -543,7 +557,7 @@
           "abbr": "WSH",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
           "score": "0",
-          "record": "11-20",
+          "record": "12-20",
           "rank": 0,
           "winner": false,
           "shortName": "Wizards",
@@ -713,7 +727,7 @@
           "abbr": "POR",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
           "score": "0",
-          "record": "17-13",
+          "record": "17-14",
           "rank": 0,
           "winner": false,
           "shortName": "Trail Blazers",

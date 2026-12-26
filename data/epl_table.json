@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T18:22:29Z",
+  "updated": "2026-12-26T22:09:18Z",
   "data": {
     "season": "2026-27 English Premier League",
     "groups": [
@@ -36,6 +36,34 @@
           },
           {
             "rank": 2,
+            "id": "382",
+            "name": "Manchester City",
+            "abbr": "MNC",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2019-05-08T16:07Z"
+              }
+            ],
+            "played": "17",
+            "won": "10",
+            "drawn": "4",
+            "lost": "3",
+            "gd": "+12",
+            "gf": "34",
+            "ga": "22",
+            "pts": "34",
+            "note": "Champions League"
+          },
+          {
+            "rank": 3,
             "id": "331",
             "name": "Brighton & Hove Albion",
             "abbr": "BHA",
@@ -63,34 +91,6 @@
             "note": "Champions League"
           },
           {
-            "rank": 3,
-            "id": "382",
-            "name": "Manchester City",
-            "abbr": "MNC",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2019-05-08T16:07Z"
-              }
-            ],
-            "played": "16",
-            "won": "9",
-            "drawn": "4",
-            "lost": "3",
-            "gd": "+11",
-            "gf": "32",
-            "ga": "21",
-            "pts": "31",
-            "note": "Champions League"
-          },
-          {
             "rank": 4,
             "id": "364",
             "name": "Liverpool",
@@ -108,14 +108,14 @@
                 "lastUpdated": "2026-02-18T19:33Z"
               }
             ],
-            "played": "16",
+            "played": "17",
             "won": "8",
-            "drawn": "5",
+            "drawn": "6",
             "lost": "3",
             "gd": "+7",
-            "gf": "23",
-            "ga": "16",
-            "pts": "29",
+            "gf": "24",
+            "ga": "17",
+            "pts": "30",
             "note": "Champions League"
           },
           {
@@ -204,34 +204,6 @@
           },
           {
             "rank": 8,
-            "id": "361",
-            "name": "Newcastle United",
-            "abbr": "NEW",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2024-01-04T17:49Z"
-              }
-            ],
-            "played": "16",
-            "won": "7",
-            "drawn": "4",
-            "lost": "5",
-            "gd": "+4",
-            "gf": "25",
-            "ga": "21",
-            "pts": "25",
-            "note": ""
-          },
-          {
-            "rank": 9,
             "id": "306",
             "name": "Hull City",
             "abbr": "HUL",
@@ -248,14 +220,42 @@
                 "lastUpdated": "2019-05-08T16:07Z"
               }
             ],
-            "played": "16",
+            "played": "17",
             "won": "6",
-            "drawn": "6",
+            "drawn": "7",
             "lost": "4",
             "gd": "+6",
-            "gf": "22",
-            "ga": "16",
-            "pts": "24",
+            "gf": "23",
+            "ga": "17",
+            "pts": "25",
+            "note": ""
+          },
+          {
+            "rank": 9,
+            "id": "361",
+            "name": "Newcastle United",
+            "abbr": "NEW",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2024-01-04T17:49Z"
+              }
+            ],
+            "played": "17",
+            "won": "7",
+            "drawn": "4",
+            "lost": "6",
+            "gd": "+3",
+            "gf": "26",
+            "ga": "23",
+            "pts": "25",
             "note": ""
           },
           {
