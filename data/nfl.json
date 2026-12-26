@@ -1,19 +1,63 @@
 {
-  "updated": "2026-12-25T20:30:40Z",
+  "updated": "2026-12-26T00:28:52Z",
   "data": {
     "games": [
       {
+        "id": "401873142",
+        "date": "2026-12-25T21:30Z",
+        "state": "in",
+        "detail": "2:00 - 4th",
+        "away": {
+          "id": "2",
+          "name": "Buffalo Bills",
+          "abbr": "BUF",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
+          "score": "17",
+          "record": "12-2",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Bills",
+          "periods": [
+            "3",
+            "7",
+            "0",
+            "7"
+          ]
+        },
+        "home": {
+          "id": "7",
+          "name": "Denver Broncos",
+          "abbr": "DEN",
+          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
+          "score": "17",
+          "record": "11-3",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Broncos",
+          "periods": [
+            "3",
+            "3",
+            "3",
+            "8"
+          ]
+        },
+        "venue": "Empower Field at Mile High",
+        "city": "Denver, CO",
+        "spread": "",
+        "total": ""
+      },
+      {
         "id": "401873141",
         "date": "2026-12-25T18:00Z",
-        "state": "in",
-        "detail": "9:32 - 4th",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "9",
           "name": "Green Bay Packers",
           "abbr": "GB",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/gb.png",
-          "score": "10",
-          "record": "8-6",
+          "score": "19",
+          "record": "8-7",
           "rank": 0,
           "winner": false,
           "shortName": "Packers",
@@ -21,7 +65,7 @@
             "0",
             "10",
             "0",
-            "0"
+            "9"
           ]
         },
         "home": {
@@ -30,9 +74,9 @@
           "abbr": "CHI",
           "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/chi.png",
           "score": "21",
-          "record": "11-3",
+          "record": "12-3",
           "rank": 0,
-          "winner": false,
+          "winner": true,
           "shortName": "Bears",
           "periods": [
             "7",
@@ -45,40 +89,6 @@
         "city": "Chicago, IL",
         "spread": "",
         "total": ""
-      },
-      {
-        "id": "401873142",
-        "date": "2026-12-25T21:30Z",
-        "state": "pre",
-        "detail": "12/25 - 4:30 PM EST",
-        "away": {
-          "id": "2",
-          "name": "Buffalo Bills",
-          "abbr": "BUF",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/buf.png",
-          "score": "0",
-          "record": "12-2",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Bills",
-          "periods": []
-        },
-        "home": {
-          "id": "7",
-          "name": "Denver Broncos",
-          "abbr": "DEN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nfl/500/scoreboard/den.png",
-          "score": "0",
-          "record": "11-3",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Broncos",
-          "periods": []
-        },
-        "venue": "Empower Field at Mile High",
-        "city": "Denver, CO",
-        "spread": "BUF -3",
-        "total": 53.5
       },
       {
         "id": "401873143",
@@ -258,7 +268,7 @@
         "venue": "Mercedes-Benz Stadium",
         "city": "Atlanta, GA",
         "spread": "TB -3",
-        "total": 42.5
+        "total": 41.5
       },
       {
         "id": "401873150",
@@ -495,8 +505,8 @@
         },
         "venue": "Arrowhead Stadium",
         "city": "Kansas City, MO",
-        "spread": "SF -3",
-        "total": 47.5
+        "spread": "SF -2.5",
+        "total": 46.5
       },
       {
         "id": "401873154",
