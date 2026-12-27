@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-26T22:09:18Z",
+  "updated": "2026-12-27T19:14:41Z",
   "data": {
     "season": "2026-27 English Premier League",
     "groups": [
@@ -204,6 +204,34 @@
           },
           {
             "rank": 8,
+            "id": "363",
+            "name": "Chelsea",
+            "abbr": "CHE",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2019-05-08T16:07Z"
+              }
+            ],
+            "played": "17",
+            "won": "8",
+            "drawn": "2",
+            "lost": "7",
+            "gd": "+3",
+            "gf": "33",
+            "ga": "30",
+            "pts": "26",
+            "note": ""
+          },
+          {
+            "rank": 9,
             "id": "306",
             "name": "Hull City",
             "abbr": "HUL",
@@ -231,7 +259,7 @@
             "note": ""
           },
           {
-            "rank": 9,
+            "rank": 10,
             "id": "361",
             "name": "Newcastle United",
             "abbr": "NEW",
@@ -256,34 +284,6 @@
             "gf": "26",
             "ga": "23",
             "pts": "25",
-            "note": ""
-          },
-          {
-            "rank": 10,
-            "id": "363",
-            "name": "Chelsea",
-            "abbr": "CHE",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2019-05-08T16:07Z"
-              }
-            ],
-            "played": "16",
-            "won": "7",
-            "drawn": "2",
-            "lost": "7",
-            "gd": "+1",
-            "gf": "30",
-            "ga": "29",
-            "pts": "23",
             "note": ""
           },
           {
@@ -360,13 +360,13 @@
                 "lastUpdated": "2024-01-04T17:49Z"
               }
             ],
-            "played": "16",
+            "played": "17",
             "won": "4",
             "drawn": "6",
-            "lost": "6",
-            "gd": "-4",
+            "lost": "7",
+            "gd": "-6",
             "gf": "17",
-            "ga": "21",
+            "ga": "23",
             "pts": "18",
             "note": ""
           },
@@ -444,18 +444,46 @@
                 "lastUpdated": "2018-06-05T12:14Z"
               }
             ],
-            "played": "16",
+            "played": "17",
             "won": "5",
             "drawn": "1",
-            "lost": "10",
-            "gd": "-17",
-            "gf": "17",
-            "ga": "34",
+            "lost": "11",
+            "gd": "-19",
+            "gf": "18",
+            "ga": "37",
             "pts": "16",
             "note": ""
           },
           {
             "rank": 17,
+            "id": "360",
+            "name": "Manchester United",
+            "abbr": "MAN",
+            "logo": [
+              {
+                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+                "width": 500,
+                "height": 500,
+                "alt": "",
+                "rel": [
+                  "full",
+                  "default"
+                ],
+                "lastUpdated": "2019-05-08T16:07Z"
+              }
+            ],
+            "played": "17",
+            "won": "3",
+            "drawn": "5",
+            "lost": "9",
+            "gd": "-12",
+            "gf": "23",
+            "ga": "35",
+            "pts": "14",
+            "note": ""
+          },
+          {
+            "rank": 18,
             "id": "370",
             "name": "Fulham",
             "abbr": "FUL",
@@ -480,10 +508,10 @@
             "gf": "15",
             "ga": "27",
             "pts": "13",
-            "note": ""
+            "note": "Relegation"
           },
           {
-            "rank": 18,
+            "rank": 19,
             "id": "373",
             "name": "Ipswich Town",
             "abbr": "IPS",
@@ -511,7 +539,7 @@
             "note": "Relegation"
           },
           {
-            "rank": 19,
+            "rank": 20,
             "id": "384",
             "name": "Crystal Palace",
             "abbr": "CRY",
@@ -536,34 +564,6 @@
             "gf": "22",
             "ga": "38",
             "pts": "12",
-            "note": "Relegation"
-          },
-          {
-            "rank": 20,
-            "id": "360",
-            "name": "Manchester United",
-            "abbr": "MAN",
-            "logo": [
-              {
-                "href": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
-                "width": 500,
-                "height": 500,
-                "alt": "",
-                "rel": [
-                  "full",
-                  "default"
-                ],
-                "lastUpdated": "2019-05-08T16:07Z"
-              }
-            ],
-            "played": "16",
-            "won": "2",
-            "drawn": "5",
-            "lost": "9",
-            "gd": "-14",
-            "gf": "21",
-            "ga": "35",
-            "pts": "11",
             "note": "Relegation"
           }
         ]
