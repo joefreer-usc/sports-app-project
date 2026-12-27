@@ -1,227 +1,7 @@
 {
-  "updated": "2026-12-26T22:09:15Z",
+  "updated": "2026-12-27T01:28:35Z",
   "data": {
     "games": [
-      {
-        "id": "401909097",
-        "date": "2026-12-25T17:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "24",
-          "name": "San Antonio Spurs",
-          "abbr": "SA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-          "score": "93",
-          "record": "27-6",
-          "rank": 0,
-          "winner": true,
-          "shortName": "Spurs",
-          "periods": [
-            "21",
-            "33",
-            "14",
-            "25"
-          ]
-        },
-        "home": {
-          "id": "18",
-          "name": "New York Knicks",
-          "abbr": "NY",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
-          "score": "91",
-          "record": "15-16",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Knicks",
-          "periods": [
-            "18",
-            "24",
-            "19",
-            "30"
-          ]
-        },
-        "venue": "Madison Square Garden",
-        "city": "New York, NY",
-        "spread": "",
-        "total": ""
-      },
-      {
-        "id": "401909098",
-        "date": "2026-12-25T19:30Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "14",
-          "name": "Miami Heat",
-          "abbr": "MIA",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
-          "score": "85",
-          "record": "20-11",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Heat",
-          "periods": [
-            "24",
-            "17",
-            "18",
-            "26"
-          ]
-        },
-        "home": {
-          "id": "2",
-          "name": "Boston Celtics",
-          "abbr": "BOS",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
-          "score": "131",
-          "record": "23-8",
-          "rank": 0,
-          "winner": true,
-          "shortName": "Celtics",
-          "periods": [
-            "33",
-            "27",
-            "33",
-            "38"
-          ]
-        },
-        "venue": "TD Garden",
-        "city": "Boston, MA",
-        "spread": "",
-        "total": ""
-      },
-      {
-        "id": "401909099",
-        "date": "2026-12-25T22:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "20",
-          "name": "Philadelphia 76ers",
-          "abbr": "PHI",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
-          "score": "126",
-          "record": "20-11",
-          "rank": 0,
-          "winner": true,
-          "shortName": "76ers",
-          "periods": [
-            "26",
-            "37",
-            "32",
-            "31"
-          ]
-        },
-        "home": {
-          "id": "13",
-          "name": "Los Angeles Lakers",
-          "abbr": "LAL",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
-          "score": "104",
-          "record": "23-8",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Lakers",
-          "periods": [
-            "39",
-            "22",
-            "27",
-            "16"
-          ]
-        },
-        "venue": "crypto.com Arena",
-        "city": "Los Angeles, CA",
-        "spread": "",
-        "total": ""
-      },
-      {
-        "id": "401909100",
-        "date": "2026-12-26T01:00Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "25",
-          "name": "Oklahoma City Thunder",
-          "abbr": "OKC",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
-          "score": "114",
-          "record": "17-14",
-          "rank": 0,
-          "winner": true,
-          "shortName": "Thunder",
-          "periods": [
-            "26",
-            "26",
-            "28",
-            "34"
-          ]
-        },
-        "home": {
-          "id": "16",
-          "name": "Minnesota Timberwolves",
-          "abbr": "MIN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
-          "score": "107",
-          "record": "21-11",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Timberwolves",
-          "periods": [
-            "35",
-            "21",
-            "22",
-            "29"
-          ]
-        },
-        "venue": "Target Center",
-        "city": "Minneapolis, MN",
-        "spread": "",
-        "total": ""
-      },
-      {
-        "id": "401909101",
-        "date": "2026-12-26T03:30Z",
-        "state": "post",
-        "detail": "Final",
-        "away": {
-          "id": "7",
-          "name": "Denver Nuggets",
-          "abbr": "DEN",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
-          "score": "116",
-          "record": "17-12",
-          "rank": 0,
-          "winner": true,
-          "shortName": "Nuggets",
-          "periods": [
-            "24",
-            "31",
-            "37",
-            "24"
-          ]
-        },
-        "home": {
-          "id": "9",
-          "name": "Golden State Warriors",
-          "abbr": "GS",
-          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
-          "score": "108",
-          "record": "15-16",
-          "rank": 0,
-          "winner": false,
-          "shortName": "Warriors",
-          "periods": [
-            "30",
-            "29",
-            "25",
-            "24"
-          ]
-        },
-        "venue": "Chase Center",
-        "city": "San Francisco, CA",
-        "spread": "",
-        "total": ""
-      },
       {
         "id": "401910187",
         "date": "2026-12-26T18:00Z",
@@ -269,22 +49,23 @@
       {
         "id": "401910188",
         "date": "2026-12-26T20:30Z",
-        "state": "in",
-        "detail": "3:01 - 3rd",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "30",
           "name": "Charlotte Hornets",
           "abbr": "CHA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
-          "score": "85",
-          "record": "11-18",
+          "score": "111",
+          "record": "12-18",
           "rank": 0,
-          "winner": false,
+          "winner": true,
           "shortName": "Hornets",
           "periods": [
             "36",
             "26",
-            "23"
+            "30",
+            "19"
           ]
         },
         "home": {
@@ -292,15 +73,16 @@
           "name": "Atlanta Hawks",
           "abbr": "ATL",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
-          "score": "85",
-          "record": "18-11",
+          "score": "107",
+          "record": "18-12",
           "rank": 0,
           "winner": false,
           "shortName": "Hawks",
           "periods": [
             "37",
             "29",
-            "19"
+            "23",
+            "18"
           ]
         },
         "venue": "State Farm Arena",
@@ -311,172 +93,208 @@
       {
         "id": "401910189",
         "date": "2026-12-26T22:00Z",
-        "state": "pre",
-        "detail": "12/26 - 5:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "11",
           "name": "Indiana Pacers",
           "abbr": "IND",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
-          "score": "0",
-          "record": "13-17",
+          "score": "118",
+          "record": "14-17",
           "rank": 0,
-          "winner": false,
+          "winner": true,
           "shortName": "Pacers",
-          "periods": []
+          "periods": [
+            "27",
+            "34",
+            "36",
+            "21"
+          ]
         },
         "home": {
           "id": "26",
           "name": "Utah Jazz",
           "abbr": "UTAH",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
-          "score": "0",
-          "record": "8-23",
+          "score": "114",
+          "record": "8-24",
           "rank": 0,
           "winner": false,
           "shortName": "Jazz",
-          "periods": []
+          "periods": [
+            "17",
+            "32",
+            "34",
+            "31"
+          ]
         },
         "venue": "Delta Center",
         "city": "Salt Lake City, UT",
-        "spread": "IND -2.5",
-        "total": 232.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910190",
         "date": "2026-12-26T23:00Z",
-        "state": "pre",
-        "detail": "12/26 - 6:00 PM EST",
+        "state": "in",
+        "detail": "55.9 - 4th",
         "away": {
           "id": "3",
           "name": "New Orleans Pelicans",
           "abbr": "NO",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
-          "score": "0",
+          "score": "106",
           "record": "8-24",
           "rank": 0,
           "winner": false,
           "shortName": "Pelicans",
-          "periods": []
+          "periods": [
+            "27",
+            "28",
+            "22",
+            "29"
+          ]
         },
         "home": {
           "id": "17",
           "name": "Brooklyn Nets",
           "abbr": "BKN",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
-          "score": "0",
+          "score": "110",
           "record": "11-19",
           "rank": 0,
           "winner": false,
           "shortName": "Nets",
-          "periods": []
+          "periods": [
+            "28",
+            "29",
+            "24",
+            "29"
+          ]
         },
         "venue": "Barclays Center",
         "city": "Brooklyn, NY",
-        "spread": "BKN -1.5",
-        "total": 223.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910191",
         "date": "2026-12-27T00:00Z",
-        "state": "pre",
-        "detail": "12/26 - 7:00 PM EST",
+        "state": "in",
+        "detail": "11:57 - 3rd",
         "away": {
           "id": "28",
           "name": "Toronto Raptors",
           "abbr": "TOR",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
-          "score": "0",
+          "score": "53",
           "record": "12-18",
           "rank": 0,
           "winner": false,
           "shortName": "Raptors",
-          "periods": []
+          "periods": [
+            "22",
+            "31",
+            "0"
+          ]
         },
         "home": {
           "id": "19",
           "name": "Orlando Magic",
           "abbr": "ORL",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-          "score": "0",
+          "score": "43",
           "record": "15-14",
           "rank": 0,
           "winner": false,
           "shortName": "Magic",
-          "periods": []
+          "periods": [
+            "25",
+            "18",
+            "0"
+          ]
         },
         "venue": "Kia Center",
         "city": "Orlando, FL",
-        "spread": "ORL -3.5",
-        "total": 216.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910192",
         "date": "2026-12-27T01:00Z",
-        "state": "pre",
-        "detail": "12/26 - 8:00 PM EST",
+        "state": "in",
+        "detail": "4:13 - 1st",
         "away": {
           "id": "8",
           "name": "Detroit Pistons",
           "abbr": "DET",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
-          "score": "0",
+          "score": "22",
           "record": "17-13",
           "rank": 0,
           "winner": false,
           "shortName": "Pistons",
-          "periods": []
+          "periods": [
+            "22"
+          ]
         },
         "home": {
           "id": "4",
           "name": "Chicago Bulls",
           "abbr": "CHI",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
-          "score": "0",
+          "score": "23",
           "record": "13-17",
           "rank": 0,
           "winner": false,
           "shortName": "Bulls",
-          "periods": []
+          "periods": [
+            "23"
+          ]
         },
         "venue": "United Center",
         "city": "Chicago, IL",
-        "spread": "DET -4.5",
-        "total": 225.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910193",
         "date": "2026-12-27T01:00Z",
-        "state": "pre",
-        "detail": "12/26 - 8:00 PM EST",
+        "state": "in",
+        "detail": "4:36 - 1st",
         "away": {
           "id": "21",
           "name": "Phoenix Suns",
           "abbr": "PHX",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
-          "score": "0",
+          "score": "16",
           "record": "15-15",
           "rank": 0,
           "winner": false,
           "shortName": "Suns",
-          "periods": []
+          "periods": [
+            "14"
+          ]
         },
         "home": {
           "id": "6",
           "name": "Dallas Mavericks",
           "abbr": "DAL",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-          "score": "0",
+          "score": "19",
           "record": "18-11",
           "rank": 0,
           "winner": false,
           "shortName": "Mavericks",
-          "periods": []
+          "periods": [
+            "19"
+          ]
         },
         "venue": "American Airlines Center",
         "city": "Dallas, TX",
-        "spread": "DAL -2.5",
-        "total": 220.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910194",
@@ -543,8 +361,8 @@
         },
         "venue": "Toyota Center (Houston)",
         "city": "Houston, TX",
-        "spread": "HOU -8.5",
-        "total": 221.5
+        "spread": "HOU -13.5",
+        "total": 216.5
       },
       {
         "id": "401910196",
@@ -577,8 +395,8 @@
         },
         "venue": "Rocket Arena",
         "city": "Cleveland, OH",
-        "spread": "",
-        "total": ""
+        "spread": "CLE -11.5",
+        "total": 228.5
       },
       {
         "id": "401910197",
@@ -591,7 +409,7 @@
           "abbr": "CHA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
           "score": "0",
-          "record": "11-18",
+          "record": "12-18",
           "rank": 0,
           "winner": false,
           "shortName": "Hornets",
@@ -611,8 +429,8 @@
         },
         "venue": "Kaseya Center",
         "city": "Miami, FL",
-        "spread": "",
-        "total": ""
+        "spread": "MIA -9.5",
+        "total": 219.5
       },
       {
         "id": "401910198",
@@ -645,8 +463,8 @@
         },
         "venue": "Madison Square Garden",
         "city": "New York, NY",
-        "spread": "",
-        "total": ""
+        "spread": "NY -10.5",
+        "total": 214.5
       },
       {
         "id": "401910199",
@@ -693,7 +511,7 @@
           "abbr": "UTAH",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
           "score": "0",
-          "record": "8-23",
+          "record": "8-24",
           "rank": 0,
           "winner": false,
           "shortName": "Jazz",
@@ -761,7 +579,7 @@
           "abbr": "ATL",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
           "score": "0",
-          "record": "18-11",
+          "record": "18-12",
           "rank": 0,
           "winner": false,
           "shortName": "Hawks",
@@ -795,7 +613,7 @@
           "abbr": "IND",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
           "score": "0",
-          "record": "13-17",
+          "record": "14-17",
           "rank": 0,
           "winner": false,
           "shortName": "Pacers",
@@ -1053,6 +871,312 @@
         },
         "venue": "Ball Arena",
         "city": "Denver, CO",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910211",
+        "date": "2026-12-30T00:00Z",
+        "state": "pre",
+        "detail": "12/29 - 7:00 PM EST",
+        "away": {
+          "id": "4",
+          "name": "Chicago Bulls",
+          "abbr": "CHI",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+          "score": "0",
+          "record": "13-17",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Bulls",
+          "periods": []
+        },
+        "home": {
+          "id": "1",
+          "name": "Atlanta Hawks",
+          "abbr": "ATL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+          "score": "0",
+          "record": "18-12",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Hawks",
+          "periods": []
+        },
+        "venue": "State Farm Arena",
+        "city": "Atlanta, GA",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910212",
+        "date": "2026-12-30T00:00Z",
+        "state": "pre",
+        "detail": "12/29 - 7:00 PM EST",
+        "away": {
+          "id": "19",
+          "name": "Orlando Magic",
+          "abbr": "ORL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+          "score": "0",
+          "record": "15-14",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Magic",
+          "periods": []
+        },
+        "home": {
+          "id": "30",
+          "name": "Charlotte Hornets",
+          "abbr": "CHA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+          "score": "0",
+          "record": "12-18",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Hornets",
+          "periods": []
+        },
+        "venue": "Spectrum Center",
+        "city": "Charlotte, NC",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910213",
+        "date": "2026-12-30T00:00Z",
+        "state": "pre",
+        "detail": "12/29 - 7:00 PM EST",
+        "away": {
+          "id": "12",
+          "name": "LA Clippers",
+          "abbr": "LAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+          "score": "0",
+          "record": "6-23",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Clippers",
+          "periods": []
+        },
+        "home": {
+          "id": "11",
+          "name": "Indiana Pacers",
+          "abbr": "IND",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+          "score": "0",
+          "record": "14-17",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Pacers",
+          "periods": []
+        },
+        "venue": "Gainbridge Fieldhouse",
+        "city": "Indianapolis, IN",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910214",
+        "date": "2026-12-30T01:00Z",
+        "state": "pre",
+        "detail": "12/29 - 8:00 PM EST",
+        "away": {
+          "id": "14",
+          "name": "Miami Heat",
+          "abbr": "MIA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+          "score": "0",
+          "record": "20-11",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Heat",
+          "periods": []
+        },
+        "home": {
+          "id": "6",
+          "name": "Dallas Mavericks",
+          "abbr": "DAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+          "score": "0",
+          "record": "18-11",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Mavericks",
+          "periods": []
+        },
+        "venue": "American Airlines Center",
+        "city": "Dallas, TX",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910215",
+        "date": "2026-12-30T01:00Z",
+        "state": "pre",
+        "detail": "12/29 - 8:00 PM EST",
+        "away": {
+          "id": "24",
+          "name": "San Antonio Spurs",
+          "abbr": "SA",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+          "score": "0",
+          "record": "27-6",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Spurs",
+          "periods": []
+        },
+        "home": {
+          "id": "29",
+          "name": "Memphis Grizzlies",
+          "abbr": "MEM",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+          "score": "0",
+          "record": "21-11",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Grizzlies",
+          "periods": []
+        },
+        "venue": "FedExForum",
+        "city": "Memphis, TN",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910216",
+        "date": "2026-12-30T01:00Z",
+        "state": "pre",
+        "detail": "12/29 - 8:00 PM EST",
+        "away": {
+          "id": "15",
+          "name": "Milwaukee Bucks",
+          "abbr": "MIL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+          "score": "0",
+          "record": "5-27",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Bucks",
+          "periods": []
+        },
+        "home": {
+          "id": "25",
+          "name": "Oklahoma City Thunder",
+          "abbr": "OKC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+          "score": "0",
+          "record": "17-14",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Thunder",
+          "periods": []
+        },
+        "venue": "Paycom Center",
+        "city": "Oklahoma City, OK",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910217",
+        "date": "2026-12-30T03:00Z",
+        "state": "pre",
+        "detail": "12/29 - 10:00 PM EST",
+        "away": {
+          "id": "17",
+          "name": "Brooklyn Nets",
+          "abbr": "BKN",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+          "score": "0",
+          "record": "11-19",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Nets",
+          "periods": []
+        },
+        "home": {
+          "id": "22",
+          "name": "Portland Trail Blazers",
+          "abbr": "POR",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+          "score": "0",
+          "record": "17-14",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Trail Blazers",
+          "periods": []
+        },
+        "venue": "Moda Center",
+        "city": "Portland, OR",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910218",
+        "date": "2026-12-30T03:00Z",
+        "state": "pre",
+        "detail": "12/29 - 10:00 PM EST",
+        "away": {
+          "id": "20",
+          "name": "Philadelphia 76ers",
+          "abbr": "PHI",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+          "score": "0",
+          "record": "20-11",
+          "rank": 0,
+          "winner": false,
+          "shortName": "76ers",
+          "periods": []
+        },
+        "home": {
+          "id": "23",
+          "name": "Sacramento Kings",
+          "abbr": "SAC",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+          "score": "0",
+          "record": "4-25",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Kings",
+          "periods": []
+        },
+        "venue": "Golden 1 Center",
+        "city": "Sacramento, CA",
+        "spread": "",
+        "total": ""
+      },
+      {
+        "id": "401910219",
+        "date": "2026-12-30T03:30Z",
+        "state": "pre",
+        "detail": "12/29 - 10:30 PM EST",
+        "away": {
+          "id": "10",
+          "name": "Houston Rockets",
+          "abbr": "HOU",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+          "score": "0",
+          "record": "22-8",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Rockets",
+          "periods": []
+        },
+        "home": {
+          "id": "13",
+          "name": "Los Angeles Lakers",
+          "abbr": "LAL",
+          "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+          "score": "0",
+          "record": "23-8",
+          "rank": 0,
+          "winner": false,
+          "shortName": "Lakers",
+          "periods": []
+        },
+        "venue": "crypto.com Arena",
+        "city": "Los Angeles, CA",
         "spread": "",
         "total": ""
       }
