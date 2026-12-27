@@ -1,96 +1,18 @@
 {
-  "updated": "2026-12-27T19:14:36Z",
+  "updated": "2026-12-27T22:54:18Z",
   "data": {
     "games": [
       {
-        "id": "401925784",
-        "date": "2026-12-27T19:00Z",
-        "state": "in",
-        "detail": "13:34 - 1st",
-        "away": {
-          "id": "128438",
-          "name": "Cleary University Cougars",
-          "abbr": "CLRY",
-          "logo": "https://a.espncdn.com/guid/ad886e65-a9d3-39df-8582-59e796abdf30/logos/default.png",
-          "score": "17",
-          "record": "",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2184",
-          "name": "Duquesne Dukes",
-          "abbr": "DUQ",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png",
-          "score": "14",
-          "record": "8-5",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401911260",
-        "date": "2026-12-27T20:00Z",
-        "state": "pre",
-        "detail": "12/27 - 3:00 PM EST",
-        "away": {
-          "id": "2880",
-          "name": "Missouri Baptist Spartans",
-          "abbr": "MOBU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2880.png",
-          "score": "0",
-          "record": "",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "139",
-          "name": "Saint Louis Billikens",
-          "abbr": "SLU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
-          "score": "0",
-          "record": "9-4",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401928799",
-        "date": "2026-12-27T20:30Z",
-        "state": "pre",
-        "detail": "12/27 - 3:30 PM EST",
-        "away": {
-          "id": "3158",
-          "name": "Our Lady of the Lake Saints",
-          "abbr": "OLLU",
-          "logo": "",
-          "score": "0",
-          "record": "",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2534",
-          "name": "Sam Houston Bearkats",
-          "abbr": "SHSU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2534.png",
-          "score": "0",
-          "record": "7-6",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
         "id": "401920083",
         "date": "2026-12-27T21:00Z",
-        "state": "pre",
-        "detail": "12/27 - 4:00 PM EST",
+        "state": "post",
+        "detail": "Final",
         "away": {
           "id": "14632",
           "name": "McDaniel Green Terror",
           "abbr": "MCD",
           "logo": "https://a.espncdn.com/guid/b9ddfb0f-8725-3c08-8ca1-a7c2e93b30d7/logos/default.png",
-          "score": "0",
+          "score": "33",
           "record": "",
           "rank": 0,
           "winner": false
@@ -100,10 +22,88 @@
           "name": "George Mason Patriots",
           "abbr": "GMU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2244.png",
-          "score": "0",
-          "record": "11-2",
+          "score": "93",
+          "record": "12-2",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401925784",
+        "date": "2026-12-27T19:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "128438",
+          "name": "Cleary University Cougars",
+          "abbr": "CLRY",
+          "logo": "https://a.espncdn.com/guid/ad886e65-a9d3-39df-8582-59e796abdf30/logos/default.png",
+          "score": "77",
+          "record": "",
           "rank": 0,
           "winner": false
+        },
+        "home": {
+          "id": "2184",
+          "name": "Duquesne Dukes",
+          "abbr": "DUQ",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png",
+          "score": "100",
+          "record": "9-5",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401911260",
+        "date": "2026-12-27T20:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "2880",
+          "name": "Missouri Baptist Spartans",
+          "abbr": "MOBU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2880.png",
+          "score": "62",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "139",
+          "name": "Saint Louis Billikens",
+          "abbr": "SLU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
+          "score": "104",
+          "record": "10-4",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401928799",
+        "date": "2026-12-27T20:30Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "3158",
+          "name": "Our Lady of the Lake Saints",
+          "abbr": "OLLU",
+          "logo": "",
+          "score": "70",
+          "record": "",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2534",
+          "name": "Sam Houston Bearkats",
+          "abbr": "SHSU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2534.png",
+          "score": "94",
+          "record": "8-6",
+          "rank": 0,
+          "winner": true
         }
       },
       {
