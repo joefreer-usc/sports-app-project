@@ -1,137 +1,7 @@
 {
-  "updated": "2027-01-01T02:29:54Z",
+  "updated": "2027-01-01T10:05:49Z",
   "data": {
     "games": [
-      {
-        "id": "401927753",
-        "date": "2027-01-01T01:00Z",
-        "state": "in",
-        "detail": "15:22 - 2nd",
-        "away": {
-          "id": "249",
-          "name": "North Texas Mean Green",
-          "abbr": "UNT",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
-          "score": "50",
-          "record": "9-5",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2724",
-          "name": "Wichita State Shockers",
-          "abbr": "WICH",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
-          "score": "48",
-          "record": "11-3",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401924727",
-        "date": "2027-01-01T01:00Z",
-        "state": "in",
-        "detail": "12:09 - 2nd",
-        "away": {
-          "id": "172",
-          "name": "Cornell Big Red",
-          "abbr": "COR",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
-          "score": "48",
-          "record": "8-6",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2250",
-          "name": "Gonzaga Bulldogs",
-          "abbr": "GONZ",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2250.png",
-          "score": "76",
-          "record": "7-5",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401911711",
-        "date": "2027-01-01T01:45Z",
-        "state": "in",
-        "detail": "5:20 - 1st",
-        "away": {
-          "id": "2634",
-          "name": "Tennessee State Tigers",
-          "abbr": "TNST",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
-          "score": "26",
-          "record": "7-4",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "88",
-          "name": "Southern Indiana Screaming Eagles",
-          "abbr": "USI",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
-          "score": "21",
-          "record": "6-9",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401917389",
-        "date": "2027-01-01T02:00Z",
-        "state": "in",
-        "detail": "7:02 - 1st",
-        "away": {
-          "id": "2540",
-          "name": "UC Santa Barbara Gauchos",
-          "abbr": "UCSB",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2540.png",
-          "score": "17",
-          "record": "10-2",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2856",
-          "name": "California Baptist Lancers",
-          "abbr": "CBU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2856.png",
-          "score": "23",
-          "record": "5-7",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401913427",
-        "date": "2027-01-01T02:00Z",
-        "state": "in",
-        "detail": "6:22 - 1st",
-        "away": {
-          "id": "3101",
-          "name": "Utah Tech Trailblazers",
-          "abbr": "UTU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
-          "score": "26",
-          "record": "7-7",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "70",
-          "name": "Idaho Vandals",
-          "abbr": "IDHO",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/70.png",
-          "score": "37",
-          "record": "6-8",
-          "rank": 0,
-          "winner": false
-        }
-      },
       {
         "id": "401920583",
         "date": "2027-01-01T00:00Z",
@@ -1222,6 +1092,136 @@
           "record": "10-4",
           "rank": 0,
           "winner": false
+        }
+      },
+      {
+        "id": "401927753",
+        "date": "2027-01-01T01:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "249",
+          "name": "North Texas Mean Green",
+          "abbr": "UNT",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+          "score": "78",
+          "record": "9-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2724",
+          "name": "Wichita State Shockers",
+          "abbr": "WICH",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
+          "score": "80",
+          "record": "12-3",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401924727",
+        "date": "2027-01-01T01:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "172",
+          "name": "Cornell Big Red",
+          "abbr": "COR",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
+          "score": "66",
+          "record": "8-7",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2250",
+          "name": "Gonzaga Bulldogs",
+          "abbr": "GONZ",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2250.png",
+          "score": "112",
+          "record": "8-5",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401911711",
+        "date": "2027-01-01T01:45Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "2634",
+          "name": "Tennessee State Tigers",
+          "abbr": "TNST",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
+          "score": "80",
+          "record": "8-4",
+          "rank": 0,
+          "winner": true
+        },
+        "home": {
+          "id": "88",
+          "name": "Southern Indiana Screaming Eagles",
+          "abbr": "USI",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
+          "score": "67",
+          "record": "6-10",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401917389",
+        "date": "2027-01-01T02:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "2540",
+          "name": "UC Santa Barbara Gauchos",
+          "abbr": "UCSB",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2540.png",
+          "score": "64",
+          "record": "11-2",
+          "rank": 0,
+          "winner": true
+        },
+        "home": {
+          "id": "2856",
+          "name": "California Baptist Lancers",
+          "abbr": "CBU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2856.png",
+          "score": "57",
+          "record": "5-8",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
+        "id": "401913427",
+        "date": "2027-01-01T02:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "3101",
+          "name": "Utah Tech Trailblazers",
+          "abbr": "UTU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
+          "score": "76",
+          "record": "7-8",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "70",
+          "name": "Idaho Vandals",
+          "abbr": "IDHO",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/70.png",
+          "score": "94",
+          "record": "7-8",
+          "rank": 0,
+          "winner": true
         }
       },
       {
@@ -3549,7 +3549,7 @@
           "abbr": "UCSB",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2540.png",
           "score": "0",
-          "record": "10-2",
+          "record": "11-2",
           "rank": 0,
           "winner": false
         },
@@ -3861,7 +3861,7 @@
           "abbr": "USI",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
           "score": "0",
-          "record": "6-9",
+          "record": "6-10",
           "rank": 0,
           "winner": false
         },
@@ -3939,7 +3939,7 @@
           "abbr": "TNST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2634.png",
           "score": "0",
-          "record": "7-4",
+          "record": "8-4",
           "rank": 0,
           "winner": false
         },
@@ -4183,7 +4183,7 @@
           "abbr": "IDHO",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/70.png",
           "score": "0",
-          "record": "6-8",
+          "record": "7-8",
           "rank": 0,
           "winner": false
         }
@@ -4199,7 +4199,7 @@
           "abbr": "UTU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3101.png",
           "score": "0",
-          "record": "7-7",
+          "record": "7-8",
           "rank": 0,
           "winner": false
         },
@@ -5041,7 +5041,7 @@
           "abbr": "CBU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2856.png",
           "score": "0",
-          "record": "5-7",
+          "record": "5-8",
           "rank": 0,
           "winner": false
         }
@@ -5733,7 +5733,7 @@
           "abbr": "WICH",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
           "score": "0",
-          "record": "11-3",
+          "record": "12-3",
           "rank": 0,
           "winner": false
         },

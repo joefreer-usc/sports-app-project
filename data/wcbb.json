@@ -1,163 +1,7 @@
 {
-  "updated": "2027-01-01T02:29:55Z",
+  "updated": "2027-01-01T10:05:51Z",
   "data": {
     "games": [
-      {
-        "id": "401912831",
-        "date": "2027-01-01T02:00Z",
-        "state": "in",
-        "detail": "9:24 - 2nd",
-        "away": {
-          "id": "8",
-          "name": "Arkansas Razorbacks",
-          "abbr": "ARK",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/8.png",
-          "score": "19",
-          "record": "12-1",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "238",
-          "name": "Vanderbilt Commodores",
-          "abbr": "VAN",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
-          "score": "38",
-          "record": "13-2",
-          "rank": 13,
-          "winner": false
-        }
-      },
-      {
-        "id": "401918271",
-        "date": "2027-01-01T01:00Z",
-        "state": "in",
-        "detail": "8:15 - 4th",
-        "away": {
-          "id": "150",
-          "name": "Duke Blue Devils",
-          "abbr": "DUKE",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
-          "score": "53",
-          "record": "8-5",
-          "rank": 15,
-          "winner": false
-        },
-        "home": {
-          "id": "258",
-          "name": "Virginia Cavaliers",
-          "abbr": "UVA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
-          "score": "54",
-          "record": "11-5",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401912829",
-        "date": "2027-01-01T01:00Z",
-        "state": "in",
-        "detail": "6:18 - 3rd",
-        "away": {
-          "id": "201",
-          "name": "Oklahoma Sooners",
-          "abbr": "OU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
-          "score": "46",
-          "record": "12-2",
-          "rank": 22,
-          "winner": false
-        },
-        "home": {
-          "id": "145",
-          "name": "Ole Miss Rebels",
-          "abbr": "MISS",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
-          "score": "39",
-          "record": "12-2",
-          "rank": 21,
-          "winner": false
-        }
-      },
-      {
-        "id": "401912087",
-        "date": "2027-01-01T00:30Z",
-        "state": "in",
-        "detail": "3:06 - 4th",
-        "away": {
-          "id": "2247",
-          "name": "Georgia State Panthers",
-          "abbr": "GAST",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
-          "score": "57",
-          "record": "2-11",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "6",
-          "name": "South Alabama Jaguars",
-          "abbr": "USA",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/6.png",
-          "score": "68",
-          "record": "4-11",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401921501",
-        "date": "2027-01-01T01:00Z",
-        "state": "in",
-        "detail": "0:21 - 3rd",
-        "away": {
-          "id": "3084",
-          "name": "Utah Valley Wolverines",
-          "abbr": "UVU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3084.png",
-          "score": "48",
-          "record": "7-5",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "2934",
-          "name": "Cal State Bakersfield Roadrunners",
-          "abbr": "CSUB",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
-          "score": "45",
-          "record": "2-10",
-          "rank": 0,
-          "winner": false
-        }
-      },
-      {
-        "id": "401914339",
-        "date": "2027-01-01T01:30Z",
-        "state": "in",
-        "detail": "Halftime",
-        "away": {
-          "id": "331",
-          "name": "Eastern Washington Eagles",
-          "abbr": "EWU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
-          "score": "40",
-          "record": "9-4",
-          "rank": 0,
-          "winner": false
-        },
-        "home": {
-          "id": "253",
-          "name": "Southern Utah Thunderbirds",
-          "abbr": "SUU",
-          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
-          "score": "40",
-          "record": "7-7",
-          "rank": 0,
-          "winner": false
-        }
-      },
       {
         "id": "401912830",
         "date": "2027-01-01T00:00Z",
@@ -341,6 +185,58 @@
         }
       },
       {
+        "id": "401912831",
+        "date": "2027-01-01T02:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "8",
+          "name": "Arkansas Razorbacks",
+          "abbr": "ARK",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/8.png",
+          "score": "78",
+          "record": "12-2",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "238",
+          "name": "Vanderbilt Commodores",
+          "abbr": "VAN",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
+          "score": "118",
+          "record": "14-2",
+          "rank": 13,
+          "winner": true
+        }
+      },
+      {
+        "id": "401918271",
+        "date": "2027-01-01T01:00Z",
+        "state": "post",
+        "detail": "Final/OT",
+        "away": {
+          "id": "150",
+          "name": "Duke Blue Devils",
+          "abbr": "DUKE",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
+          "score": "90",
+          "record": "9-5",
+          "rank": 15,
+          "winner": true
+        },
+        "home": {
+          "id": "258",
+          "name": "Virginia Cavaliers",
+          "abbr": "UVA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+          "score": "88",
+          "record": "11-6",
+          "rank": 0,
+          "winner": false
+        }
+      },
+      {
         "id": "401918277",
         "date": "2026-12-31T19:00Z",
         "state": "post",
@@ -364,6 +260,32 @@
           "record": "10-4",
           "rank": 0,
           "winner": false
+        }
+      },
+      {
+        "id": "401912829",
+        "date": "2027-01-01T01:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "201",
+          "name": "Oklahoma Sooners",
+          "abbr": "OU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
+          "score": "77",
+          "record": "12-3",
+          "rank": 22,
+          "winner": false
+        },
+        "home": {
+          "id": "145",
+          "name": "Ole Miss Rebels",
+          "abbr": "MISS",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+          "score": "85",
+          "record": "13-2",
+          "rank": 21,
+          "winner": true
         }
       },
       {
@@ -1823,6 +1745,32 @@
         }
       },
       {
+        "id": "401912087",
+        "date": "2027-01-01T00:30Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "2247",
+          "name": "Georgia State Panthers",
+          "abbr": "GAST",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
+          "score": "67",
+          "record": "2-12",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "6",
+          "name": "South Alabama Jaguars",
+          "abbr": "USA",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/6.png",
+          "score": "76",
+          "record": "5-11",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
         "id": "401912085",
         "date": "2027-01-01T00:30Z",
         "state": "post",
@@ -1846,6 +1794,58 @@
           "record": "13-3",
           "rank": 0,
           "winner": true
+        }
+      },
+      {
+        "id": "401921501",
+        "date": "2027-01-01T01:00Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "3084",
+          "name": "Utah Valley Wolverines",
+          "abbr": "UVU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3084.png",
+          "score": "65",
+          "record": "7-6",
+          "rank": 0,
+          "winner": false
+        },
+        "home": {
+          "id": "2934",
+          "name": "Cal State Bakersfield Roadrunners",
+          "abbr": "CSUB",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
+          "score": "66",
+          "record": "3-10",
+          "rank": 0,
+          "winner": true
+        }
+      },
+      {
+        "id": "401914339",
+        "date": "2027-01-01T01:30Z",
+        "state": "post",
+        "detail": "Final",
+        "away": {
+          "id": "331",
+          "name": "Eastern Washington Eagles",
+          "abbr": "EWU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
+          "score": "68",
+          "record": "10-4",
+          "rank": 0,
+          "winner": true
+        },
+        "home": {
+          "id": "253",
+          "name": "Southern Utah Thunderbirds",
+          "abbr": "SUU",
+          "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
+          "score": "61",
+          "record": "7-8",
+          "rank": 0,
+          "winner": false
         }
       },
       {
@@ -3757,7 +3757,7 @@
           "abbr": "GAST",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
           "score": "0",
-          "record": "2-11",
+          "record": "2-12",
           "rank": 0,
           "winner": false
         },
@@ -3793,7 +3793,7 @@
           "abbr": "USA",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/6.png",
           "score": "0",
-          "record": "4-11",
+          "record": "5-11",
           "rank": 0,
           "winner": false
         }
@@ -4277,7 +4277,7 @@
           "abbr": "EWU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
           "score": "0",
-          "record": "9-4",
+          "record": "10-4",
           "rank": 0,
           "winner": false
         },
@@ -4651,7 +4651,7 @@
           "abbr": "SUU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
           "score": "0",
-          "record": "7-7",
+          "record": "7-8",
           "rank": 0,
           "winner": false
         }
@@ -4927,7 +4927,7 @@
           "abbr": "UVU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3084.png",
           "score": "0",
-          "record": "7-5",
+          "record": "7-6",
           "rank": 0,
           "winner": false
         },
@@ -4989,7 +4989,7 @@
           "abbr": "CSUB",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
           "score": "0",
-          "record": "2-10",
+          "record": "3-10",
           "rank": 0,
           "winner": false
         }
@@ -5457,7 +5457,7 @@
           "abbr": "UVA",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
           "score": "0",
-          "record": "11-5",
+          "record": "11-6",
           "rank": 0,
           "winner": false
         }
@@ -5499,7 +5499,7 @@
           "abbr": "VAN",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/238.png",
           "score": "0",
-          "record": "13-2",
+          "record": "14-2",
           "rank": 13,
           "winner": false
         },
@@ -6055,7 +6055,7 @@
           "abbr": "ARK",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/8.png",
           "score": "0",
-          "record": "12-1",
+          "record": "12-2",
           "rank": 0,
           "winner": false
         }
@@ -6123,7 +6123,7 @@
           "abbr": "DUKE",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
           "score": "0",
-          "record": "8-5",
+          "record": "9-5",
           "rank": 15,
           "winner": false
         },
@@ -6419,7 +6419,7 @@
           "abbr": "OU",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
           "score": "0",
-          "record": "12-2",
+          "record": "12-3",
           "rank": 22,
           "winner": false
         }
@@ -6539,7 +6539,7 @@
           "abbr": "MISS",
           "logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
           "score": "0",
-          "record": "12-2",
+          "record": "13-2",
           "rank": 21,
           "winner": false
         },
