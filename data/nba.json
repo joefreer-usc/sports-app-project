@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T18:07:49Z",
+  "updated": "2027-01-01T23:31:07Z",
   "data": {
     "games": [
       {
@@ -401,36 +401,44 @@
       {
         "id": "401910235",
         "date": "2027-01-01T22:00Z",
-        "state": "pre",
-        "detail": "1/1 - 5:00 PM EST",
+        "state": "in",
+        "detail": "6:52 - 3rd",
         "away": {
           "id": "24",
           "name": "San Antonio Spurs",
           "abbr": "SA",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
-          "score": "0",
+          "score": "79",
           "record": "30-6",
           "rank": 0,
           "winner": false,
           "shortName": "Spurs",
-          "periods": []
+          "periods": [
+            "38",
+            "24",
+            "17"
+          ]
         },
         "home": {
           "id": "27",
           "name": "Washington Wizards",
           "abbr": "WSH",
           "logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
-          "score": "0",
+          "score": "57",
           "record": "12-22",
           "rank": 0,
           "winner": false,
           "shortName": "Wizards",
-          "periods": []
+          "periods": [
+            "31",
+            "22",
+            "4"
+          ]
         },
         "venue": "Capital One Arena",
         "city": "Washington, DC",
-        "spread": "SA -11.5",
-        "total": 216.5
+        "spread": "",
+        "total": ""
       },
       {
         "id": "401910236",
@@ -464,7 +472,7 @@
         "venue": "Little Caesars Arena",
         "city": "Detroit, MI",
         "spread": "DET -6.5",
-        "total": 211.5
+        "total": 213.5
       },
       {
         "id": "401910237",
@@ -498,7 +506,7 @@
         "venue": "Scotiabank Arena",
         "city": "Toronto, ON",
         "spread": "TOR -9.5",
-        "total": 219.5
+        "total": 218.5
       },
       {
         "id": "401910238",
@@ -531,7 +539,7 @@
         },
         "venue": "Fiserv Forum",
         "city": "Milwaukee, WI",
-        "spread": "PHI -13.5",
+        "spread": "PHI -11.5",
         "total": 229.5
       },
       {
@@ -600,7 +608,7 @@
         "venue": "Delta Center",
         "city": "Salt Lake City, UT",
         "spread": "BOS -8.5",
-        "total": 225.5
+        "total": 223.5
       },
       {
         "id": "401910241",
